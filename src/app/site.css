@@ -1000,3 +1000,45 @@ a.mx-salebar-text b { color: var(--ink); }
   .mx-bandshot { aspect-ratio: 16 / 9; }
   .mx-stats span { font-size: 11.5px; }
 }
+
+/* ---- Unfelt: product header, gallery stock line, button system (Dec 6) ---- */
+.mx-galcol { position: sticky; top: 92px; min-width: 0; }
+.mx-galcol .mx-gallery { position: static; }
+.mx-galstock { margin: 16px 0 0 90px; }
+.mx-galstock-track { height: 12px; border-radius: 99px; background: #e4e2de; overflow: hidden; }
+.mx-galstock-track i { display: block; height: 100%; border-radius: 99px; background: repeating-linear-gradient(-45deg, #d0272c 0 10px, #e0413c 10px 20px); }
+.mx-galstock-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.mx-title-bold { font-weight: 700; font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -0.02em; }
+.mx-pains-list { list-style: none; padding: 0; margin: 16px 0 4px; display: grid; gap: 10px; }
+.mx-pains-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15.5px; line-height: 1.4; color: var(--ink-2); }
+.mx-pains-list b { color: var(--ink); font-weight: 800; }
+.mx-pcheck { flex: none; margin-top: 1px; }
+.mx-glance { grid-template-columns: repeat(4, 1fr); gap: 0; }
+.mx-glance li { flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; gap: 9px; padding: 0 10px; font-size: 12.5px; line-height: 1.25; border-left: 1px solid var(--line-2); }
+.mx-glance li:first-child { border-left: 0; padding-left: 0; }
+.mx-glance li svg { box-sizing: content-box; padding: 6px; border: 1.5px solid var(--ink); border-radius: 8px; flex: none; }
+
+/* Buttons: one crisp system instead of soft gold pills */
+.mx-card-cta, .mx-checkout, .mx-riskfree-btn, .mx-btn-gold, .mx-news button, .mx-sticky button {
+  background: var(--ox); border: 0; border-color: var(--ox); color: #f5f2ec; border-radius: 10px;
+  text-transform: uppercase; letter-spacing: 0.07em; font-size: 13.5px; font-weight: 800;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(15, 29, 43, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mx-card-cta:hover, .mx-checkout:hover, .mx-riskfree-btn:hover, .mx-btn-gold:hover, .mx-news button:hover, .mx-sticky button:hover { background: #1f3550; transform: translateY(-1px); }
+.mx-card-cta::after, .mx-riskfree-btn::after { content: "→"; margin-left: 10px; transition: transform 0.2s ease; }
+.mx-card-cta:hover::after, .mx-riskfree-btn:hover::after { transform: translateX(4px); }
+.mx-addbtn, .mx-paybtn { background: var(--ox); color: #f5f2ec; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(15, 29, 43, 0.22); }
+.mx-addbtn:hover, .mx-paybtn:hover { background: #1f3550; }
+.mx-addbtn s, .mx-addbtn small { color: rgba(245, 242, 236, 0.7); }
+.mx-h1hero-btn { background: #f5f2ec; color: var(--ox); border-radius: 10px; letter-spacing: 0.08em; }
+.mx-h1hero-btn:hover { background: #fff; }
+.mx-bigquote mark { color: var(--ox); }
+@media (max-width: 900px) {
+  .mx-galcol { position: relative; top: 0; }
+  .mx-galstock { margin-left: 0; }
+  .mx-glance { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
+  .mx-glance li:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+.mx-addbtn-gold { border: 0; letter-spacing: 0.07em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(15, 29, 43, 0.22); }
+.mx-addbtn-gold:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 28px rgba(15, 29, 43, 0.28); }

@@ -68,6 +68,46 @@ function Gallery({ shots, name }: { shots: Shot[]; name: string }) {
   );
 }
 
+/**
+ * Bold line under the gallery. Always true: when at least 40% of the sale stock has sold it shows the real stock left;
+ * before that it shows the real time left on the sale, with the bar draining as the sale window runs out.
+ */
+function GalleryStock({ sold }: { sold: number | null }) {
+  const now = useNow();
+  if (!now || !saleActive(now)) return null;
+  const start = Date.parse(SALE.startsAt);
+  const end = Date.parse(SALE.endsAt);
+  const left = parts(end - now);
+  const ends = new Date(end).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/New_York" });
+  const useStock = sold !== null && sold >= 40;
+  const pct = useStock ? Math.max(1, 100 - sold) : Math.max(2, Math.min(100, Math.round(((end - now) / (end - start)) * 100)));
+  return (
+    <div className="mx-galstock">
+      <div className="mx-galstock-track" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+      <div className="mx-galstock-foot">
+        <b>{useStock ? `${pct}% Sale Stock Left` : `${left.d > 0 ? `${left.d} day${left.d === 1 ? "" : "s"}` : `${left.h}h ${left.m}m`} Left On Sale Prices`}</b>
+        <b>{useStock ? "Offer Ends Soon" : `Ends ${ends}`}</b>
+      </div>
+    </div>
+  );
+}
+
+const PAINS = [
+  { b: "No ride-up.", t: "A 6\" leg with a grip hem that stays down all day." },
+  { b: "No sweat-trap.", t: "AirMesh zones let heat out right where you run hot." },
+  { b: "No rolling waistband.", t: "A soft, wide band that never digs in or flips over." },
+  { b: "No chafing.", t: "Flat-lock seams and silky viscose made from bamboo." },
+];
+
+function Check() {
+  return (
+    <svg className="mx-pcheck" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+      <circle cx="11" cy="11" r="11" fill="#0f1d2b" />
+      <path d="M6.4 11.4l3 3 6.2-6.6" fill="none" stroke="#e6c785" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function useStickyBar() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -81,14 +121,14 @@ function useStickyBar() {
   return { ref, visible };
 }
 
-/** Real share of the sale stock sold so far. Null (hidden) until the server says at least 25% is gone. */
+/** Real share of the sale stock sold so far (0-100), straight from paid orders. Null when unknown. */
 function useSaleClaimed(on: boolean) {
   const [pct, setPct] = useState<number | null>(null);
   useEffect(() => {
     if (!on) return;
     fetch("/api/sale-progress")
       .then((r) => r.json())
-      .then((d: { pct: number | null }) => setPct(typeof d.pct === "number" && d.pct >= 25 ? d.pct : null))
+      .then((d: { pct: number | null }) => setPct(typeof d.pct === "number" ? d.pct : null))
       .catch(() => setPct(null));
   }, [on]);
   return pct;
@@ -136,8 +176,9 @@ function OfferCard({ p, t, on, sale, onPick }: { p: Product; t: Tier; on: boolea
   );
 }
 
-function SaleBox({ claimed }: { claimed: number | null }) {
+function SaleBox({ claimed: raw }: { claimed: number | null }) {
   const now = useNow();
+  const claimed = raw !== null && raw >= 25 ? raw : null;
   if (!now || !saleActive(now)) return null;
   const left = parts(Date.parse(SALE.endsAt) - now);
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -207,14 +248,27 @@ function Buy({ p }: { p: Product }) {
     <main>
       <section className="mx-pdp">
         <div className="mx-wrap mx-pdp-grid">
-          <Gallery shots={shots} name={p.name} />
+          <div className="mx-galcol">
+            <Gallery shots={shots} name={p.name} />
+            {hasSaleTiers && <GalleryStock sold={claimed} />}
+          </div>
           <div className="mx-buy" ref={ref}>
             {sale && hasSaleTiers && (
               <div className="mx-salepills"><span className="mx-pill-o">CYBER WEEK</span><span className="mx-pill-k">{(tiers[tiers.length - 1].saleLabel ?? "").toUpperCase()} TODAY</span></div>
             )}
-            <h1 className="mx-title">{hero ? "Finally, Boxers That Actually Feel Amazing All Day" : p.name}</h1>
-            <p className="mx-subtitle">{p.sub}</p>
-            {hero && <p className="mx-lede">{p.blurb}</p>}
+            {hero ? (
+              <>
+                <h1 className="mx-title mx-title-bold">Boxers You Forget You&apos;re Wearing. No Ride-Up. No Sweat. No Readjusting.</h1>
+                <ul className="mx-pains-list">
+                  {PAINS.map((x) => <li key={x.b}><Check /><span><b>{x.b}</b> {x.t}</span></li>)}
+                </ul>
+              </>
+            ) : (
+              <>
+                <h1 className="mx-title">{p.name}</h1>
+                <p className="mx-subtitle">{p.sub}</p>
+              </>
+            )}
 
             {p.kind === "boxer" && (
               <div className="mx-glance-wrap">
