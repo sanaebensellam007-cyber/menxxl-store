@@ -1,4 +1,4 @@
-import { GIFT_TIERS, SALE, STORE, bumpById, bumpRegular, findProduct, findTier, r2, saleActive, tierRegular } from "./catalog";
+import { GIFT_TIERS, STORE, bumpById, bumpRegular, findProduct, findTier, r2, tierOffer, tierPrice, tierRegular } from "./catalog";
 
 // Pure pricing logic, shared by the browser cart and the server (the server re-prices every order).
 // A line is one product, one tier (pack size), one size and one color, times qty.
@@ -6,7 +6,7 @@ export type Line = { id: string; handle: string; qty: number; n: number; size?: 
 
 export const lineId = (l: Omit<Line, "id" | "qty">) => [l.bump ? `bump:${l.bump}` : l.handle, l.n, l.size ?? "", l.color ?? ""].join("|");
 
-export function lineTotal(l: Line): number {
+export function lineTotal(l: Line, now = Date.now()): number {
   const p = findProduct(l.handle);
   if (!p) return 0;
   if (l.bump) {
@@ -14,7 +14,7 @@ export function lineTotal(l: Line): number {
     return b ? r2(b.price * l.qty) : 0;
   }
   const t = findTier(p, l.n);
-  return t ? r2(t.price * l.qty) : 0;
+  return t ? r2(tierPrice(t, now) * l.qty) : 0;
 }
 export function lineRegular(l: Line): number {
   const p = findProduct(l.handle);
@@ -31,29 +31,34 @@ export function lineName(l: Line): string {
   if (!p) return l.handle;
   if (l.bump) return `${p.short}, ${bumpById(l.bump)?.n === 2 && p.sized ? "2 pairs" : findTier(p, 1)?.label ?? ""}`.replace(/, $/, "");
   const t = findTier(p, l.n);
-  return p.kind === "bundle" ? p.short : `${p.short}, ${t?.label ?? ""}`;
+  if (p.kind === "bundle") return p.short;
+  const offer = t ? tierOffer(t) : undefined;
+  return `${p.short}, ${t?.label ?? ""}${offer ? ` (${offer})` : ""}`;
 }
 export function lineMeta(l: Line): string {
   const p = findProduct(l.handle);
   const color = p?.colors?.find((c) => c.key === l.color)?.label;
-  return [l.size ? `Size ${l.size}` : "", color ?? "", l.bump ? "Checkout offer" : ""].filter(Boolean).join(" · ");
+  const mix = !l.bump && p ? findTier(p, l.n)?.mix?.join(", ") : undefined;
+  return [l.size ? `Size ${l.size}` : "", color ?? mix ?? "", l.bump ? "Checkout offer" : ""].filter(Boolean).join(" · ");
 }
 
-export function discountPct(code: string, now = Date.now()) {
+/** Percentage codes. The welcome code gives a gift instead (see summarize), so today no code takes money off. */
+export function discountPct(code: string) {
   const c = code.trim().toUpperCase();
-  const sale = saleActive(now) ? SALE.pct : 0;
   const welcome = c === STORE.promoCode ? STORE.promoPct : 0;
-  if (sale >= welcome && sale > 0) return { pct: sale, code: SALE.code };
   if (welcome > 0) return { pct: welcome, code: STORE.promoCode };
   return { pct: 0, code: "" };
 }
+export const hasWelcomeGift = (code: string) => code.trim().toUpperCase() === STORE.promoCode;
 
 export function summarize(lines: Line[], code: string, protect = false, now = Date.now()) {
-  const subtotal = r2(lines.reduce((s, l) => s + lineTotal(l), 0));
+  const subtotal = r2(lines.reduce((s, l) => s + lineTotal(l, now), 0));
   const regular = r2(lines.reduce((s, l) => s + lineRegular(l), 0));
   const count = lines.reduce((s, l) => s + l.qty, 0);
   const gifts = GIFT_TIERS.filter((t) => subtotal >= t.min).map((t) => t.name);
-  const d = discountPct(code, now);
+  const welcomeGift = subtotal > 0 && hasWelcomeGift(code);
+  if (welcomeGift) gifts.push(STORE.promoGift);
+  const d = discountPct(code);
   const discount = r2((subtotal * d.pct) / 100);
   const shipping = subtotal === 0 || subtotal >= STORE.freeShipMin ? 0 : STORE.shipFee;
   const protection = protect && subtotal > 0 ? STORE.protectionPrice : 0;
@@ -68,8 +73,8 @@ export function summarize(lines: Line[], code: string, protect = false, now = Da
     regular,
     count,
     gifts,
-    codeOk: d.pct > 0,
-    appliedCode: d.code,
+    codeOk: d.pct > 0 || welcomeGift,
+    appliedCode: welcomeGift ? STORE.promoCode : d.code,
     pct: d.pct,
     discount,
     shipping,

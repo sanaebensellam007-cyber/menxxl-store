@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CartProvider, lineMeta, lineName, lineRegular, lineTotal, useCart } from "./cart";
-import { ADDONS, BOXERS, BUNDLES, GIFT_TIERS, SALE, SPORT, STORE, findProduct, findTier, money, nextTier, saleActive } from "./catalog";
+import { ADDONS, AIRMESH, BOXERS, BUNDLES, GIFT_TIERS, SALE, STORE, findProduct, findTier, money, nextTier, saleActive, tierPrice } from "./catalog";
+import { AIR } from "../media";
 import { Pic } from "./pic";
 import { EmailOffer, ProtectToggle, SaleClock, ShipCutoff, useNow } from "./sections";
 import { Bag, Chevron, Logo, PayIcons, Tick } from "./ui";
@@ -15,9 +16,10 @@ function SaleBar() {
       <div className="mx-wrap mx-salebar-row">
         {on ? (
           <>
-            <span className="mx-salebar-title">{SALE.label}</span>
-            <span className="mx-salebar-text"><b>{SALE.pct}% off everything</b>, applied at checkout. Ends in</span>
+            <span className="mx-salebar-title">{SALE.label.replace(" Sale", "")}</span>
+            <a href="/products/airmesh-boxer" className="mx-salebar-text"><b>{SALE.headline}</b></a>
             <SaleClock compact />
+            <span className="mx-salebar-extra">{STORE.returnDays}-Day Money-Back Guarantee</span>
           </>
         ) : (
           <span className="mx-salebar-text">Free US shipping over ${STORE.freeShipMin} · {STORE.returnDays}-day perfect fit guarantee</span>
@@ -39,8 +41,8 @@ function Header() {
         <a href="/" className="mx-logo" aria-label="MENXXL home"><Logo height={22} /></a>
         <nav className="mx-links" data-open={menu} aria-label="Main">
           <a href="/collections/all">Shop all</a>
+          <a href="/products/airmesh-boxer">AirMesh <em className="mx-navtag">Sale</em></a>
           <a href="/products/everyday-boxer-brief">Everyday</a>
-          <a href="/products/coolmesh-sport-boxer">Sport</a>
           <a href="/collections/bundles">Bundle &amp; Save</a>
           <a href="/pages/size-guide">Size guide</a>
           <a href="/pages/contact">Help</a>
@@ -87,9 +89,9 @@ function AddonRail() {
   const size = cart.lines.find((l) => l.size)?.size;
   const has = new Set(cart.lines.map((l) => l.handle));
   const items = [
-    ...(size && !has.has(SPORT) ? [findProduct(SPORT)!] : []),
+    ...(size && !has.has(AIRMESH) ? [findProduct(AIRMESH)!] : []),
     ...ADDONS.filter((a) => !has.has(a.handle)),
-    ...(size ? BOXERS.filter((b) => b.handle !== SPORT) : []),
+    ...(size ? BOXERS.filter((b) => b.handle !== AIRMESH && !has.has(b.handle)) : []),
   ].slice(0, 4);
   if (items.length === 0) return null;
   return (
@@ -104,7 +106,7 @@ function AddonRail() {
               <b>{p.short}</b>
               <span>{t.label}{p.sized && size ? `, size ${size}` : ""}</span>
               <div className="mx-rail-foot">
-                <em>{money(t.price)}</em>
+                <em>{money(tierPrice(t))}</em>
                 <button type="button" onClick={() => cart.add({ handle: p.handle, n: t.n, size: p.sized ? size : undefined, color: p.colors?.[0]?.key }, 1, true)}>+ Add</button>
               </div>
             </div>
@@ -158,10 +160,10 @@ function CartDrawer() {
         ) : (
           <>
             <div className="mx-drawer-body">
-              {cart.pct > 0 && (
+              {saleActive() && cart.lines.some((l) => findTier(findProduct(l.handle)!, l.n)?.sale !== undefined) && (
                 <div className="mx-drawer-sale">
-                  <span><b>{cart.appliedCode}</b> applied: {cart.pct}% off</span>
-                  {cart.appliedCode === SALE.code && <SaleClock compact />}
+                  <span><b>{SALE.label} prices applied.</b> Ends in</span>
+                  <SaleClock compact />
                 </div>
               )}
               <Meter />
@@ -213,8 +215,8 @@ function CartDrawer() {
               {upLine && upP && upCur && upNext && (
                 <div className="mx-upgrade">
                   <div>
-                    <b>Upgrade to the {upNext.label} for {money(upNext.price - upCur.price)} more</b>
-                    <span>{money(upNext.price / upNext.n)} a pair instead of {money(upCur.price / upCur.n)}{upNext.perk ? `. ${upNext.perk}.` : "."}</span>
+                    <b>Upgrade to the {upNext.label} for {money(tierPrice(upNext) - tierPrice(upCur))} more</b>
+                    <span>{money(tierPrice(upNext) / upNext.n)} a pair instead of {money(tierPrice(upCur) / upCur.n)}{upNext.perk ? `. ${upNext.perk}.` : "."}</span>
                   </div>
                   <button type="button" onClick={() => cart.changeTier(upLine.id, upNext.n)}>Upgrade</button>
                 </div>
@@ -286,6 +288,7 @@ function CookieBanner() {
 
 function OfferPop() {
   const [show, setShow] = useState(false);
+  const [step, setStep] = useState<"ask" | "email">("ask");
   useEffect(() => {
     const path = window.location.pathname;
     if (path.startsWith("/checkout") || path.startsWith("/offer") || path.startsWith("/thank-you")) return;
@@ -295,7 +298,7 @@ function OfferPop() {
       } catch {
         /* storage unavailable */
       }
-    }, 15000);
+    }, 12000);
     return () => window.clearTimeout(t);
   }, []);
   const close = () => {
@@ -308,13 +311,27 @@ function OfferPop() {
   };
   if (!show) return null;
   return (
-    <div className="mx-pop-wrap" role="dialog" aria-label="First order offer">
-      <div className="mx-pop">
+    <div className="mx-pop-wrap" role="dialog" aria-label="First order gift">
+      <div className="mx-pop mx-pop-split">
         <button type="button" className="mx-x" onClick={close} aria-label="Close">×</button>
-        <span className="mx-eyebrow">First order</span>
-        <h2>Take {STORE.promoPct}% off your first pack</h2>
-        <p>Join the list for restocks and new colors. We save the code to your cart. If a bigger sale is running, you get the bigger discount.</p>
-        <EmailOffer compact onDone={() => window.setTimeout(close, 1800)} />
+        <div className="mx-pop-copy">
+          <Logo height={18} />
+          {step === "ask" ? (
+            <>
+              <h2>Want a <em>gift</em> with your first order?</h2>
+              <p>A free Mesh Wash Bag that keeps your pairs soft, added to your box.</p>
+              <button type="button" className="mx-btn mx-btn-gold" onClick={() => setStep("email")}>Yes, please</button>
+              <button type="button" className="mx-pop-no" onClick={close}>No thanks, I want my order only</button>
+            </>
+          ) : (
+            <>
+              <h2>Where should we send it?</h2>
+              <p>Join the list for restocks and new colors. Your gift is saved to your cart.</p>
+              <EmailOffer compact onDone={() => window.setTimeout(close, 1800)} />
+            </>
+          )}
+        </div>
+        <div className="mx-pop-img"><Pic src={AIR.gift} alt="" sizes="260px" /></div>
       </div>
     </div>
   );

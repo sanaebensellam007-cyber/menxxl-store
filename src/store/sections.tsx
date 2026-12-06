@@ -280,11 +280,11 @@ export function EmailOffer({ compact = false, onDone }: { compact?: boolean; onD
       })
       .catch(() => setState("error"));
   };
-  if (state === "done") return <p className="mx-ok" role="status">Done. Code <b>{STORE.promoCode}</b> is saved to your cart.</p>;
+  if (state === "done") return <p className="mx-ok" role="status">Done. Your free gift (code <b>{STORE.promoCode}</b>) is saved to your cart.</p>;
   return (
     <form className="mx-emailform" data-compact={compact} onSubmit={onSubmit}>
       <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autoComplete="email" />
-      <button type="submit" disabled={state === "busy"}>{state === "busy" ? "..." : `Get ${STORE.promoPct}% off`}</button>
+      <button type="submit" disabled={state === "busy"}>{state === "busy" ? "..." : "Claim my gift"}</button>
       {state === "error" && <small role="alert">Please check your email address.</small>}
     </form>
   );

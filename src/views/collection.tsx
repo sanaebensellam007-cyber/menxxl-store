@@ -18,8 +18,8 @@ export default function Collection({ slug }: { slug: string }) {
         <div className="mx-wrap">
           <p className="mx-crumbs"><a href="/">Home</a><span>/</span>{slug === "bundles" ? "Bundle & Save" : "Shop all"}</p>
           <h1 className="mx-h1">{slug === "bundles" ? "Bundle & Save" : "Shop all"}</h1>
-          <p>{slug === "bundles" ? "More pairs, a lower price per pair, free shipping and a free wash bag on the bigger kits." : "Everyday and sport boxer briefs in S to 3XL, plus socks and care."}</p>
-          {sale && <div className="mx-colsale"><span><b>{SALE.label}:</b> extra {SALE.pct}% off at checkout. Ends in</span><SaleClock compact /></div>}
+          <p>{slug === "bundles" ? "More pairs, a lower price per pair, free shipping and a free wash bag on the bigger kits." : "AirMesh and Everyday bamboo boxers in S to 3XL, plus socks and care."}</p>
+          {sale && <div className="mx-colsale"><span><b>{SALE.label}:</b> {SALE.headline} on AirMesh packs. Ends in</span><SaleClock compact /></div>}
         </div>
       </section>
       <section className="mx-sec mx-sec-tight">

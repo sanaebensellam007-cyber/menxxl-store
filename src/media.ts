@@ -29,3 +29,31 @@ export const IMG = {
   unboxing: u("213144_6f376c60-99bf-4326-b410-ee494ef5263c"),
   drawer: u("213143_ac072ec7-e30c-4435-a5e4-9f483c98fada"),
 };
+
+// Main product (AirMesh) gallery and banners, generated Dec 6 2026 from one master product shot.
+const CDN2 = "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_";
+const v = (id: string) => `${CDN2}${id}.png`;
+
+export const AIR = {
+  main: v("20261205_235547_d7428ffc-abdf-45fb-b5ce-e83cb40e461d"),
+  pack8: v("20261206_000121_66796f2c-fc28-4b98-b524-5740fc501606"),
+  free: v("20261206_000122_49ecb744-9a67-48b1-b4f4-b6e58af63b02"),
+  clouds: v("20261206_000122_f40da2d4-c457-4553-b5b6-4aecedf47f05"),
+  breathe: v("20261206_000120_acb00bc0-8236-4f0c-a5fa-7485ce9eb129"),
+  versus: v("20261206_000120_2ab91173-dc96-4939-a2b9-994000f4d354"),
+  switching: v("20261206_000124_9d3127f8-1011-478d-9b38-962bc3eb889d"),
+  beforeAfter: v("20261206_000122_7804f6ea-4d7e-4fa0-96a3-ce3a362e1774"),
+  support: v("20261206_000122_8089cd2f-2c4a-4dfd-ad0d-45e873f6a028"),
+  shape: v("20261206_000121_89fd0323-b6cb-4538-bc36-75341dacb471"),
+  moneyBack: v("20261206_000123_55bde1d4-e948-4a94-bb1c-d37f95edead2"),
+  works: v("20261206_000123_05faed10-2a98-4266-815c-afd1615c5aad"),
+  gift: v("20261206_000123_29437ae7-c71d-47a8-bb7d-479d4b918b3e"),
+  lifestyle: v("20261206_000146_7e11bae5-caa1-40d5-ac80-b26fc975ae4a"),
+  guarantee: v("20261206_000147_294b30e3-7f20-4ed3-8f3c-ed3cbddf8129"),
+  unbox: v("20261206_000145_3a17b01c-7060-43f2-98b2-dd829ef6206d"),
+  row5: v("20261206_000144_ac396915-ca62-4855-87c0-8d3a8c3ddaca"),
+  heroWide: v("20261206_000145_abd50df4-53de-4f4a-8dc4-9c7763c12d44"),
+  heroTall: v("20261206_000146_492c6254-f5b5-4723-822a-dd972c18d9c5"),
+  meshBanner: v("20261206_000144_b8457a6f-a6a7-4e76-bb39-00de8686c6ae"),
+  bandBanner: v("20261206_000145_dc14013d-6219-4360-adf7-612b5de9084c"),
+};

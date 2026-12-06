@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+export const revalidate = 3600;
 import { notFound } from "next/navigation";
 import { PRODUCTS, findProduct } from "@/store/catalog";
 import ProductPage from "@/views/product";

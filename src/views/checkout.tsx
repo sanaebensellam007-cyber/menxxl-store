@@ -5,7 +5,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { lineMeta, lineName, lineRegular, lineTotal, useCart } from "@/store/cart";
 import { ExpressPay } from "./express-pay";
 import { appearance, createIntent as requestIntent, finishOrder, fonts, returnUrl, stripePromise } from "./pay";
-import { SALE, STORE, bumpById, bumpRegular, findProduct, money, pickBumps } from "@/store/catalog";
+import { SALE, STORE, bumpById, bumpRegular, findProduct, findTier, money, pickBumps, saleActive } from "@/store/catalog";
 import { Pic } from "@/store/pic";
 import { ProtectToggle, SaleClock, saleEndLabel } from "@/store/sections";
 import { Glyph, Logo, PayIcons, Tick } from "@/store/ui";
@@ -32,7 +32,7 @@ export default function Checkout() {
   const applyCode = () => {
     const ok = codeInput.trim().toUpperCase() === STORE.promoCode;
     cart.setCode(ok ? STORE.promoCode : "");
-    setCodeMsg(ok ? (cart.appliedCode === SALE.code ? `Saved. The ${SALE.label} gives you more, so we kept ${SALE.pct}% off.` : `${STORE.promoCode} applied.`) : "That code is not valid.");
+    setCodeMsg(ok ? `${STORE.promoCode} applied: your free gift is in the order.` : "That code is not valid.");
   };
 
   const amount = Math.round(cart.total * 100);
@@ -91,10 +91,10 @@ export default function Checkout() {
       </div>
       <div className="mx-co-grid mx-wrap">
         <div className="mx-co-main">
-          {cart.appliedCode === SALE.code && (
+          {saleActive() && cart.lines.some((l) => { const p = findProduct(l.handle); return p ? findTier(p, l.n)?.sale !== undefined : false; }) && (
             <div className="mx-co-note" role="status">
               <Glyph name="clock" size={22} />
-              <div><b>{SALE.label}: {SALE.pct}% off is applied.</b><span>The sale ends {saleEndLabel()} at midnight ET.</span></div>
+              <div><b>{SALE.label} prices are applied.</b><span>They end {saleEndLabel()} at midnight ET.</span></div>
               <SaleClock compact />
             </div>
           )}

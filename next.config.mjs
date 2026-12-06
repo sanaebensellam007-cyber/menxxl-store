@@ -6,6 +6,9 @@ const nextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "d8j0ntlcm91z4.cloudfront.net" }],
     minimumCacheTTL: 2678400,
   },
+  async redirects() {
+    return [{ source: "/products/coolmesh-sport-boxer", destination: "/products/airmesh-boxer", permanent: true }];
+  },
   async headers() {
     return [
       {

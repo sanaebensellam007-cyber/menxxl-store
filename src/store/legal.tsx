@@ -57,7 +57,7 @@ function About(): ReactNode {
       <p className="mx-lead">MENXXL makes bamboo viscose boxer briefs for men who are done with waistbands that roll and legs that ride up.</p>
       <div className="mx-prose-img"><Pic src={IMG.unboxing} alt="A MENXXL box with five boxer briefs inside" sizes="760px" /></div>
       <h2>What we make</h2>
-      <p>Two styles, done properly: the Everyday Boxer Brief and the CoolMesh Sport Boxer, in sizes S to 3XL. Soft bamboo viscose with a touch of spandex, a 6" leg, flat seams and a wide waistband that lies flat.</p>
+      <p>Two styles, done properly: the AirMesh Bamboo Boxer and the Everyday Boxer Brief, in sizes S to 3XL. Soft bamboo viscose with a touch of spandex, a 6" leg, flat seams and a wide waistband that lies flat.</p>
       <h2>How we sell</h2>
       <p>We sell direct from this site and ship from a US fulfillment warehouse, which keeps prices fair and delivery quick. Packs bring the price per pair down, so you can replace the whole drawer at once.</p>
       <h2>Our promise</h2>

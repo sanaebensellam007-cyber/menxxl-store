@@ -1,4 +1,4 @@
-import { IMG } from "../media";
+import { AIR, IMG } from "../media";
 
 // ---- Store settings: edit these in one place ----
 export const STORE = {
@@ -11,9 +11,10 @@ export const STORE = {
   // Leave phone empty to hide it everywhere.
   phone: "",
   phoneHref: "",
-  // First-order code given by the email pop-up.
-  promoCode: "WELCOME10",
-  promoPct: 10,
+  // First-order gift given by the email pop-up. The code adds the gift as a free line; it does not change prices.
+  promoCode: "WELCOMEGIFT",
+  promoPct: 0,
+  promoGift: "Mesh Wash Bag (welcome gift)",
   protectionPrice: 2.95,
   freeShipMin: 50,
   shipFee: 5.95,
@@ -25,23 +26,43 @@ export const STORE = {
 };
 
 /**
- * A real, time-limited sale. While it runs, its code is applied to every cart automatically and the site shows a
- * countdown to `endsAt`. After `endsAt` the banner disappears and prices go back to normal on their own.
- * Set `endsAt` to "" to switch the sale off.
+ * A real, time-limited sale: the Cyber Week pack prices (each tier's `sale` price) apply only between `startsAt` and
+ * `endsAt`. After `endsAt` the countdown disappears and every pack goes back to its normal price on its own, on the
+ * site and on the server. `units` is the number of pairs set aside for the sale: the "claimed" bar counts real paid
+ * pairs against it and stays hidden until at least 25% are sold. Change the dates to run the next sale.
  */
 export const SALE = {
-  label: "Holiday Sale",
-  code: "HOLIDAY15",
-  pct: 15,
-  endsAt: "2026-12-21T23:59:59-05:00",
+  label: "Cyber Week Sale",
+  headline: "Up to 60% OFF + FREE Pairs",
+  code: "",
+  pct: 0,
+  startsAt: "2026-12-01T00:00:00-05:00",
+  endsAt: "2026-12-14T23:59:59-05:00",
+  units: 3000,
 };
-export const saleActive = (now = Date.now()) => Boolean(SALE.endsAt) && now < Date.parse(SALE.endsAt);
+export const saleActive = (now = Date.now()) =>
+  Boolean(SALE.endsAt) && now < Date.parse(SALE.endsAt) && now >= Date.parse(SALE.startsAt);
 
 export const r2 = (n: number) => Math.round(n * 100) / 100;
 export const money = (n: number) => `$${n.toFixed(2)}`;
 
 export type Shot = { src: string; alt: string };
-export type Tier = { n: number; price: number; label: string; tag?: string; perk?: string };
+export type Tier = {
+  n: number;
+  /** Normal price of the whole tier. */
+  price: number;
+  label: string;
+  tag?: string;
+  perk?: string;
+  /** Price while the sale runs, and the label to show then (e.g. "Buy 3 Get 2 Free"). */
+  sale?: number;
+  saleLabel?: string;
+  offer?: string;
+  /** Fixed color mix that ships in this pack, e.g. ["2x Black", "1x Navy"]. */
+  mix?: string[];
+  /** Not shown in the pack selector (e.g. single pair, offered as a small link). */
+  hidden?: boolean;
+};
 export type Product = {
   handle: string;
   name: string;
@@ -79,7 +100,9 @@ export const SIZE_CHART: { size: Size; waist: string; hip: string }[] = [
 const C = { black: "#16171A", charcoal: "#4A4D52", navy: "#1F2C4C", olive: "#56603F", stone: "#A9A6A0", burgundy: "#6E2232" };
 
 export const EVERYDAY = "everyday-boxer-brief";
-export const SPORT = "coolmesh-sport-boxer";
+export const AIRMESH = "airmesh-boxer";
+/** Kept as an alias: the AirMesh replaced the CoolMesh Sport as the mesh boxer. */
+export const SPORT = AIRMESH;
 export const SOCKS = "bamboo-crew-socks";
 export const BAG = "mesh-wash-bag";
 
@@ -127,36 +150,56 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
-    handle: SPORT,
-    name: "The CoolMesh Sport Boxer",
-    short: "CoolMesh Sport Boxer",
-    sub: "Breathable mesh zones · 6\" leg · no chafing",
+    handle: AIRMESH,
+    name: "The AirMesh Bamboo Boxer",
+    short: "AirMesh Bamboo Boxer",
+    sub: "Boxers reinvented: no ride-up, no sweat-trap, just comfort that moves with you.",
     kind: "boxer",
-    single: 22,
+    single: 24.99,
     unitWord: "pair",
     sized: true,
-    fit: "Workout · 6\" leg",
-    badge: "New",
+    fit: "Long 6\" leg · breathable mesh",
+    badge: "Cyber Week deal",
     tiers: [
-      { n: 1, price: 22, label: "1 pair" },
-      { n: 4, price: 59, label: "4-pack", tag: "Most popular", perk: "Free shipping" },
-      { n: 8, price: 99, label: "8-pack", tag: "Best value", perk: "Free shipping + free wash bag" },
+      { n: 1, price: 24.99, label: "1 Pair", hidden: true, mix: ["1x Black"] },
+      { n: 2, price: 39.98, label: "2 Pack", mix: ["2x Black"] },
+      { n: 5, price: 79.96, label: "5 Pack", offer: "Buy 4 Get 1 Free", sale: 59.97, saleLabel: "Buy 3 Get 2 Free", tag: "Most popular", perk: "Free shipping", mix: ["2x Black", "1x Navy", "1x Burgundy", "1x Grey"] },
+      { n: 8, price: 119.94, label: "8 Pack", offer: "Buy 6 Get 2 Free", sale: 79.96, saleLabel: "Buy 4 Get 4 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["2x Black", "2x Navy", "2x Burgundy", "2x Grey"] },
     ],
-    colors: [{ key: "sport", label: "Sport Mix", swatches: [C.black, C.navy, C.charcoal, C.burgundy], image: IMG.sport4 }],
     images: [
-      { src: IMG.sport4, alt: "Four CoolMesh Sport Boxers in black, navy, charcoal and burgundy" },
-      { src: IMG.sportNavy, alt: "Navy CoolMesh Sport Boxer, front view" },
-      { src: IMG.meshMacro, alt: "Close-up of the perforated mesh vents" },
-      { src: IMG.lifeGym, alt: "Man leaving the gym in joggers" },
+      { src: AIR.main, alt: "Two black AirMesh Bamboo Boxers with the gold-stripe MENXXL waistband" },
+      { src: AIR.pack8, alt: "Eight AirMesh boxers in black, navy, burgundy and grey" },
+      { src: AIR.free, alt: "Old cotton boxers riding up next to the AirMesh that stays flat: no ride-up, soft on skin, no squeezing" },
+      { src: AIR.clouds, alt: "The AirMesh floating on clouds: so comfortable you forget you're wearing them" },
+      { src: AIR.breathe, alt: "Illustration: sweaty cotton versus breathable mesh zones that stay cool and fresh" },
+      { src: AIR.versus, alt: "MENXXL versus ordinary boxers comparison" },
+      { src: AIR.switching, alt: "Why men are switching to MENXXL" },
+      { src: AIR.beforeAfter, alt: "Before: cotton boxers riding up. After: the AirMesh staying put" },
+      { src: AIR.support, alt: "Contoured 3D pouch: support where it counts, comfort without pressure" },
+      { src: AIR.shape, alt: "Ordinary cotton stretches out; MENXXL holds its shape, with a 180-day no-hole guarantee" },
+      { src: AIR.moneyBack, alt: "The most comfortable underwear you've ever worn, or your money back" },
+      { src: AIR.works, alt: "Why it works: 3D contour pouch, flat-lock seams, mesh airflow zones, cool-touch fabric" },
+      { src: AIR.gift, alt: "A MENXXL gift box: the gift he'll actually wear" },
+      { src: AIR.lifestyle, alt: "Man at home in the AirMesh: all-day comfort, desk to gym" },
+      { src: AIR.guarantee, alt: "45-day perfect fit guarantee" },
+      { src: AIR.unbox, alt: "The 8-pack box with the free mystery gift" },
+      { src: AIR.row5, alt: "Five AirMesh boxers in a row" },
     ],
     blurb:
-      "Built for the gym, long shifts and hot days. Perforated mesh zones on the legs let heat out, and a smooth finish keeps thighs from chafing.",
-    bullets: ["Perforated mesh zones for airflow", "Smooth, anti-chafe leg", "Quick-drying, 4-way stretch", "Wide waistband that stays flat"],
+      "Crafted with a soft viscose-from-bamboo body and breathable AirMesh zones. It breathes in the heat, stays put when you move, and feels so light you forget you're wearing it.",
+    bullets: [
+      "Soft viscose made from bamboo, 4-way stretch",
+      "AirMesh zones where you heat up, so sweat dries faster",
+      "Long 6\" leg with a no-ride-up hem",
+      "Contoured 3D pouch: support without squeezing",
+      "Wide waistband that doesn't roll or dig",
+    ],
     details: [
-      "Fabric: 90% viscose made from bamboo, 10% spandex, mesh panels 88% nylon, 12% spandex",
-      "Perforated vents on both legs",
-      "6\" leg with silicone-free gripper hem",
-      "Machine wash cold, tumble dry low",
+      "Body: 95% viscose made from bamboo, 5% spandex",
+      "Mesh zones: micro-perforated knit for airflow",
+      "Contoured 3D pouch and flat-lock seams",
+      "Wide 1.5\" elastic waistband with gold stripe",
+      "Machine wash cold, tumble dry low. Pre-shrunk.",
     ],
   },
   {
@@ -192,9 +235,9 @@ export const PRODUCTS: Product[] = [
   },
   {
     handle: "sport-everyday-pack",
-    name: "Sport + Everyday Pack",
-    short: "Sport + Everyday Pack",
-    sub: "4 Everyday + 4 CoolMesh Sport",
+    name: "AirMesh + Everyday Pack",
+    short: "AirMesh + Everyday Pack",
+    sub: "4 Everyday + 4 AirMesh",
     kind: "bundle",
     single: 89,
     regular: 160,
@@ -203,13 +246,14 @@ export const PRODUCTS: Product[] = [
     badge: "Bundle",
     tiers: [{ n: 1, price: 89, label: "8 pairs", perk: "Free shipping + free wash bag" }],
     images: [
-      { src: IMG.sportEveryday8, alt: "Four Everyday Boxer Briefs above four CoolMesh Sport Boxers" },
+      { src: IMG.sportEveryday8, alt: "Four Everyday Boxer Briefs above four mesh boxers" },
+      { src: AIR.pack8, alt: "AirMesh boxers in four colors" },
       { src: IMG.meshMacro, alt: "Close-up of the mesh vents" },
       { src: IMG.waistband, alt: "The waistband lying flat" },
     ],
-    blurb: "One pair for every day and every workout. Four Everyday Boxer Briefs plus four CoolMesh Sport Boxers, all in one size.",
+    blurb: "One pair for every day and every workout. Four Everyday Boxer Briefs plus four AirMesh Bamboo Boxers, all in one size.",
     bullets: ["8 pairs in one size", "Everyday comfort plus gym-ready airflow", "Ships free with a free wash bag"],
-    includes: ["4 x Everyday Boxer Brief (Classic Mix)", "4 x CoolMesh Sport Boxer (Sport Mix)", "1 x Mesh Wash Bag (free)"],
+    includes: ["4 x Everyday Boxer Brief (Classic Mix)", "4 x AirMesh Bamboo Boxer (Black, Navy, Burgundy, Grey)", "1 x Mesh Wash Bag (free)"],
   },
   {
     handle: "drawer-reset-kit",
@@ -260,9 +304,13 @@ export const ADDONS = PRODUCTS.filter((p) => p.kind === "addon");
 export const findTier = (p: Product, n: number) => p.tiers.find((t) => t.n === n);
 /** What the tier would cost at the single price. Bundles compare against their contents bought separately. */
 export const tierRegular = (p: Product, t: Tier) => (p.regular !== undefined ? r2(p.regular * t.n) : r2(p.single * t.n));
-export const perUnit = (p: Product, t: Tier) => r2(t.price / t.n);
+/** What the tier costs right now: the sale price while the sale runs, otherwise the normal price. */
+export const tierPrice = (t: Tier, now = Date.now()) => (t.sale !== undefined && saleActive(now) ? t.sale : t.price);
+export const tierOffer = (t: Tier, now = Date.now()) => (t.sale !== undefined && saleActive(now) ? t.saleLabel : t.offer);
+export const shownTiers = (p: Product) => p.tiers.filter((t) => !t.hidden);
+export const perUnit = (p: Product, t: Tier, now = Date.now()) => r2(tierPrice(t, now) / t.n);
 /** Lowest per-pair price a product page can advertise. */
-export const fromPrice = (p: Product) => Math.min(...p.tiers.map((t) => t.price / t.n));
+export const fromPrice = (p: Product, now = Date.now()) => Math.min(...p.tiers.map((t) => tierPrice(t, now) / t.n));
 
 /**
  * Stock by size. Replace these with the real counts from your 3PL. The site only says "low stock" when a size is at or
@@ -271,7 +319,7 @@ export const fromPrice = (p: Product) => Math.min(...p.tiers.map((t) => t.price 
 export const LOW_STOCK = 12;
 export const STOCK: Record<string, Partial<Record<Size, number>>> = {
   [EVERYDAY]: { S: 64, M: 210, L: 240, XL: 180, "2XL": 9, "3XL": 7 },
-  [SPORT]: { S: 30, M: 96, L: 110, XL: 11, "2XL": 40, "3XL": 18 },
+  [AIRMESH]: { S: 40, M: 120, L: 140, XL: 96, "2XL": 39, "3XL": 11 },
   "sport-everyday-pack": { S: 20, M: 60, L: 72, XL: 11, "2XL": 30, "3XL": 14 },
   "drawer-reset-kit": { S: 15, M: 40, L: 44, XL: 38, "2XL": 6, "3XL": 5 },
   "boxers-socks-kit": { S: 18, M: 52, L: 61, XL: 47, "2XL": 9, "3XL": 7 },
@@ -279,7 +327,7 @@ export const STOCK: Record<string, Partial<Record<Size, number>>> = {
 export const stockOf = (handle: string, size?: string) => (size ? STOCK[handle]?.[size as Size] ?? 0 : 999);
 
 // Free gift unlocked by cart subtotal. Shown as a line in cart, checkout and the order.
-export const GIFT_TIERS = [{ min: 70, name: "Mesh Wash Bag" }];
+export const GIFT_TIERS = [{ min: 75, name: "Mystery Gift" }];
 
 /**
  * Real customer reviews only. Add them here once customers write them (name, city, text, stars, date).
@@ -291,14 +339,15 @@ export const REVIEWS: { name: string; place: string; title: string; text: string
 
 /** Cart drawer: the next tier up, if there is one. */
 export function nextTier(p: Product, n: number): Tier | null {
-  const i = p.tiers.findIndex((t) => t.n === n);
-  return i >= 0 && i < p.tiers.length - 1 ? p.tiers[i + 1] : null;
+  const tiers = p.tiers;
+  const i = tiers.findIndex((t) => t.n === n);
+  return i >= 0 && i < tiers.length - 1 ? tiers[i + 1] : null;
 }
 
 /** Checkout bumps: low-priced add-ons with a checkout-only price. */
 export const BUMPS: { key: string; handle: string; n: number; price: number; sized: boolean; title: string; text: string }[] = [
   { key: "socks", handle: SOCKS, n: 1, price: 12, sized: false, title: "Add 3 pairs of Bamboo Crew Socks", text: "Soft ribbed crew socks that match your boxers." },
-  { key: "extra2", handle: EVERYDAY, n: 2, price: 20, sized: true, title: "Add 2 more Everyday pairs in your size", text: "Black and navy. Ships in the same box." },
+  { key: "extra2", handle: AIRMESH, n: 2, price: 19.98, sized: true, title: "Add 2 more AirMesh pairs in your size", text: "Black and navy, $9.99 a pair. Ships in the same box." },
   { key: "bag", handle: BAG, n: 1, price: 5, sized: false, title: "Add a Mesh Wash Bag", text: "Keeps your pairs soft wash after wash." },
 ];
 export function pickBumps(handles: string[], hasGift: boolean) {
@@ -315,30 +364,35 @@ export const bumpRegular = (b: (typeof BUMPS)[number]) => r2((findProduct(b.hand
 export type Offer = { key: string; title: string; handles: string[]; price: number; regular: number; pitch: string; image: string; size?: string };
 export type FunnelStep = { offer: Offer; downsell?: Offer };
 
-/** Post-purchase plan: one upsell in the shopper's size (with a cheaper downsell), then one add-on. */
+/**
+ * Post-purchase plan (one click, card saved on the first payment):
+ * 1. 4 more AirMesh pairs in the shopper's size at $9.99 a pair, or 2 pairs at $10.99 if they say no.
+ * 2. 6 pairs of bamboo socks, or 3 Everyday pairs if socks are already in the order.
+ */
 export function planFunnel(lines: { handle: string; size?: string | null }[]): FunnelStep[] {
   const handles = lines.map((l) => l.handle);
   const size = lines.find((l) => l.size)?.size ?? undefined;
   const steps: FunnelStep[] = [];
-  const onlySport = handles.includes(SPORT) && !handles.includes(EVERYDAY) && !handles.some((h) => findProduct(h)?.kind === "bundle");
+  const hasAir = handles.includes(AIRMESH) || handles.includes("sport-everyday-pack");
   if (size) {
-    if (onlySport) {
-      steps.push({
-        offer: { key: "everyday3", title: `3 Everyday Boxer Briefs (size ${size})`, handles: [EVERYDAY], price: 27, regular: 54, image: IMG.pack3, size, pitch: "Your CoolMesh pairs are for the gym. These are for every other day: soft bamboo, 6\" leg, same size." },
-        downsell: { key: "everyday2", title: `2 Everyday Boxer Briefs (size ${size})`, handles: [EVERYDAY], price: 19, regular: 36, image: IMG.frontBlack, size, pitch: "Just two pairs to try the Everyday fit, in your size." },
-      });
-    } else {
-      steps.push({
-        offer: { key: "more3", title: `3 more Everyday pairs (size ${size})`, handles: [EVERYDAY], price: 24, regular: 54, image: IMG.pack3, size, pitch: "Stock up while your order is still open. Three more pairs in black, navy and charcoal, same size, same box." },
-        downsell: { key: "more2", title: `2 more Everyday pairs (size ${size})`, handles: [EVERYDAY], price: 17, regular: 36, image: IMG.frontBlack, size, pitch: "Not three? Take two more pairs in your size for $17." },
-      });
-    }
+    steps.push({
+      offer: {
+        key: "air4", title: `4 more AirMesh pairs (size ${size})`, handles: [AIRMESH], price: 39.96, regular: 99.96, image: AIR.pack8, size,
+        pitch: hasAir
+          ? "Your order is still open, so we can add four more pairs to the same box at $9.99 a pair. Black, navy, burgundy and grey, same size."
+          : "Add the breathable one: four AirMesh pairs in your size at $9.99 a pair, packed in the same box.",
+      },
+      downsell: {
+        key: "air2", title: `2 more AirMesh pairs (size ${size})`, handles: [AIRMESH], price: 21.98, regular: 49.98, image: AIR.main, size,
+        pitch: "Not four? Take two more pairs in your size for $21.98, same box, no extra shipping.",
+      },
+    });
   }
   const hasSocks = handles.some((h) => h === SOCKS || h === "drawer-reset-kit" || h === "boxers-socks-kit");
   if (!hasSocks) {
     steps.push({ offer: { key: "socks6", title: "6 pairs of Bamboo Crew Socks", handles: [SOCKS], price: 19, regular: 36, image: IMG.socks6, pitch: "Matching bamboo crew socks, six pairs. Added to the same box at a price you only see here." } });
-  } else if (size && !handles.includes(SPORT) && !handles.includes("sport-everyday-pack")) {
-    steps.push({ offer: { key: "sport2", title: `2 CoolMesh Sport Boxers (size ${size})`, handles: [SPORT], price: 25, regular: 44, image: IMG.sportNavy, size, pitch: "Two gym-ready pairs with mesh vents, in your size." } });
+  } else if (size) {
+    steps.push({ offer: { key: "everyday3", title: `3 Everyday Boxer Briefs (size ${size})`, handles: [EVERYDAY], price: 27, regular: 54, image: IMG.pack3, size, pitch: "The everyday pair for lighter days: soft bamboo, 6\" leg, same size." } });
   }
   return steps;
 }
