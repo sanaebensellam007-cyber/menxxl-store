@@ -1,0 +1,12 @@
+{
+ "layout": "unfelt",
+ "sections": {
+  "main": {
+   "type": "ufx-app",
+   "settings": {}
+  }
+ },
+ "order": [
+  "main"
+ ]
+}

@@ -1,0 +1,65 @@
+{%- comment -%} The Unfelt website, rendered by assets/unfelt-app.js (built from the menxxl-store repo). The snippet is the same page pre-rendered, for search engines and a fast first paint. {%- endcomment -%}
+{%- liquid
+  assign view = 'home'
+  assign handle = ''
+  case template.name
+    when 'product'
+      assign view = 'product'
+      assign handle = product.handle
+      if handle == 'airmesh-everyday-pack'
+        assign handle = 'sport-everyday-pack'
+      endif
+      assign key = 'p-' | append: handle
+    when 'collection'
+      assign view = 'collection'
+      assign handle = 'all'
+      if collection.handle == 'bundles'
+        assign handle = 'bundles'
+      endif
+      assign key = 'c-' | append: handle
+    when 'page'
+      assign view = 'page'
+      assign handle = page.handle
+      case handle
+        when 'about-us'
+          assign handle = 'about'
+        when 'contact-us'
+          assign handle = 'contact'
+        when 'track-order'
+          assign handle = 'track'
+        when 'returns'
+          assign handle = 'refund'
+      endcase
+      assign key = 'pg-' | append: handle
+    when 'cart'
+      assign key = 'home'
+    else
+      assign key = 'home'
+  endcase
+-%}
+<div id="uf-root" data-view="{{ view }}" data-handle="{{ handle | escape }}" data-ssr="{% if template.name == 'cart' %}0{% else %}1{% endif %}"{% if template.name == 'cart' %} data-open-cart="1"{% endif %}>
+  {%- case key -%}
+    {%- when 'c-all' -%}{%- render 'ufx-c-all' -%}
+    {%- when 'c-bundles' -%}{%- render 'ufx-c-bundles' -%}
+    {%- when 'home' -%}{%- render 'ufx-home' -%}
+    {%- when 'p-airmesh-boxer' -%}{%- render 'ufx-p-airmesh-boxer' -%}
+    {%- when 'p-bamboo-crew-socks' -%}{%- render 'ufx-p-bamboo-crew-socks' -%}
+    {%- when 'p-boxers-socks-kit' -%}{%- render 'ufx-p-boxers-socks-kit' -%}
+    {%- when 'p-drawer-reset-kit' -%}{%- render 'ufx-p-drawer-reset-kit' -%}
+    {%- when 'p-everyday-boxer-brief' -%}{%- render 'ufx-p-everyday-boxer-brief' -%}
+    {%- when 'p-mesh-wash-bag' -%}{%- render 'ufx-p-mesh-wash-bag' -%}
+    {%- when 'p-sport-everyday-pack' -%}{%- render 'ufx-p-sport-everyday-pack' -%}
+    {%- when 'pg-about' -%}{%- render 'ufx-pg-about' -%}
+    {%- when 'pg-contact' -%}{%- render 'ufx-pg-contact' -%}
+    {%- when 'pg-privacy' -%}{%- render 'ufx-pg-privacy' -%}
+    {%- when 'pg-refund' -%}{%- render 'ufx-pg-refund' -%}
+    {%- when 'pg-shipping' -%}{%- render 'ufx-pg-shipping' -%}
+    {%- when 'pg-size-guide' -%}{%- render 'ufx-pg-size-guide' -%}
+    {%- when 'pg-terms' -%}{%- render 'ufx-pg-terms' -%}
+    {%- when 'pg-track' -%}{%- render 'ufx-pg-track' -%}
+    {%- else -%}
+  {%- endcase -%}
+</div>
+{% schema %}
+{ "name": "Unfelt site", "settings": [ { "type": "paragraph", "content": "This page is the Unfelt website. Its layout and text come from the site code, not from these settings." } ] }
+{% endschema %}
