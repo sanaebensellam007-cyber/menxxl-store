@@ -96,7 +96,8 @@
    ],
    "settings": {
     "color_scheme": "scheme-3",
-    "heading": "<small>Your boys deserve</small> Better.",
+    "kicker": "Your boys deserve",
+ "heading": "Better.",
     "text": "Most boxers just don't cut it. We listened to what men hate, and built the AirMesh to end it.",
     "button_label": "Try it today, risk-free!",
     "button_link": "shopify://products/airmesh-boxer"
