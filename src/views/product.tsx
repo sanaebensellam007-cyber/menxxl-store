@@ -24,7 +24,7 @@ import {
   type Tier,
 } from "../store/catalog";
 import { Pic } from "../store/pic";
-import { Compare, FaqList, Features, Guarantee, ProductCard, ReviewWall, STORE_FAQ, ShipCutoff, SizeChart, TrustStrip, parts, useNow, type Qa } from "../store/sections";
+import { Compare, FaqList, Features, Guarantee, ProductCard, ReviewWall, RiskFree, STORE_FAQ, ShipCutoff, SizeChart, TrustStrip, parts, useNow, type Qa } from "../store/sections";
 import { Glyph, PayIcons, Tick } from "../store/ui";
 import { ExpressPay } from "./express-pay";
 
@@ -380,20 +380,6 @@ const ICONS = [
   { icon: "shield" as const, label: "Anti-chafe long leg" },
   { icon: "leaf" as const, label: "Soft bamboo viscose" },
 ];
-
-/** The yellow "Try it risk-free" button with the two guarantee badges, repeated down the page like BoxHero. */
-function RiskFree() {
-  return (
-    <div className="mx-riskfree">
-      <a className="mx-riskfree-btn" href="#mx-size">Try it risk-free</a>
-      <div className="mx-riskfree-badges">
-        <span><Glyph name="shield" size={22} /><span><b>{STORE.returnDays}-day</b> money-back guarantee</span></span>
-        <i aria-hidden="true" />
-        <span><Glyph name="return" size={22} /><span><b>Free exchanges,</b> no questions asked</span></span>
-      </div>
-    </div>
-  );
-}
 
 function EndBanner() {
   return (

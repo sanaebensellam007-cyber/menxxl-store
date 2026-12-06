@@ -358,3 +358,18 @@ export const STORE_FAQ: Qa[] = [
   { q: "What does the 180-day no-hole guarantee cover?", a: "If a pair gets a hole or a split seam in normal wear within 180 days of delivery, send us a photo and we ship a new pair free." },
   { q: "Is checkout secure?", a: "Yes. Payments are processed by Stripe. Card details go straight to Stripe and never touch our servers." },
 ];
+
+/** The yellow "Try it risk-free" button with the two guarantee badges, repeated down the page like BoxHero. */
+export function RiskFree({ href = "#mx-size", label = "Try it risk-free" }: { href?: string; label?: string }) {
+  return (
+    <div className="mx-riskfree">
+      <a className="mx-riskfree-btn" href={href}>{label}</a>
+      <div className="mx-riskfree-badges">
+        <span><Glyph name="shield" size={22} /><span><b>{STORE.returnDays}-day</b> money-back guarantee</span></span>
+        <i aria-hidden="true" />
+        <span><Glyph name="return" size={22} /><span><b>Free exchanges,</b> no questions asked</span></span>
+      </div>
+    </div>
+  );
+}
+

@@ -64,3 +64,11 @@ export const UGC: { src: string; poster: string; title: string }[] = [
   { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_003228_91be454a-ddb5-42e3-8d20-0386de82ba45.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/49298f22-7821-4e4c-80ee-98fedc048c5f.jpg", title: "The gift he'll actually wear" },
   { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_003228_8c4fbc31-a93e-4133-9f00-5f779f662c52.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/23451766-0089-43f5-ba7e-0bd7e1f81fd7.jpg", title: "This week's pack deals" },
 ];
+
+/** Home page section images (Dec 6). */
+export const HOME = {
+  waistband: v("20261206_004742_e69c01d7-9d6a-4d1a-a931-1c47d4b304a6"),
+  wash: v("20261206_004559_3c0c805b-447d-4e87-8b14-1f262d944b36"),
+  mesh: v("20261206_004559_e5911146-136a-4c3c-8c80-c254706c2312"),
+  gift: v("20261206_004559_04cd3c61-6ef1-4bdc-968b-ca8b32f992fc"),
+};
