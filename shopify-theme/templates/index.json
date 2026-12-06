@@ -1,0 +1,639 @@
+{
+ "sections": {
+  "hero": {
+   "type": "uf-hero",
+   "settings": {
+    "image": "shopify://shop_images/uf-hero-wide.png",
+    "image_mobile": "shopify://shop_images/uf-hero-tall.png",
+    "button_label": "Shop now",
+    "button_link": "shopify://products/airmesh-boxer",
+    "sale_title": "Cyber Week <em>Sale</em>",
+    "sale_offer": "Up to <b>60%</b> OFF + <i>free pairs</i>",
+    "sale_sub": "Stock up during our biggest sale of the year.",
+    "title": "The <em>AirMesh</em>",
+    "offer": "Packs from <b>$13.33</b> a pair",
+    "sub": "Bamboo boxers that breathe, stay put and last.",
+    "guarantee": "45-day money-back guarantee",
+    "strip": "Underwear you <b>forget you're wearing.</b>"
+   }
+  },
+  "stats": {
+   "type": "uf-stats",
+   "blocks": {
+    "s1": {
+     "type": "stat",
+     "settings": {
+      "big": "45-Day",
+      "small": "Money-back guarantee"
+     }
+    },
+    "s2": {
+     "type": "stat",
+     "settings": {
+      "big": "180-Day",
+      "small": "No-hole guarantee"
+     }
+    },
+    "s3": {
+     "type": "stat",
+     "settings": {
+      "big": "1 Day",
+      "small": "US dispatch"
+     }
+    }
+   },
+   "block_order": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "settings": {}
+  },
+  "loved": {
+   "type": "featured-collection",
+   "settings": {
+    "collection": "shop",
+    "title": "Our most loved. <em>Your new go-to.</em>",
+    "heading_size": "h1",
+    "products_to_show": 8,
+    "columns_desktop": 4,
+    "show_view_all": false,
+    "color_scheme": "scheme-1",
+    "image_ratio": "square",
+    "columns_mobile": "2",
+    "swipe_on_mobile": true,
+    "padding_top": 48,
+    "padding_bottom": 48,
+    "quick_add": "none",
+    "description": "<p>Made from our soft bamboo blend, these best-sellers bring all-day softness, airflow and a fit that stays put.</p>",
+    "show_description": true
+   }
+  },
+  "band": {
+   "type": "image-banner",
+   "blocks": {},
+   "block_order": [],
+   "settings": {
+    "image": "shopify://shop_images/uf-waistband.png",
+    "image_height": "adapt",
+    "show_text_box": false,
+    "image_overlay_opacity": 0,
+    "color_scheme": "scheme-1",
+    "stack_images_on_mobile": true,
+    "show_text_below": false,
+    "desktop_content_position": "middle-center",
+    "desktop_content_alignment": "center",
+    "mobile_content_alignment": "center",
+    "image_behavior": "none"
+   }
+  },
+  "pains": {
+   "type": "uf-pains",
+   "blocks": {
+    "p0": {
+     "type": "tab",
+     "settings": {
+      "title": "Sweat",
+      "problem": "Solid cotton traps heat. By lunch it's damp, by evening it's a swamp.",
+      "change": "Open-knit mesh side panels sit right where heat builds, so air can actually move.",
+      "feel": "Cooler and drier through the commute, the shift and the gym."
+     }
+    },
+    "p1": {
+     "type": "tab",
+     "settings": {
+      "title": "Ride-Up",
+      "problem": "Loose legs creep up your thighs and bunch every time you walk or sit.",
+      "change": "A snug trunk leg and four-way stretch that springs back into place.",
+      "feel": "No tugging at your legs in public. They stay where you put them."
+     }
+    },
+    "p2": {
+     "type": "tab",
+     "settings": {
+      "title": "Rolling Waistbands",
+      "problem": "Thin elastic folds over, digs in and gives up after a few washes.",
+      "change": "A wide, soft waistband that lies flat and keeps its stretch.",
+      "feel": "No rolling, no red marks, no adjusting under your shirt."
+     }
+    },
+    "p3": {
+     "type": "tab",
+     "settings": {
+      "title": "Itch Or Chafe",
+      "problem": "Scratchy fabric and raised seams rub the places you least want rubbed.",
+      "change": "Smooth viscose made from bamboo, flat-lock seams and no itchy tag.",
+      "feel": "Soft enough that you forget you're wearing them."
+     }
+    }
+   },
+   "block_order": [
+    "p0",
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "settings": {
+    "color_scheme": "scheme-3",
+    "heading": "<small>Your boys deserve</small> Better.",
+    "text": "Most boxers just don't cut it. We listened to what men hate, and built the AirMesh to end it.",
+    "button_label": "Try it today, risk-free!",
+    "button_link": "shopify://products/airmesh-boxer"
+   }
+  },
+  "tech": {
+   "type": "image-with-text",
+   "blocks": {
+    "h": {
+     "type": "heading",
+     "settings": {
+      "heading": "AirMesh\u2122 Technology",
+      "heading_size": "h1"
+     }
+    },
+    "t": {
+     "type": "text",
+     "settings": {
+      "text": "<p><strong>Built for maximum breathability, all-day freshness.</strong></p><p>Perforated mesh panels put airflow exactly where you need it most, so heat can escape and sweat dries faster. You stay cool and comfortable whatever your day looks like.</p>",
+      "text_style": "body"
+     }
+    },
+    "b": {
+     "type": "button",
+     "settings": {
+      "button_label": "Shop now",
+      "button_link": "shopify://products/airmesh-boxer",
+      "button_style_secondary": false
+     }
+    }
+   },
+   "block_order": [
+    "h",
+    "t",
+    "b"
+   ],
+   "settings": {
+    "image": "shopify://shop_images/uf-mesh.png",
+    "height": "adapt",
+    "desktop_image_width": "medium",
+    "layout": "image_first",
+    "content_layout": "no-overlap",
+    "desktop_content_position": "middle",
+    "desktop_content_alignment": "left",
+    "mobile_content_alignment": "left",
+    "section_color_scheme": "scheme-1",
+    "color_scheme": "scheme-1",
+    "image_behavior": "none",
+    "padding_top": 40,
+    "padding_bottom": 40
+   }
+  },
+  "tiles": {
+   "type": "multicolumn",
+   "blocks": {
+    "c0": {
+     "type": "column",
+     "settings": {
+      "title": "AirMesh Bamboo Boxers",
+      "text": "",
+      "link_label": "Shop AirMesh",
+      "link": "shopify://products/airmesh-boxer",
+      "image": "shopify://shop_images/uf-main.png"
+     }
+    },
+    "c1": {
+     "type": "column",
+     "settings": {
+      "title": "Shop all",
+      "text": "",
+      "link_label": "Shop all",
+      "link": "shopify://collections/shop",
+      "image": "shopify://shop_images/uf-pack8.png"
+     }
+    },
+    "c2": {
+     "type": "column",
+     "settings": {
+      "title": "Bundles & Socks",
+      "text": "",
+      "link_label": "Shop bundles",
+      "link": "shopify://collections/bundles",
+      "image": "shopify://shop_images/uf-unbox.png"
+     }
+    }
+   },
+   "block_order": [
+    "c0",
+    "c1",
+    "c2"
+   ],
+   "settings": {
+    "title": "Other men's favorites",
+    "heading_size": "h1",
+    "image_width": "full",
+    "image_ratio": "square",
+    "columns_desktop": 3,
+    "column_alignment": "left",
+    "background_style": "none",
+    "color_scheme": "scheme-1",
+    "columns_mobile": "1",
+    "swipe_on_mobile": false,
+    "padding_top": 48,
+    "padding_bottom": 48,
+    "button_label": "",
+    "button_link": ""
+   }
+  },
+  "quote": {
+   "type": "rich-text",
+   "blocks": {
+    "h": {
+     "type": "heading",
+     "settings": {
+      "heading": "The best underwear is the kind you <em>never feel</em>. No riding up, no rolling, no readjusting.",
+      "heading_size": "h1"
+     }
+    },
+    "c": {
+     "type": "caption",
+     "settings": {
+      "caption": "The Unfelt promise",
+      "text_style": "caption-with-letter-spacing",
+      "text_size": "medium"
+     }
+    }
+   },
+   "block_order": [
+    "h",
+    "c"
+   ],
+   "settings": {
+    "color_scheme": "scheme-2",
+    "full_width": true,
+    "padding_top": 72,
+    "padding_bottom": 72,
+    "desktop_content_position": "center",
+    "content_alignment": "center"
+   }
+  },
+  "wash": {
+   "type": "image-with-text",
+   "blocks": {
+    "h": {
+     "type": "heading",
+     "settings": {
+      "heading": "180-Day No-Hole Guarantee",
+      "heading_size": "h1"
+     }
+    },
+    "t": {
+     "type": "text",
+     "settings": {
+      "text": "<p>Our boxers are pre-shrunk and built to hold their shape. If a pair gets a hole or a split seam in normal wear within <strong>180 days</strong>, we send you a new one. Free.</p>",
+      "text_style": "body"
+     }
+    },
+    "b": {
+     "type": "button",
+     "settings": {
+      "button_label": "Try it today, risk-free!",
+      "button_link": "shopify://products/airmesh-boxer",
+      "button_style_secondary": false
+     }
+    }
+   },
+   "block_order": [
+    "h",
+    "t",
+    "b"
+   ],
+   "settings": {
+    "image": "shopify://shop_images/uf-wash.png",
+    "height": "adapt",
+    "desktop_image_width": "medium",
+    "layout": "text_first",
+    "content_layout": "no-overlap",
+    "desktop_content_position": "middle",
+    "desktop_content_alignment": "left",
+    "mobile_content_alignment": "left",
+    "section_color_scheme": "scheme-1",
+    "color_scheme": "scheme-1",
+    "image_behavior": "none",
+    "padding_top": 40,
+    "padding_bottom": 40
+   }
+  },
+  "pricing": {
+   "type": "image-with-text",
+   "blocks": {
+    "h": {
+     "type": "heading",
+     "settings": {
+      "heading": "Transparent pricing",
+      "heading_size": "h1"
+     }
+    },
+    "t": {
+     "type": "text",
+     "settings": {
+      "text": "<p>Great underwear shouldn't come with a department-store markup. The struck-out price is our real single-pair price, and a sale ends when its timer does.</p>",
+      "text_style": "body"
+     }
+    },
+    "b": {
+     "type": "button",
+     "settings": {
+      "button_label": "Shop the packs",
+      "button_link": "shopify://products/airmesh-boxer",
+      "button_style_secondary": false
+     }
+    }
+   },
+   "block_order": [
+    "h",
+    "t",
+    "b"
+   ],
+   "settings": {
+    "image": "shopify://shop_images/uf-lifestyle.png",
+    "height": "adapt",
+    "desktop_image_width": "medium",
+    "layout": "image_first",
+    "content_layout": "no-overlap",
+    "desktop_content_position": "middle",
+    "desktop_content_alignment": "left",
+    "mobile_content_alignment": "left",
+    "section_color_scheme": "scheme-1",
+    "color_scheme": "scheme-1",
+    "image_behavior": "none",
+    "padding_top": 40,
+    "padding_bottom": 40
+   }
+  },
+  "pillars": {
+   "type": "multicolumn",
+   "blocks": {
+    "c0": {
+     "type": "column",
+     "settings": {
+      "title": "Sold direct",
+      "text": "<p>No retail middlemen. Factory to our US warehouse to your door.</p>",
+      "link_label": "",
+      "link": ""
+     }
+    },
+    "c1": {
+     "type": "column",
+     "settings": {
+      "title": "Better materials",
+      "text": "<p>95% viscose made from bamboo, 5% spandex. Soft, light, breathable.</p>",
+      "link_label": "",
+      "link": ""
+     }
+    },
+    "c2": {
+     "type": "column",
+     "settings": {
+      "title": "Honest pricing",
+      "text": "<p>The struck-out price is our real single-pair price. Sales end when the timer does.</p>",
+      "link_label": "",
+      "link": ""
+     }
+    },
+    "c3": {
+     "type": "column",
+     "settings": {
+      "title": "Full transparency",
+      "text": "<p>Clear shipping costs, no subscriptions, no surprise fees at checkout.</p>",
+      "link_label": "",
+      "link": ""
+     }
+    }
+   },
+   "block_order": [
+    "c0",
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "settings": {
+    "title": "",
+    "heading_size": "h1",
+    "image_width": "full",
+    "image_ratio": "square",
+    "columns_desktop": 4,
+    "column_alignment": "left",
+    "background_style": "none",
+    "color_scheme": "scheme-3",
+    "columns_mobile": "1",
+    "swipe_on_mobile": false,
+    "padding_top": 48,
+    "padding_bottom": 48,
+    "button_label": "",
+    "button_link": ""
+   }
+  },
+  "reasons": {
+   "type": "multicolumn",
+   "blocks": {
+    "c0": {
+     "type": "column",
+     "settings": {
+      "title": "Built to perform all day",
+      "text": "<p>Mesh side panels, a waistband that doesn't roll and a contour pouch, made to keep up with every move.</p>",
+      "link_label": "",
+      "link": "",
+      "image": "shopify://shop_images/uf-works.png"
+     }
+    },
+    "c1": {
+     "type": "column",
+     "settings": {
+      "title": "Comfort like nothing else",
+      "text": "<p>Snug, light and no adjusting. No chafing, no riding up, just a smooth second-skin feel.</p>",
+      "link_label": "",
+      "link": "",
+      "image": "shopify://shop_images/uf-free.png"
+     }
+    },
+    "c2": {
+     "type": "column",
+     "settings": {
+      "title": "Made to last",
+      "text": "<p>Pre-shrunk and built to hold its shape, backed by our 180-day no-hole guarantee.</p>",
+      "link_label": "",
+      "link": "",
+      "image": "shopify://shop_images/uf-shape.png"
+     }
+    },
+    "c3": {
+     "type": "column",
+     "settings": {
+      "title": "Zero risk to try",
+      "text": "<p>Wear them for 45 days. Not the best pair you own? Full refund, no need to send them back.</p>",
+      "link_label": "",
+      "link": "",
+      "image": "shopify://shop_images/uf-moneyback.png"
+     }
+    }
+   },
+   "block_order": [
+    "c0",
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "settings": {
+    "title": "4 Reasons Why",
+    "heading_size": "h1",
+    "image_width": "full",
+    "image_ratio": "square",
+    "columns_desktop": 4,
+    "column_alignment": "left",
+    "background_style": "none",
+    "color_scheme": "scheme-1",
+    "columns_mobile": "1",
+    "swipe_on_mobile": false,
+    "padding_top": 48,
+    "padding_bottom": 48,
+    "button_label": "Try it today, risk-free!",
+    "button_link": "shopify://products/airmesh-boxer"
+   }
+  },
+  "promise": {
+   "type": "image-with-text",
+   "blocks": {
+    "h": {
+     "type": "heading",
+     "settings": {
+      "heading": "The Unfelt Guarantee",
+      "heading_size": "h1"
+     }
+    },
+    "t": {
+     "type": "text",
+     "settings": {
+      "text": "<p><strong>Viscose made from bamboo.</strong> A smooth bamboo-based fabric that feels cool and light against your skin.</p><p><strong>45-Day Money-Back Guarantee.</strong> Love them or get a full refund. Worn pairs included, no need to send them back.</p><p><strong>Real support from real people.</strong> Write to support@wearunfelt.com and a person answers within one business day.</p><p><strong>Safe, encrypted payments.</strong> Checkout runs on Shopify Payments. We never see your card number.</p>",
+      "text_style": "body"
+     }
+    },
+    "b": {
+     "type": "button",
+     "settings": {
+      "button_label": "Shop now",
+      "button_link": "shopify://products/airmesh-boxer",
+      "button_style_secondary": false
+     }
+    }
+   },
+   "block_order": [
+    "h",
+    "t",
+    "b"
+   ],
+   "settings": {
+    "image": "shopify://shop_images/uf-gift.png",
+    "height": "adapt",
+    "desktop_image_width": "medium",
+    "layout": "image_first",
+    "content_layout": "no-overlap",
+    "desktop_content_position": "middle",
+    "desktop_content_alignment": "left",
+    "mobile_content_alignment": "left",
+    "section_color_scheme": "scheme-3",
+    "color_scheme": "scheme-3",
+    "image_behavior": "none",
+    "padding_top": 40,
+    "padding_bottom": 40
+   }
+  },
+  "faq": {
+   "type": "collapsible-content",
+   "blocks": {
+    "q0": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "How do they fit?",
+      "icon": "none",
+      "row_content": "<p>True to size. Pick your usual size, or check the size chart. If the fit is off, we exchange your size free within 45 days, even if you wore them.</p>"
+     }
+    },
+    "q1": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "What is bamboo viscose?",
+      "icon": "none",
+      "row_content": "<p>It is a soft fiber made from bamboo pulp. It feels smoother than cotton, breathes well and drapes nicely. By law it is labeled viscose (or rayon) made from bamboo, and that is exactly what ours is.</p>"
+     }
+    },
+    "q2": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "How fast do you ship?",
+      "icon": "none",
+      "row_content": "<p>Orders placed before 1 PM Eastern on a business day ship the same day from our US warehouse. Delivery takes 3 to 5 business days. Shipping is free over $50, otherwise $5.95.</p>"
+     }
+    },
+    "q3": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "What if I don't like them?",
+      "icon": "none",
+      "row_content": "<p>Email support@wearunfelt.com within 45 days of delivery. We refund you in full or exchange your size, even if you wore and washed them. No need to send worn underwear back.</p>"
+     }
+    },
+    "q4": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "What does the 180-day no-hole guarantee cover?",
+      "icon": "none",
+      "row_content": "<p>If a pair gets a hole or a split seam in normal wear within 180 days of delivery, send us a photo and we ship a new pair free.</p>"
+     }
+    },
+    "q5": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "Is checkout secure?",
+      "icon": "none",
+      "row_content": "<p>Yes. Payments are processed by Shopify Payments. Card details are encrypted and never touch our servers.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+   ],
+   "settings": {
+    "heading": "Questions? We've got answers.",
+    "heading_size": "h1",
+    "heading_alignment": "center",
+    "layout": "none",
+    "color_scheme": "scheme-1",
+    "container_color_scheme": "scheme-3",
+    "open_first_collapsible_row": false,
+    "padding_top": 48,
+    "padding_bottom": 48
+   }
+  }
+ },
+ "order": [
+  "hero",
+  "stats",
+  "loved",
+  "band",
+  "pains",
+  "tech",
+  "tiles",
+  "quote",
+  "wash",
+  "pricing",
+  "pillars",
+  "reasons",
+  "promise",
+  "faq"
+ ]
+}

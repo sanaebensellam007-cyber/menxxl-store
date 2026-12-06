@@ -1,0 +1,56 @@
+{%- capture uf_sale -%}{%- render 'uf-sale-state' -%}{%- endcapture -%}
+{%- assign uf_end = settings.uf_sale_ends | date: '%s' -%}
+<section class="uf-hero">
+  <div class="uf-hero__bg">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '900, 1400, 1900, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', class: 'uf-hero__img uf-hero__img--wide', alt: '' }}
+    {%- endif -%}
+    {%- if section.settings.image_mobile != blank -%}
+      {{ section.settings.image_mobile | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '100vw', loading: 'eager', class: 'uf-hero__img uf-hero__img--tall', alt: '' }}
+    {%- endif -%}
+  </div>
+  <div class="uf-hero__in page-width">
+    {%- if uf_sale == 'on' -%}
+      <div class="uf-if-sale">
+        <h1 class="uf-hero__h">{{ section.settings.sale_title }}</h1>
+        <p class="uf-hero__offer">{{ section.settings.sale_offer }}</p>
+        <p class="uf-hero__sub">{{ section.settings.sale_sub }}</p>
+      </div>
+    {%- endif -%}
+    <div {% if uf_sale == 'on' %}class="uf-if-normal"{% endif %}>
+      <h1 class="uf-hero__h">{{ section.settings.title }}</h1>
+      <p class="uf-hero__offer">{{ section.settings.offer }}</p>
+      <p class="uf-hero__sub">{{ section.settings.sub }}</p>
+    </div>
+    {%- if section.settings.button_label != blank -%}
+      <a class="uf-hero__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+    <div class="uf-hero__meta">
+      {%- if uf_sale == 'on' -%}<span class="uf-if-sale">Ends in <b data-uf-clock data-end="{{ uf_end }}">&nbsp;</b></span>{%- endif -%}
+      {%- if section.settings.guarantee != blank -%}<span>{{ section.settings.guarantee }}</span>{%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.strip != blank -%}<p class="uf-hero__strip">{{ section.settings.strip }}</p>{%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Unfelt hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (desktop)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image (mobile)" },
+    { "type": "header", "content": "While the sale runs" },
+    { "type": "inline_richtext", "id": "sale_title", "label": "Title", "default": "Cyber Week <em>Sale</em>" },
+    { "type": "inline_richtext", "id": "sale_offer", "label": "Offer", "default": "Up to <b>60%</b> OFF + <i>free pairs</i>" },
+    { "type": "inline_richtext", "id": "sale_sub", "label": "Subtext", "default": "Stock up during our biggest sale of the year." },
+    { "type": "header", "content": "No sale running" },
+    { "type": "inline_richtext", "id": "title", "label": "Title", "default": "The <em>AirMesh</em>" },
+    { "type": "inline_richtext", "id": "offer", "label": "Offer", "default": "Packs from <b>$13.33</b> a pair" },
+    { "type": "inline_richtext", "id": "sub", "label": "Subtext", "default": "Bamboo boxers that breathe, stay put and last." },
+    { "type": "header", "content": "Always" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "guarantee", "label": "Guarantee line", "default": "45-day money-back guarantee" },
+    { "type": "inline_richtext", "id": "strip", "label": "Bottom strip", "default": "Underwear you <b>forget you're wearing.</b>" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,47 @@
+<section class="uf-pains color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <h2 class="uf-pains__h">{{ section.settings.heading }}</h2>
+    {%- if section.settings.text != blank -%}<p class="uf-center uf-muted">{{ section.settings.text }}</p>{%- endif -%}
+    <div class="uf-tabs" role="tablist">
+      {%- for block in section.blocks -%}
+        <button type="button" role="tab" id="uf-tab-{{ block.id }}" aria-controls="uf-panel-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-uf-tab>{{ block.settings.title }}</button>
+      {%- endfor -%}
+    </div>
+    {%- for block in section.blocks -%}
+      <div class="uf-paincards" role="tabpanel" id="uf-panel-{{ block.id }}" aria-labelledby="uf-tab-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+        <article><p>{{ block.settings.problem }}</p><footer>The problem</footer></article>
+        <article><p>{{ block.settings.change }}</p><footer>What we changed</footer></article>
+        <article><p>{{ block.settings.feel }}</p><footer>What you feel</footer></article>
+      </div>
+    {%- endfor -%}
+    {%- if section.settings.button_label != blank -%}
+      <p class="uf-center"><a class="uf-riskfree" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a></p>
+    {%- endif -%}
+  </div>
+  <script>
+    (() => {
+      const root = document.currentScript.closest('section');
+      root.querySelectorAll('[data-uf-tab]').forEach((t) => t.addEventListener('click', () => {
+        root.querySelectorAll('[data-uf-tab]').forEach((x) => x.setAttribute('aria-selected', x === t));
+        root.querySelectorAll('[role=tabpanel]').forEach((p) => (p.hidden = p.id !== t.getAttribute('aria-controls')));
+      }));
+    })();
+  </script>
+</section>
+{% schema %}
+{
+  "name": "Unfelt problem tabs",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "<small>Your boys deserve</small> Better." },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Try it today, risk-free!" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [ { "type": "tab", "name": "Tab", "settings": [
+    { "type": "text", "id": "title", "label": "Tab title", "default": "Sweat" },
+    { "type": "textarea", "id": "problem", "label": "The problem" },
+    { "type": "textarea", "id": "change", "label": "What we changed" },
+    { "type": "textarea", "id": "feel", "label": "What you feel" } ] } ]
+}
+{% endschema %}

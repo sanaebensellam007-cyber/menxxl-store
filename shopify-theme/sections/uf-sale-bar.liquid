@@ -1,0 +1,24 @@
+{%- capture uf_sale -%}{%- render 'uf-sale-state' -%}{%- endcapture -%}
+{%- if uf_sale == 'on' -%}
+  {%- assign uf_end = settings.uf_sale_ends | date: '%s' -%}
+  <div class="uf-salebar uf-if-sale" role="region" aria-label="{{ settings.uf_sale_label | escape }}">
+    <a class="uf-salebar__in" href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+      <b class="uf-salebar__title">{{ settings.uf_sale_label }}</b>
+      <span class="uf-salebar__text">{{ settings.uf_sale_headline }}</span>
+      <span class="uf-salebar__clock">{{ section.settings.ends_label }} <span data-uf-clock data-end="{{ uf_end }}">&nbsp;</span></span>
+    </a>
+  </div>
+{%- elsif section.settings.fallback_text != blank -%}
+  <div class="uf-salebar uf-salebar--plain"><span class="uf-salebar__in">{{ section.settings.fallback_text }}</span></div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Sale countdown bar",
+  "settings": [
+    { "type": "paragraph", "content": "The sale name, headline and dates are set in Theme settings > Unfelt sale. The bar hides by itself when the sale ends." },
+    { "type": "text", "id": "ends_label", "label": "Countdown label", "default": "Ends in" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "fallback_text", "label": "Text when no sale is running", "default": "Free US shipping on orders $50+ · 45-day money-back guarantee" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,147 @@
+{
+ "sections": {
+  "main": {
+   "type": "uf-pack-product",
+   "blocks": {
+    "t0": {
+     "type": "trust",
+     "settings": {
+      "text": "Free US shipping on orders $50+"
+     }
+    },
+    "t1": {
+     "type": "trust",
+     "settings": {
+      "text": "45-day perfect fit guarantee, worn pairs included"
+     }
+    },
+    "t2": {
+     "type": "trust",
+     "settings": {
+      "text": "180-day no-hole guarantee"
+     }
+    },
+    "t3": {
+     "type": "trust",
+     "settings": {
+      "text": "Secure checkout with Shopify Payments"
+     }
+    },
+    "a0": {
+     "type": "accordion",
+     "settings": {
+      "heading": "Shipping & returns",
+      "text": "<p>Orders placed before 1 PM Eastern on a business day ship the same day. Delivery takes 3 to 5 business days. Free shipping on orders of $50 or more, otherwise $5.95.</p><p>Not happy within 45 days? Email support@wearunfelt.com for a free size exchange or a full refund, even if you wore them. <a href=\"/pages/returns\">Full details</a>.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "a0"
+   ],
+   "settings": {
+    "color_scheme": "scheme-1",
+    "size_page": "size-guide",
+    "sale_badge": ""
+   }
+  },
+  "faq": {
+   "type": "collapsible-content",
+   "blocks": {
+    "q0": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "How do they fit?",
+      "icon": "none",
+      "row_content": "<p>True to size. Pick your usual size, or check the size chart. If the fit is off, we exchange your size free within 45 days, even if you wore them.</p>"
+     }
+    },
+    "q1": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "What is bamboo viscose?",
+      "icon": "none",
+      "row_content": "<p>It is a soft fiber made from bamboo pulp. It feels smoother than cotton, breathes well and drapes nicely. By law it is labeled viscose (or rayon) made from bamboo, and that is exactly what ours is.</p>"
+     }
+    },
+    "q2": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "How fast do you ship?",
+      "icon": "none",
+      "row_content": "<p>Orders placed before 1 PM Eastern on a business day ship the same day from our US warehouse. Delivery takes 3 to 5 business days. Shipping is free over $50, otherwise $5.95.</p>"
+     }
+    },
+    "q3": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "What if I don't like them?",
+      "icon": "none",
+      "row_content": "<p>Email support@wearunfelt.com within 45 days of delivery. We refund you in full or exchange your size, even if you wore and washed them. No need to send worn underwear back.</p>"
+     }
+    },
+    "q4": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "What does the 180-day no-hole guarantee cover?",
+      "icon": "none",
+      "row_content": "<p>If a pair gets a hole or a split seam in normal wear within 180 days of delivery, send us a photo and we ship a new pair free.</p>"
+     }
+    },
+    "q5": {
+     "type": "collapsible_row",
+     "settings": {
+      "heading": "Is checkout secure?",
+      "icon": "none",
+      "row_content": "<p>Yes. Payments are processed by Shopify Payments. Card details are encrypted and never touch our servers.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "q0",
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+   ],
+   "settings": {
+    "heading": "Questions? We've got answers.",
+    "heading_size": "h1",
+    "heading_alignment": "center",
+    "layout": "none",
+    "color_scheme": "scheme-1",
+    "container_color_scheme": "scheme-3",
+    "open_first_collapsible_row": false,
+    "padding_top": 48,
+    "padding_bottom": 48
+   }
+  },
+  "more": {
+   "type": "featured-collection",
+   "settings": {
+    "collection": "shop",
+    "title": "Complete your drawer",
+    "heading_size": "h1",
+    "products_to_show": 4,
+    "columns_desktop": 4,
+    "show_view_all": false,
+    "color_scheme": "scheme-1",
+    "image_ratio": "square",
+    "columns_mobile": "2",
+    "swipe_on_mobile": true,
+    "padding_top": 48,
+    "padding_bottom": 48,
+    "quick_add": "none"
+   }
+  }
+ },
+ "order": [
+  "main",
+  "faq",
+  "more"
+ ]
+}

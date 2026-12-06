@@ -1,0 +1,14 @@
+<section class="uf-stats">
+  <div class="page-width uf-stats__in">
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}><b>{{ block.settings.big }}</b><span>{{ block.settings.small }}</span></div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Unfelt proof row",
+  "max_blocks": 4,
+  "blocks": [ { "type": "stat", "name": "Item", "settings": [ { "type": "text", "id": "big", "label": "Big text", "default": "45-Day" }, { "type": "text", "id": "small", "label": "Small text", "default": "Money-back guarantee" } ] } ]
+}
+{% endschema %}

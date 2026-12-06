@@ -1,0 +1,274 @@
+{%- comment -%}
+  Unfelt product page: gallery, pack picker (from the product's custom.packs metafield), options, add to cart.
+  Sale prices show only while the sale in Theme settings > Unfelt sale runs; the automatic discounts in Shopify admin charge them.
+{%- endcomment -%}
+{%- capture uf_sale -%}{%- render 'uf-sale-state' -%}{%- endcapture -%}
+{%- liquid
+  assign packs = product.metafields.custom.packs.value
+  assign subtitle = product.metafields.custom.subtitle.value
+  assign sale_on = false
+  if uf_sale == 'on'
+    assign sale_on = true
+  endif
+  assign uf_end = settings.uf_sale_ends | date: '%s'
+  assign current = product.selected_or_first_available_variant
+  assign default_pack = ''
+  for t in packs.tiers
+    if t.default
+      assign default_pack = t.label
+    endif
+  endfor
+  assign opt_names = ''
+  unless product.has_only_default_variant
+    for o in product.options_with_values
+      assign opt_names = opt_names | append: o.name | append: '|'
+    endfor
+  endunless
+  assign opt_list = opt_names | split: '|'
+  assign best_unit = 0
+  if packs and packs.unit == 'pair'
+    for t in packs.tiers
+      assign p = t.price
+      if sale_on and t.sale
+        assign p = t.sale
+      endif
+      assign u = p | divided_by: t.n
+      if best_unit == 0 or u < best_unit
+        assign best_unit = u
+      endif
+    endfor
+  endif
+-%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'uf-product.js' | asset_url }}" defer="defer"></script>
+
+<section class="uf-pdp color-{{ section.settings.color_scheme }}" data-section="{{ section.id }}">
+  <uf-pack class="uf-pdp__grid page-width" data-options="{{ opt_list | json | escape }}">
+    <script type="application/json" data-uf-variants>
+      [{%- for v in product.variants -%}{"id":{{ v.id }},"o":{{ v.options | json }},"a":{{ v.available | json }},"p":{{ v.price | money | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+    </script>
+
+    <div class="uf-gallery">
+      {%- assign first = product.featured_media -%}
+      <div class="uf-gallery__main">
+        {%- if first -%}
+          {{ first.preview_image | image_url: width: 1400 | image_tag: widths: '600, 900, 1200, 1400', sizes: '(max-width: 990px) 100vw, 55vw', loading: 'eager', fetchpriority: 'high', data-uf-main: '', alt: first.alt | default: product.title }}
+        {%- else -%}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="uf-gallery__thumbs" role="list">
+          {%- for m in product.media -%}
+            <button type="button" class="uf-thumb{% if forloop.first %} is-on{% endif %}" data-uf-thumb data-src="{{ m.preview_image | image_url: width: 1400 }}" data-alt="{{ m.alt | escape }}" aria-label="Show image {{ forloop.index }}">
+              {{ m.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="uf-info">
+      {%- if sale_on and section.settings.sale_badge != blank and packs.tiers.size > 1 -%}
+        <span class="uf-badge uf-if-sale">{{ section.settings.sale_badge }}</span>
+      {%- endif -%}
+      <h1 class="uf-title">{{ product.title }}</h1>
+      {%- if subtitle != blank -%}<p class="uf-sub">{{ subtitle }}</p>{%- endif -%}
+
+      {%- if best_unit > 0 -%}
+        <p class="uf-from">{{ section.settings.from_label }} <b>{{ best_unit | times: 100 | round | money }}</b>/pair</p>
+      {%- elsif packs == blank -%}
+        <p class="uf-price">
+          <b data-uf-price>{{ current.price | money }}</b>
+          {%- if current.compare_at_price > current.price -%}<s>{{ current.compare_at_price | money }}</s>
+            <span class="uf-save">Save {{ current.compare_at_price | minus: current.price | money }}</span>{%- endif -%}
+        </p>
+      {%- endif -%}
+
+      {%- if sale_on and packs.tiers.size > 1 -%}
+        <div class="uf-salebox uf-if-sale">
+          <span><b>{{ settings.uf_sale_label }}</b> {{ section.settings.sale_ends_label }}</span>
+          <span class="uf-salebox__clock" data-uf-clock data-end="{{ uf_end }}">&nbsp;</span>
+        </div>
+      {%- endif -%}
+
+      {%- assign form_id = 'uf-form-' | append: section.id -%}
+      {%- form 'product', product, id: form_id, class: 'uf-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ current.id }}" class="product-variant-id">
+
+        {%- for o in product.options_with_values -%}
+          {%- if product.has_only_default_variant -%}{%- break -%}{%- endif -%}
+          {%- if o.name == 'Pack' and packs -%}
+            <fieldset class="uf-step">
+              <legend><span class="uf-step__n">{{ forloop.index }}</span>{{ section.settings.pack_label }}</legend>
+              <div class="uf-packs">
+                {%- for t in packs.tiers -%}
+                  {%- liquid
+                    assign now_p = t.price
+                    assign offer = t.offer
+                    if sale_on and t.sale
+                      assign now_p = t.sale
+                      assign offer = t.sale_offer
+                    endif
+                    assign now_c = now_p | times: 100 | round
+                    assign norm_c = t.price | times: 100 | round
+                    assign reg_c = t.regular | times: 100 | round
+                    assign unit_c = now_c | divided_by: t.n
+                    assign unit_norm_c = norm_c | divided_by: t.n
+                    assign pct = 0
+                    if reg_c > now_c
+                      assign pct = now_c | times: 100 | divided_by: reg_c
+                      assign pct = 100 | minus: pct
+                    endif
+                    assign pct_norm = 0
+                    if reg_c > norm_c
+                      assign pct_norm = norm_c | times: 100 | divided_by: reg_c
+                      assign pct_norm = 100 | minus: pct_norm
+                    endif
+                    assign checked = false
+                    if t.label == default_pack
+                      assign checked = true
+                    endif
+                    assign has_sale = false
+                    if sale_on and t.sale
+                      assign has_sale = true
+                    endif
+                  -%}
+                  <label class="uf-pack{% if t.tag %} has-tag{% endif %}" data-uf-pack-card="{{ t.label | escape }}" data-total="{{ now_c | money | escape }}" data-total-normal="{{ norm_c | money | escape }}" data-mix="{{ t.mix | join: ', ' | escape }}" {% if t.hidden %}hidden{% endif %}>
+                    <input type="radio" name="uf-pack" value="{{ t.label | escape }}" data-uf-opt="{{ o.name | escape }}" {% if checked %}checked{% endif %}>
+                    {%- if t.tag -%}<span class="uf-pack__tag">{{ t.tag }}</span>{%- endif -%}
+                    <span class="uf-pack__radio" aria-hidden="true"></span>
+                    <span class="uf-pack__body">
+                      <span class="uf-pack__name">{{ t.label }}</span>
+                      {%- if has_sale -%}
+                        {%- if t.sale_offer -%}<span class="uf-pack__offer uf-if-sale">{{ t.sale_offer }}</span>{%- endif -%}
+                        {%- if t.offer -%}<span class="uf-pack__offer uf-if-normal">{{ t.offer }}</span>{%- endif -%}
+                      {%- elsif offer -%}
+                        <span class="uf-pack__offer">{{ offer }}</span>
+                      {%- endif -%}
+                      {%- if t.perk -%}<span class="uf-pack__perk">+ {{ t.perk }}</span>{%- endif -%}
+                    </span>
+                    <span class="uf-pack__price">
+                      {%- if has_sale -%}
+                        <b class="uf-if-sale">{{ now_c | money }}</b><b class="uf-if-normal">{{ norm_c | money }}</b>
+                      {%- else -%}
+                        <b>{{ now_c | money }}</b>
+                      {%- endif -%}
+                      {%- if reg_c > now_c -%}<s>{{ reg_c | money }}</s>{%- endif -%}
+                      {%- if t.n > 1 and packs.unit == 'pair' -%}
+                        {%- if has_sale -%}
+                          <small class="uf-if-sale">{{ unit_c | money }}/pair{% if pct > 0 %} · {{ pct }}% off{% endif %}</small>
+                          <small class="uf-if-normal">{{ unit_norm_c | money }}/pair{% if pct_norm > 0 %} · {{ pct_norm }}% off{% endif %}</small>
+                        {%- else -%}
+                          <small>{{ unit_c | money }}/pair{% if pct > 0 %} · {{ pct }}% off{% endif %}</small>
+                        {%- endif -%}
+                      {%- elsif pct > 0 -%}
+                        <small>Save {{ reg_c | minus: now_c | money }}</small>
+                      {%- endif -%}
+                    </span>
+                  </label>
+                {%- endfor -%}
+              </div>
+              {%- for t in packs.tiers -%}
+                {%- if t.hidden -%}
+                  <button type="button" class="uf-linkbtn" data-uf-pick-pack="{{ t.label | escape }}">{{ section.settings.single_label }} {{ t.label }} for {{ t.price | times: 100 | round | money }}</button>
+                {%- endif -%}
+              {%- endfor -%}
+            </fieldset>
+          {%- else -%}
+            <fieldset class="uf-step">
+              <legend>
+                <span class="uf-step__n">{{ forloop.index }}</span>{{ section.settings.choose_label }} {{ o.name | downcase }}
+                {%- if o.name == 'Size' and section.settings.size_page != blank -%}
+                  <a class="uf-sizeguide" href="{{ section.settings.size_page.url }}" target="_blank">{{ section.settings.size_link_label }}</a>
+                {%- endif -%}
+              </legend>
+              <div class="uf-chips{% if o.name == 'Size' %} uf-chips--size{% endif %}">
+                {%- for value in o.values -%}
+                  {%- liquid
+                    assign pre = false
+                    if o.values.size == 1
+                      assign pre = true
+                    elsif o.name != 'Size' and forloop.first
+                      assign pre = true
+                    endif
+                  -%}
+                  <label class="uf-chip">
+                    <input type="radio" name="uf-{{ o.name | handleize }}" value="{{ value | escape }}" data-uf-opt="{{ o.name | escape }}" {% if pre %}checked{% endif %}>
+                    <span>{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <p class="uf-mix" data-uf-mix aria-live="polite"></p>
+
+        <product-form class="product-form" data-hide-errors="false" data-section-id="{{ section.id }}">
+          <div class="product-form__error-message-wrapper" role="alert" hidden>
+            <span class="product-form__error-message"></span>
+          </div>
+          <button type="submit" name="add" class="uf-atc product-form__submit button" data-uf-submit disabled>
+            <span>{{ section.settings.atc_label }}</span>
+            <div class="loading__spinner hidden">{%- render 'loading-spinner' -%}</div>
+          </button>
+        </product-form>
+      {%- endform -%}
+
+      <ul class="uf-trust">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust' -%}<li {{ block.shopify_attributes }}><span aria-hidden="true">✓</span>{{ block.settings.text }}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      <ul class="uf-pay" aria-label="Payment methods">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>{%- endfor -%}
+      </ul>
+
+      <div class="uf-acc">
+        <details open>
+          <summary>{{ section.settings.desc_label }}</summary>
+          <div class="rte">{{ product.description }}</div>
+        </details>
+        {%- if product.options contains 'Size' and section.settings.size_page != blank -%}
+          <details>
+            <summary>{{ section.settings.size_link_label }}</summary>
+            <div class="rte">{{ section.settings.size_page.content }}</div>
+          </details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'accordion' -%}
+            <details {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.heading }}</summary>
+              <div class="rte">{{ block.settings.text }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </uf-pack>
+</section>
+
+{% schema %}
+{
+  "name": "Unfelt product",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "sale_badge", "label": "Badge during the sale", "default": "Cyber Week deal" },
+    { "type": "text", "id": "sale_ends_label", "label": "Sale countdown label", "default": "ends in" },
+    { "type": "text", "id": "from_label", "label": "From price label", "default": "Packs from" },
+    { "type": "text", "id": "pack_label", "label": "Pack step label", "default": "Choose your pack" },
+    { "type": "text", "id": "choose_label", "label": "Option step label", "default": "Choose your" },
+    { "type": "text", "id": "single_label", "label": "Single item link label", "default": "Just want to try one?" },
+    { "type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add to cart" },
+    { "type": "text", "id": "desc_label", "label": "Description heading", "default": "Details" },
+    { "type": "page", "id": "size_page", "label": "Size guide page" },
+    { "type": "text", "id": "size_link_label", "label": "Size guide label", "default": "Size guide" }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Trust line", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Free US shipping on orders $50+" } ] },
+    { "type": "accordion", "name": "Accordion row", "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping & returns" }, { "type": "richtext", "id": "text", "label": "Text" } ] }
+  ]
+}
+{% endschema %}

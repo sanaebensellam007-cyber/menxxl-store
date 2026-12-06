@@ -1,0 +1,27 @@
+<section class="uf-videos color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}<h2 class="uf-h2 uf-center">{{ section.settings.heading }}</h2>{%- endif -%}
+    <div class="uf-videos__row">
+      {%- for block in section.blocks -%}
+        <figure class="uf-video" {{ block.shopify_attributes }}>
+          <video src="{{ block.settings.video_url }}" {% if block.settings.poster_url != blank %}poster="{{ block.settings.poster_url }}"{% endif %} playsinline muted loop controls preload="none"></video>
+          <figcaption>{%- if section.settings.label != blank -%}<span class="uf-video__label">{{ section.settings.label }}</span>{%- endif -%}{{ block.settings.title }}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Unfelt video row",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "See it up close" },
+    { "type": "text", "id": "label", "label": "Label on each video", "default": "AI-generated demo", "info": "Keep this label while the presenters are AI, not customers." }
+  ],
+  "blocks": [ { "type": "video", "name": "Video", "settings": [
+    { "type": "text", "id": "video_url", "label": "MP4 URL" },
+    { "type": "text", "id": "poster_url", "label": "Poster image URL" },
+    { "type": "text", "id": "title", "label": "Caption" } ] } ]
+}
+{% endschema %}

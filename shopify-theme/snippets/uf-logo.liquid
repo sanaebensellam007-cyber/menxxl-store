@@ -1,0 +1,8 @@
+{%- comment -%} Unfelt wordmark, shown when no logo image is set in theme settings. Pass light: true on dark backgrounds. {%- endcomment -%}
+{%- liquid
+  assign ink = '#0F1D2B'
+  if light
+    assign ink = '#F5F2EC'
+  endif
+-%}
+<svg class="uf-logo" height="{{ height | default: 24 }}" viewBox="0 0 150 30" role="img" aria-label="{{ shop.name | strip | escape }}"><path d="M2.5 5.2C6 1.6 12 1.6 15.5 5.2" fill="none" stroke="#C9A35F" stroke-width="2.2" stroke-linecap="round"/><text x="0" y="27" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="800" font-size="21" letter-spacing="4.2" fill="{{ ink }}">UNFELT</text></svg>

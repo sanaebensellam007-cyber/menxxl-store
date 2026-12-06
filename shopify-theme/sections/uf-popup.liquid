@@ -1,0 +1,79 @@
+{%- comment -%} Email pop-up: "Want a gift?" Signs the visitor up as a customer with marketing consent, then shows the welcome code. {%- endcomment -%}
+{%- if section.settings.enabled -%}
+<dialog class="uf-pop" data-uf-pop data-delay="{{ section.settings.delay }}" aria-labelledby="uf-pop-h">
+  <div class="uf-pop__box">
+    <button type="button" class="uf-pop__x" data-uf-pop-close aria-label="Close">×</button>
+    {%- if section.settings.image != blank -%}
+      <div class="uf-pop__img">{{ section.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '' }}</div>
+    {%- endif -%}
+    <div class="uf-pop__copy">
+      {%- form 'customer', id: 'uf-pop-form' -%}
+        {%- if form.posted_successfully? -%}
+          <h2 id="uf-pop-h">{{ section.settings.success_heading }}</h2>
+          <p>{{ section.settings.success_text }}</p>
+          <p class="uf-pop__code">{{ settings.uf_welcome_code }}</p>
+          {%- if settings.uf_welcome_product != blank -%}
+            <button type="button" class="uf-hero__btn" data-uf-pop-claim data-variant="{{ settings.uf_welcome_product.selected_or_first_available_variant.id }}" data-code="{{ settings.uf_welcome_code | escape }}">{{ section.settings.claim_label }}</button>
+          {%- endif -%}
+        {%- else -%}
+          <p class="uf-pop__eyebrow">{{ section.settings.eyebrow }}</p>
+          <h2 id="uf-pop-h">{{ section.settings.heading }}</h2>
+          <p>{{ section.settings.text }}</p>
+          <input type="hidden" name="contact[tags]" value="newsletter,popup">
+          <input type="hidden" name="contact[accepts_marketing]" value="true">
+          <label class="visually-hidden" for="uf-pop-email">Email</label>
+          <input id="uf-pop-email" type="email" name="contact[email]" required autocomplete="email" placeholder="Your email" class="uf-pop__input">
+          <button type="submit" class="uf-hero__btn">{{ section.settings.button_label }}</button>
+          {%- if form.errors -%}<p class="uf-pop__err">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <p class="uf-pop__fine">{{ section.settings.fine_print }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</dialog>
+<script>
+  (() => {
+    const d = document.querySelector('[data-uf-pop]');
+    if (!d || !d.showModal) return;
+    const done = d.querySelector('[data-uf-pop-claim]');
+    const close = () => { d.close(); try { localStorage.setItem('uf-pop', '1'); } catch (e) {} };
+    d.querySelector('[data-uf-pop-close]').addEventListener('click', close);
+    d.addEventListener('click', (e) => { if (e.target === d) close(); });
+    if (done) {
+      d.showModal();
+      done.addEventListener('click', async () => {
+        done.disabled = true;
+        try {
+          await fetch((window.routes && window.routes.cart_add_url || '/cart/add') + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items: [{ id: Number(done.dataset.variant), quantity: 1 }] }) });
+        } catch (e) {}
+        try { localStorage.setItem('uf-pop', '1'); } catch (e) {}
+        window.location.href = '/discount/' + encodeURIComponent(done.dataset.code) + '?redirect=' + encodeURIComponent('{{ section.settings.claim_redirect | default: '/collections/boxers' }}');
+      });
+      return;
+    }
+    let seen = false;
+    try { seen = localStorage.getItem('uf-pop') === '1'; } catch (e) {}
+    if (seen || window.Shopify && Shopify.designMode) return;
+    setTimeout(() => { if (!document.querySelector('cart-drawer.active')) d.showModal(); }, Number(d.dataset.delay || 8) * 1000);
+  })();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Unfelt email pop-up",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show pop-up", "default": true },
+    { "type": "range", "id": "delay", "label": "Delay (seconds)", "min": 3, "max": 30, "step": 1, "default": 8 },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "First order" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Want a gift?" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Join our list and get a free Mesh Wash Bag with your first order of boxers." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send me my gift" },
+    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "One gift per customer. Unsubscribe anytime." },
+    { "type": "text", "id": "success_heading", "label": "Success heading", "default": "Your gift is waiting" },
+    { "type": "textarea", "id": "success_text", "label": "Success text", "default": "Use this code at checkout with any boxers or bundle. We'll add the wash bag to your cart now." },
+    { "type": "text", "id": "claim_label", "label": "Claim button", "default": "Add my free wash bag" },
+    { "type": "text", "id": "claim_redirect", "label": "Page after claiming", "default": "/products/airmesh-boxer" }
+  ]
+}
+{% endschema %}

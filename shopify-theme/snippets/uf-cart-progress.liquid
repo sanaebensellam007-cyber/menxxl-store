@@ -1,0 +1,44 @@
+{%- comment -%} Cart drawer: progress to free shipping and the free gift (Theme settings > Unfelt cart). {%- endcomment -%}
+{%- if cart.item_count > 0 -%}
+  {%- liquid
+    assign gift_id = settings.uf_gift_product.id | default: 0
+    assign prot_id = settings.uf_protect_product.id | default: 0
+    assign qual = 0
+    for item in cart.items
+      if item.product_id != gift_id and item.product_id != prot_id
+        assign qual = qual | plus: item.final_line_price
+      endif
+    endfor
+    assign ship_min = settings.uf_free_ship | times: 100
+    assign gift_min = settings.uf_gift_min | times: 100
+    assign goal = gift_min
+    if settings.uf_gift_product == blank or gift_min < ship_min
+      assign goal = ship_min
+    endif
+    assign pct = qual | times: 100 | divided_by: goal
+    if pct > 100
+      assign pct = 100
+    endif
+    assign ship_pct = ship_min | times: 100 | divided_by: goal
+  -%}
+  <div class="uf-progress">
+    <p class="uf-progress__msg">
+      {%- if qual < ship_min -%}
+        You're <b>{{ ship_min | minus: qual | money }}</b> away from <b>free shipping</b>
+      {%- elsif settings.uf_gift_product != blank and qual < gift_min -%}
+        Free shipping unlocked. Add <b>{{ gift_min | minus: qual | money }}</b> for a <b>free {{ settings.uf_gift_product.title }}</b>
+      {%- elsif settings.uf_gift_product != blank -%}
+        You've unlocked <b>free shipping</b> and a <b>free {{ settings.uf_gift_product.title }}</b>
+      {%- else -%}
+        You've unlocked <b>free shipping</b>
+      {%- endif -%}
+    </p>
+    <div class="uf-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}">
+      <span style="width: {{ pct }}%"></span>
+      {%- if goal != ship_min -%}<i style="left: {{ ship_pct }}%" aria-hidden="true"></i>{%- endif -%}
+    </div>
+    {%- if goal != ship_min -%}
+      <div class="uf-progress__labels"><span style="left: {{ ship_pct }}%">Free shipping</span><span>Free gift</span></div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

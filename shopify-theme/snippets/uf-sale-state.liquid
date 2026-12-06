@@ -1,0 +1,7 @@
+{%- comment -%} Prints "on" while the store-wide sale (Theme settings > Unfelt sale) is running, otherwise nothing. Use: {% capture uf_sale %}{% render 'uf-sale-state' %}{% endcapture %} {%- endcomment -%}
+{%- if settings.uf_sale_enabled and settings.uf_sale_ends != blank -%}
+  {%- assign uf_now = 'now' | date: '%s' | plus: 0 -%}
+  {%- assign uf_end = settings.uf_sale_ends | date: '%s' | plus: 0 -%}
+  {%- assign uf_start = settings.uf_sale_starts | date: '%s' | plus: 0 -%}
+  {%- if uf_now >= uf_start and uf_now < uf_end -%}on{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,125 @@
+{%- comment -%} Cart drawer: pack upgrade, add-ons and shipping protection (Theme settings > Unfelt cart). {%- endcomment -%}
+{%- if cart.item_count > 0 -%}
+  {%- capture uf_sale -%}{%- render 'uf-sale-state' -%}{%- endcapture -%}
+  {%- liquid
+    assign gift_id = settings.uf_gift_product.id | default: 0
+    assign prot = settings.uf_protect_product
+    assign prot_id = prot.id | default: 0
+    assign prot_key = ''
+    assign in_cart = ''
+    for item in cart.items
+      assign in_cart = in_cart | append: ',' | append: item.product_id | append: ','
+      if item.product_id == prot_id
+        assign prot_key = item.key
+      endif
+    endfor
+
+    assign up_item = nil
+    assign up_variant = nil
+    assign up_tier = nil
+    for item in cart.items
+      if up_variant
+        break
+      endif
+      assign packs = item.product.metafields.custom.packs.value
+      if packs == blank
+        continue
+      endif
+      assign pack_idx = -1
+      for o in item.product.options_with_values
+        if o.name == 'Pack'
+          assign pack_idx = forloop.index0
+        endif
+      endfor
+      if pack_idx < 0
+        continue
+      endif
+      assign cur_label = item.variant.options[pack_idx]
+      assign found = false
+      assign next = nil
+      for t in packs.tiers
+        if found and next == nil and t.hidden != true
+          assign next = t
+        endif
+        if t.label == cur_label
+          assign found = true
+        endif
+      endfor
+      if next == nil
+        continue
+      endif
+      for v in item.product.variants
+        assign ok = true
+        for opt in v.options
+          assign i = forloop.index0
+          if i == pack_idx
+            if opt != next.label
+              assign ok = false
+            endif
+          elsif opt != item.variant.options[i]
+            assign ok = false
+          endif
+        endfor
+        if ok
+          assign up_item = item
+          assign up_variant = v
+          assign up_tier = next
+          break
+        endif
+      endfor
+    endfor
+  -%}
+
+  <div class="uf-offers">
+    {%- if up_variant -%}
+      {%- liquid
+        assign nprice = up_tier.price
+        assign noffer = up_tier.offer
+        if uf_sale == 'on' and up_tier.sale
+          assign nprice = up_tier.sale
+          assign noffer = up_tier.sale_offer
+        endif
+        assign ncents = nprice | times: 100 | round | times: up_item.quantity
+        assign diff = ncents | minus: up_item.final_line_price
+        assign cur_tier_n = 0
+        for t in up_item.product.metafields.custom.packs.value.tiers
+          if t.label == up_item.variant.options[pack_idx]
+            assign cur_tier_n = t.n
+          endif
+        endfor
+        assign more = up_tier.n | minus: cur_tier_n | times: up_item.quantity
+      -%}
+      <div class="uf-upgrade">
+        <div>
+          <b>Upgrade to the {{ up_tier.label }}</b>
+          <span>{% if noffer %}{{ noffer }} · {% endif %}{{ more }} more {% if more == 1 %}pair{% else %}pairs{% endif %} for {% if diff > 0 %}+{{ diff | money }}{% else %}no extra cost{% endif %}</span>
+        </div>
+        <button type="button" class="uf-btn-sm" data-uf-upgrade data-key="{{ up_item.key }}" data-variant="{{ up_variant.id }}" data-qty="{{ up_item.quantity }}">Upgrade</button>
+      </div>
+    {%- endif -%}
+
+    {%- assign shown = 0 -%}
+    {%- for p in settings.uf_addons -%}
+      {%- assign needle = ',' | append: p.id | append: ',' -%}
+      {%- if in_cart contains needle or shown >= 2 -%}{%- continue -%}{%- endif -%}
+      {%- if shown == 0 -%}<p class="uf-offers__h">{{ settings.uf_addons_heading }}</p>{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      <div class="uf-addon">
+        {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+        <div>
+          <b>{{ p.title }}</b>
+          <span>{% unless p.has_only_default_variant %}{{ v.title }} · {% endunless %}{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span>
+        </div>
+        <button type="button" class="uf-btn-sm uf-btn-sm--ghost" data-uf-add data-variant="{{ v.id }}" data-qty="1">+ Add</button>
+      </div>
+    {%- endfor -%}
+
+    {%- if prot != blank -%}
+      <label class="uf-protect">
+        <input type="checkbox" data-uf-protect data-variant="{{ prot.selected_or_first_available_variant.id }}" data-key="{{ prot_key }}" {% if prot_key != '' %}checked{% endif %}>
+        <span><b>{{ prot.title }}</b> ({{ prot.selected_or_first_available_variant.price | money }})<small>Lost, stolen or damaged in transit? We reship free.</small></span>
+      </label>
+    {%- endif -%}
+  </div>
+{%- endif -%}
