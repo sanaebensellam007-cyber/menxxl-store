@@ -75,7 +75,8 @@ html:not(.uf-sale-over) .uf-if-normal { display: none !important; }
 /* Product page */
 .uf-pdp { padding: 2.4rem 0 5rem; }
 .uf-pdp__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
-@media (max-width: 989px) { .uf-pdp__grid { grid-template-columns: 1fr; gap: 2.4rem; } }
+@media (max-width: 989px) { .uf-pdp__grid { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; } }
+.uf-pdp__grid > *, .uf-info, .uf-form, .uf-step { min-width: 0; }
 .uf-gallery { position: sticky; top: 2rem; }
 @media (max-width: 989px) { .uf-gallery { position: static; } }
 .uf-gallery__main { border-radius: 12px; overflow: hidden; background: #fff; aspect-ratio: 1; }
