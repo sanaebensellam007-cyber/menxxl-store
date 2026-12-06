@@ -185,3 +185,5 @@ html:not(.uf-sale-over) .uf-if-normal { display: none !important; }
 .price-item--sale { color: var(--uf-ink); font-weight: 700; }
 .badge { background: var(--uf-gold) !important; color: var(--uf-ink) !important; border-color: var(--uf-gold) !important; }
 .footer .uf-logo { margin-bottom: 1rem; }
+
+.uf-paincards[hidden] { display: none !important; }
