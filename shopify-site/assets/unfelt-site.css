@@ -1054,3 +1054,11 @@ a.mx-salebar-text b { color: var(--ink); }
 /* Shopify: cart hand-off to checkout in progress */
 html.uf-busy, html.uf-busy * { cursor: progress !important; }
 html.uf-busy .mx-checkout { opacity: .7; pointer-events: none; }
+
+/* Shopify express checkout buttons (product page and cart drawer) */
+.uf-xpay:empty { display: none; }
+.uf-xpay .shopify-payment-button__button { border-radius: 12px; min-height: 54px; }
+.uf-xpay .shopify-payment-button__more-options { display: none; }
+.uf-xpay .uf-xbtns { display: grid; gap: 8px; }
+.uf-xpay .additional-checkout-buttons, .uf-xpay [data-shopify-buttoncontainer] { justify-content: stretch; }
+.mx-pay svg { width: 38px; height: 24px; }

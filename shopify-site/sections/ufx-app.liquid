@@ -60,6 +60,15 @@
     {%- else -%}
   {%- endcase -%}
 </div>
+{%- if template.name == 'product' -%}
+<div id="uf-express-src" hidden>
+  {%- form 'product', product, id: 'uf-express-form', class: 'uf-xform' -%}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <input type="hidden" name="quantity" value="1">
+    {{ form | payment_button }}
+  {%- endform -%}
+</div>
+{%- endif -%}
 {% schema %}
 { "name": "Unfelt site", "settings": [ { "type": "paragraph", "content": "This page is the Unfelt website. Its layout and text come from the site code, not from these settings." } ] }
 {% endschema %}

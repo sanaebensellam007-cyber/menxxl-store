@@ -6,6 +6,8 @@ const shim = {
   setup(b) {
     b.onResolve({ filter: /^next\/image$/ }, () => ({ path: path.resolve("src/next-image.tsx") }));
     b.onResolve({ filter: /express-pay$/ }, () => ({ path: path.resolve("src/express-pay.tsx") }));
+    b.onResolve({ filter: /^@\/store\/ui-real$/ }, () => ({ path: SRC + "/store/ui.tsx" }));
+    b.onResolve({ filter: /(^|\/)ui$/ }, (a) => (a.importer.endsWith("ui-shim.tsx") ? undefined : { path: path.resolve("src/ui-shim.tsx") }));
     b.onResolve({ filter: /^@\// }, async (a) => {
       const r = await b.resolve("./" + a.path.slice(2), { resolveDir: SRC, kind: a.kind });
       return r;

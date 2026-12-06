@@ -17,7 +17,9 @@
     {{ content_for_header }}
   </head>
   <body>
+    <template id="uf-payicons">{%- render 'ufx-payicons' -%}</template>
     {{ content_for_layout }}
+    <div id="uf-cart-express-src" hidden>{%- if additional_checkout_buttons -%}<div class="uf-xbtns">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}</div>
     <script src="{{ 'unfelt-app.js' | asset_url }}" defer></script>
   </body>
 </html>
