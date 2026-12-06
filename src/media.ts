@@ -60,9 +60,9 @@ export const AIR = {
 
 /** Short AI-generated product demos (presenters are AI, not customers). Shown with an "AI-generated demo" label. */
 export const UGC: { src: string; poster: string; title: string }[] = [
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_003228_6dc9009e-d76f-4343-aa2e-944af70f0686.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/6451ebfa-be09-4e4e-ae08-d46c1944ec16.jpg", title: "The mesh, the fabric, the fit" },
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_003228_91be454a-ddb5-42e3-8d20-0386de82ba45.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/49298f22-7821-4e4c-80ee-98fedc048c5f.jpg", title: "The gift he'll actually wear" },
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_003228_8c4fbc31-a93e-4133-9f00-5f779f662c52.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/23451766-0089-43f5-ba7e-0bd7e1f81fd7.jpg", title: "This week's pack deals" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_120725_4247a16d-c542-4dec-adfc-4c067e90f380.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/c02828a8-9b12-4a83-a8fd-3256b514c432.jpg", title: "The mesh, the fabric, the fit" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_120725_13483fee-1f1b-4a98-ac59-90d17e2a4d89.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/50f643ce-5f18-4f51-9b2d-0d4b9ce8693e.jpg", title: "The gift he'll actually wear" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_120724_f7e564ea-1b43-4121-9c44-ba2684fef242.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/ba390de8-b1d6-460a-9dc0-52ae1e53ef2d.jpg", title: "This week's pack deals" },
 ];
 
 /** Home page section images (Dec 6). */
