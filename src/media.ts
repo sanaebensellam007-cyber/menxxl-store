@@ -1,4 +1,4 @@
-// Store photos (Unfelt-branded edits, Dec 6 2026), generated with Higgsfield (GPT Image 2.6) and served from its CDN.
+// Store photos (unbranded supplier product, Dec 6 2026 evening), generated with Higgsfield (GPT Image 2.6) and served from its CDN.
 // next/image resizes and converts them to WebP/AVIF on Vercel, so the large originals never reach shoppers.
 // To swap a photo: generate or upload a new one and replace its URL here.
 
@@ -8,54 +8,54 @@ const CDN2 = "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phx
 const v = (id: string) => `${CDN2}${id}.png`;
 
 export const IMG = {
-  heroWide: v("20261206_120135_f2e7e2a3-ffc4-4fc9-a766-f9e5ef764ff7"),
+  heroWide: v("20261206_191739_ddb644f3-3b5f-48d8-83c0-eac7b7a79d2b"),
   heroTall: u("213122_60321f4b-d154-4e60-9b5d-061399b1b8c6"),
-  pack3: v("20261206_120138_4773ad30-fb07-4c51-819a-ff0f84b5d997"),
-  pack5: v("20261206_120137_fa380a65-8c2e-4fe5-ad33-abfc7cf89354"),
-  pack8: v("20261206_120138_884eee74-2855-4927-bd75-5cce43499b34"),
-  frontBlack: v("20261206_120137_79b6b6e5-6392-4818-92bd-72c0c915c852"),
-  backBlack: v("20261206_120128_757c7a69-4268-467c-9be6-9c9469206a0b"),
-  allBlack: v("20261206_120128_14e386ae-f6dd-4776-a8eb-d1518ad7e621"),
+  pack3: v("20261206_191739_8cdf3869-8a24-41a3-badb-5c628e829505"),
+  pack5: v("20261206_191457_41ade495-93bf-4d65-9063-ab472f6557a3"),
+  pack8: v("20261206_191739_803632ea-7e3c-49b6-bf87-777bc1125542"),
+  frontBlack: v("20261206_191741_982ff702-4a14-4aa3-9b35-bf412ffd03fc"),
+  backBlack: v("20261206_191457_f3c38a38-e626-425c-b974-ee5010542e21"),
+  allBlack: v("20261206_191459_d81a5f3d-7444-4aae-910b-92465fd492f2"),
   sport4: u("213119_db1972be-31de-4b51-915e-9726efaf25d5"),
   sportNavy: u("213144_ce93a508-e99b-4142-8aef-c034fc08d7f2"),
-  sportEveryday8: v("20261206_120134_4aff42a3-6afb-4c3c-af49-2a988ecd7f46"),
-  socks6: v("20261206_120136_6117a533-4de8-4012-958e-f67bc5d3e267"),
-  boxersSocks: v("20261206_120135_503d7c6c-b1c5-47ca-802a-6a94fc5d3d04"),
+  sportEveryday8: v("20261206_191456_bc28d9e7-f727-4112-9ca2-3e91244e587d"),
+  socks6: v("20261206_191455_dd2dabb1-a314-4198-a377-828e74440b9b"),
+  boxersSocks: v("20261206_191455_9d536523-18c3-4da0-8205-aee599d8eae9"),
   washBag: u("213120_8a920af1-d2db-4517-aed9-0dc69cd22e65"),
   fabricStretch: u("213122_1dfd5809-1395-4d51-9f2c-c0abef27a4ff"),
-  waistband: v("20261206_120144_0630a9be-b8ac-4838-8511-961a3a0468fc"),
+  waistband: v("20261206_191743_9405a9bf-82a9-4687-bb82-861f627c3021"),
   meshMacro: u("213122_8aa9b112-66dd-458b-898c-2b31a157a6e5"),
-  lifeBedroom: v("20261206_120137_97ce0745-0be6-4266-8962-0083af0cc194"),
-  lifeWork: v("20261206_120136_06c99d58-8b28-4ada-afa8-a1da71181f9b"),
+  lifeBedroom: v("20261206_191459_0ff7b9cd-45c0-4816-a796-111e931d680b"),
+  lifeWork: v("20261206_191506_555df3fe-31cb-411a-a19c-9d44b43f9648"),
   lifeGym: u("213148_8f87d2dc-e5ed-4b82-aed0-82cd8daa976b"),
-  unboxing: v("20261206_120134_bcb32396-d961-4477-a2b0-2f665b6e1fbf"),
-  drawer: v("20261206_120138_6b4c1c5c-31a1-41bc-b9c3-50fe31118e37"),
+  unboxing: v("20261206_191507_3ab0c240-7d65-41b6-a914-63519df0557d"),
+  drawer: v("20261206_191505_718f0b77-de28-4fd8-94c2-ccd4ce34801e"),
 };
 
 // Main product (AirMesh) gallery and banners, generated Dec 6 2026 from one master product shot.
 
 export const AIR = {
-  main: v("20261206_115852_422707ed-2e74-4210-a14c-893079eff9dc"),
-  pack8: v("20261206_120117_bc5e0ff1-d702-492b-ac14-e8948ddab3a7"),
-  free: v("20261206_120117_3ee58763-60f4-4bb8-826c-56b6b174e0e9"),
-  clouds: v("20261206_120120_681e39c1-d743-4303-82b4-7c80ab4bbfc2"),
-  breathe: v("20261206_120120_181cb977-0647-4738-8818-c4cfd1bfb553"),
-  versus: v("20261206_120127_bba492a8-0a8c-43ac-82a4-c21fc2c0a555"),
-  switching: v("20261206_115851_87bbc541-760e-4c77-b85e-e96d0588a7e0"),
-  beforeAfter: v("20261206_120118_bfef9324-d752-4fe4-a103-bf8c989a4b6d"),
-  support: v("20261206_120125_5b572aa4-7198-4338-becb-a732fe87c295"),
-  shape: v("20261206_120126_3070a2a1-febc-4570-af82-dca4dee05c22"),
-  moneyBack: v("20261206_120119_e3a36119-5316-43af-995a-9c23f0fd1166"),
-  works: v("20261206_120128_c4ea1cc6-25a0-49df-bd0b-9714e763f5b9"),
-  gift: v("20261206_120118_b55defab-4be8-4ca9-b05c-b53fa74612af"),
-  lifestyle: v("20261206_120119_bcd84519-5fae-4f69-83ba-3d3c48966f3f"),
-  guarantee: v("20261206_120120_e00e2046-331b-49a8-b8cc-fa4ebb40c3b2"),
-  unbox: v("20261206_120126_78f50ad7-3b54-47fb-93b3-ed5d192c4fbc"),
-  row5: v("20261206_120129_941cdb50-db6c-4062-ac38-81e9b74cc19a"),
-  heroWide: v("20261206_120117_a2a0c18b-e0d9-4521-a77f-0c3fe6989611"),
-  heroTall: v("20261206_120119_7da336c7-3c76-46a0-a124-34c874b597c6"),
-  meshBanner: v("20261206_000144_b8457a6f-a6a7-4e76-bb39-00de8686c6ae"),
-  bandBanner: v("20261206_120118_b1f0c4c4-7e7c-4020-8b99-af9614372196"),
+  main: v("20261206_191210_790c56ce-61ce-4915-8c11-b6a0f2c99d24"),
+  pack8: v("20261206_191740_5046167c-45fb-4697-93fe-af60293cda26"),
+  free: v("20261206_191504_3e456e75-fdbb-4bbf-a664-9fa5d358657f"),
+  clouds: v("20261206_191506_028d3c61-f7f4-4450-bf83-db3835559fa3"),
+  breathe: v("20261206_191741_0a7199cb-d18c-4c9c-936e-55eaa12faa34"),
+  versus: v("20261206_191507_b2cf9a12-72be-4a68-bb08-bae562dd0cfc"),
+  switching: v("20261206_191508_39e1b1b8-169f-4738-97f7-175035dd0288"),
+  beforeAfter: v("20261206_191507_8d0de6a5-ac82-49de-8328-464991149320"),
+  support: v("20261206_191511_1779f2fc-942d-4d67-802e-4edf0960fe38"),
+  shape: v("20261206_191505_f48f31f2-afc8-4aa2-b1c0-4bc5b3dbdb0b"),
+  moneyBack: v("20261206_191519_64f57f58-a229-426b-947b-e11c1f18fa9c"),
+  works: v("20261206_191520_2d02f326-4510-4089-9349-f51c97e50209"),
+  gift: v("20261206_191517_c80e99fe-1d34-4c73-8a23-c086f381cbbb"),
+  lifestyle: v("20261206_191519_a085e101-b0ce-46e8-a7d3-aeafda85bf18"),
+  guarantee: v("20261206_191517_259ed6fb-bec3-4fd5-856d-a8f7f868c5d7"),
+  unbox: v("20261206_191518_0867f648-ce01-480a-b08b-5fa96c32b60e"),
+  row5: v("20261206_191738_0b612ca7-e2f3-4942-9551-8fadaf6547ce"),
+  heroWide: v("20261206_191742_7a9f8f52-0fe3-4d8e-bfd5-ba4e873dceee"),
+  heroTall: v("20261206_191742_69b3f487-a2b8-44d4-a0e1-20097589ea46"),
+  meshBanner: v("20261206_191748_889390b4-68ab-4d9e-a0c6-c69988acb9d7"),
+  bandBanner: v("20261206_191741_bb7e96ba-0fb7-4c5a-a4a5-101063f9ae9e"),
 };
 
 /** Short AI-generated product demos (presenters are AI, not customers). Shown with an "AI-generated demo" label. */
@@ -67,8 +67,8 @@ export const UGC: { src: string; poster: string; title: string }[] = [
 
 /** Home page section images (Dec 6). */
 export const HOME = {
-  waistband: v("20261206_120127_f9eb61c4-996d-416e-9b90-8c2ec2bc61bb"),
-  wash: v("20261206_120126_f0629d0a-e9fc-435d-9b89-159e6613db36"),
-  mesh: v("20261206_120125_9460b89e-8016-4d12-a97b-93312c5a1e04"),
-  gift: v("20261206_120127_27d05fe2-e2e1-4121-828a-4587dd564f01"),
+  waistband: v("20261206_191753_74d74fe1-1c19-4d31-b7c6-fc035e0dc5d8"),
+  wash: v("20261206_191525_b92cab66-f822-4343-acc6-7f645226a7db"),
+  mesh: v("20261206_191526_438f2cba-219a-46ba-abd4-b5659f5d9083"),
+  gift: v("20261206_191526_6d769c9d-d7b8-444c-85d1-2aab617bfab5"),
 };

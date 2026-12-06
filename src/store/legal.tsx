@@ -57,7 +57,7 @@ function About(): ReactNode {
       <p className="mx-lead">Unfelt makes bamboo viscose boxers for men who want underwear they never have to think about: no rolling waistband, no legs riding up, nothing to readjust. Our name is the goal. If you can feel them, we have more work to do.</p>
       <div className="mx-prose-img"><Pic src={IMG.unboxing} alt="An Unfelt box with five boxer briefs inside" sizes="760px" /></div>
       <h2>What we make</h2>
-      <p>Two styles, done properly: the AirMesh Bamboo Boxer and the Everyday Boxer Brief, in sizes S to 3XL. Soft bamboo viscose with a touch of spandex, a 6" leg, flat seams and a wide waistband that lies flat.</p>
+      <p>Two styles, done properly: the AirMesh Bamboo Boxer and the Everyday Boxer Brief, in sizes S to 3XL. Soft bamboo viscose with a touch of spandex, a snug leg, flat seams and a wide waistband that lies flat.</p>
       <h2>How we sell</h2>
       <p>We sell direct from this site and ship from a US fulfillment warehouse, which keeps prices fair and delivery quick. Packs bring the price per pair down, so you can replace the whole drawer at once.</p>
       <h2>Our promise</h2>

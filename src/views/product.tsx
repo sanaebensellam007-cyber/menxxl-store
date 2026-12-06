@@ -93,8 +93,8 @@ function GalleryStock({ sold }: { sold: number | null }) {
 }
 
 const PAINS = [
-  { b: "No ride-up.", t: "A 6\" leg with a grip hem that stays down all day." },
-  { b: "No sweat-trap.", t: "AirMesh zones let heat out right where you run hot." },
+  { b: "No ride-up.", t: "A snug trunk leg that stays put all day." },
+  { b: "No sweat-trap.", t: "Open-knit mesh side panels let heat out where you run hot." },
   { b: "No rolling waistband.", t: "A soft, wide band that never digs in or flips over." },
   { b: "No chafing.", t: "Flat-lock seams and silky viscose made from bamboo." },
 ];
@@ -431,7 +431,7 @@ function Buy({ p }: { p: Product }) {
 const ICONS = [
   { icon: "ruler" as const, label: "Snug fit that stays put" },
   { icon: "air" as const, label: "Mesh where you heat up" },
-  { icon: "shield" as const, label: "Anti-chafe long leg" },
+  { icon: "shield" as const, label: "Anti-chafe trunk leg" },
   { icon: "leaf" as const, label: "Soft bamboo viscose" },
 ];
 
@@ -550,7 +550,7 @@ function AirMeshStory({ onChart }: { onChart: () => void }) {
             <p>Most underwear is a cheap cotton afterthought. By noon it has ridden up, trapped heat and started to itch. The AirMesh was built to fix exactly that.</p>
             <ul className="mx-xlist">
               <li><span>Sweaty and hot by lunch</span><b>Mesh zones that breathe</b></li>
-              <li><span>Legs that ride up and bunch</span><b>Long leg that stays down</b></li>
+              <li><span>Legs that ride up and bunch</span><b>Trunk leg that stays put</b></li>
               <li><span>Waistband that rolls and digs</span><b>Wide band that lies flat</b></li>
               <li><span>Itching and rubbing</span><b>Smooth bamboo knit, flat seams</b></li>
             </ul>
@@ -693,7 +693,7 @@ function DefaultStory({ p, onChart }: { p: Product; onChart: () => void }) {
           <div className="mx-split-copy">
             <span className="mx-eyebrow">The fit</span>
             <h2 className="mx-h2">Stays put through a 12-hour shift.</h2>
-            <p>The 6" leg stays down instead of riding up, and the contoured front pouch gives support without squeezing. Sizes run S to 3XL{p.kind === "bundle" ? ", one size per bundle" : ""}.</p>
+            <p>The snug trunk leg stays put instead of riding up, and the contoured front pouch gives support without squeezing. Sizes run S to 3XL{p.kind === "bundle" ? ", one size per bundle" : ""}.</p>
             <button type="button" className="mx-btn-ghost" onClick={onChart}>See the size chart</button>
           </div>
         </div>
