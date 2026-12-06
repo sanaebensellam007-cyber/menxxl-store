@@ -1027,6 +1027,13 @@ a.mx-salebar-text b { color: var(--ink); }
 }
 .mx-card-cta:hover, .mx-checkout:hover, .mx-riskfree-btn:hover, .mx-btn-gold:hover, .mx-news button:hover, .mx-sticky button:hover { background: #1f3550; transform: translateY(-1px); }
 .mx-card-cta::after, .mx-riskfree-btn::after { content: "→"; margin-left: 10px; transition: transform 0.2s ease; }
+/* Invisible twin of the arrow on the left so the label itself sits dead center */
+.mx-card-cta::before, .mx-riskfree-btn::before { content: "→"; margin-right: 10px; visibility: hidden; }
+.mx-card-cta, .mx-checkout, .mx-riskfree-btn, .mx-btn-gold, .mx-news button, .mx-sticky button, .mx-h1hero-btn {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+}
+.mx-card-cta, .mx-checkout, .mx-riskfree-btn { display: flex; }
+.mx-sticky button { white-space: nowrap; padding-left: 18px; padding-right: 18px; }
 .mx-card-cta:hover::after, .mx-riskfree-btn:hover::after { transform: translateX(4px); }
 .mx-addbtn, .mx-paybtn { background: var(--ox); color: #f5f2ec; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(15, 29, 43, 0.22); }
 .mx-addbtn:hover, .mx-paybtn:hover { background: #1f3550; }
