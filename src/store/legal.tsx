@@ -42,7 +42,7 @@ function ContactForm() {
     <form className="mx-form" onSubmit={onSubmit}>
       <div className="mx-row2">
         <label className="mx-field"><span>Your name</span><input name="name" required autoComplete="name" /></label>
-        <label className="mx-field"><span>Order number (optional)</span><input name="order" placeholder="MX-123456" /></label>
+        <label className="mx-field"><span>Order number (optional)</span><input name="order" placeholder="UF-123456" /></label>
       </div>
       <label className="mx-field"><span>How can we help?</span><textarea name="message" rows={5} required /></label>
       <button type="submit" className="mx-btn">Send message</button>
@@ -54,8 +54,8 @@ function ContactForm() {
 function About(): ReactNode {
   return (
     <>
-      <p className="mx-lead">MENXXL makes bamboo viscose boxer briefs for men who are done with waistbands that roll and legs that ride up.</p>
-      <div className="mx-prose-img"><Pic src={IMG.unboxing} alt="A MENXXL box with five boxer briefs inside" sizes="760px" /></div>
+      <p className="mx-lead">Unfelt makes bamboo viscose boxers for men who want underwear they never have to think about: no rolling waistband, no legs riding up, nothing to readjust. Our name is the goal. If you can feel them, we have more work to do.</p>
+      <div className="mx-prose-img"><Pic src={IMG.unboxing} alt="An Unfelt box with five boxer briefs inside" sizes="760px" /></div>
       <h2>What we make</h2>
       <p>Two styles, done properly: the AirMesh Bamboo Boxer and the Everyday Boxer Brief, in sizes S to 3XL. Soft bamboo viscose with a touch of spandex, a 6" leg, flat seams and a wide waistband that lies flat.</p>
       <h2>How we sell</h2>
@@ -74,7 +74,7 @@ function Contact(): ReactNode {
       <ul>
         <li>Email: <Mail /></li>
         <li>Hours: Monday to Saturday</li>
-        <li>For an order, include your order number (it starts with MX-)</li>
+        <li>For an order, include your order number (it starts with UF-)</li>
       </ul>
       <ContactForm />
       <h2>Common questions</h2>

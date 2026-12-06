@@ -12,7 +12,7 @@ export const appearance: Appearance = {
     colorText: "#111214",
     colorDanger: "#C2412D",
     colorBackground: "#ffffff",
-    fontFamily: "Manrope, system-ui, sans-serif",
+    fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif',
     borderRadius: "10px",
     spacingUnit: "4px",
   },
@@ -24,7 +24,7 @@ export const appearance: Appearance = {
     ".Tab--selected": { border: "1px solid #111214" },
   },
 };
-export const fonts = [{ cssSrc: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" }];
+export const fonts = [{ cssSrc: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" }];
 
 export type Intent = { clientSecret: string; token: string; number: string; total: number; hasOffers: boolean; error?: string };
 

@@ -1,6 +1,6 @@
-# MENXXL store
+# Unfelt store
 
-Next.js store for menxxl.com (bamboo viscose boxer briefs) with Stripe embedded checkout, an orders admin,
+Next.js store for wearunfelt.com (bamboo viscose boxer briefs) with Stripe embedded checkout, an orders admin,
 one-click post-purchase add-ons, and a private media library with unique,
 expiring links. Runs on Vercel.
 
@@ -27,7 +27,7 @@ See `.env.example` for the full list with notes.
 
 | Name | Where to get it |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `https://menxxl.com` |
+| `NEXT_PUBLIC_SITE_URL` | `https://wearunfelt.com` |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe > Developers > API keys (`pk_test_...`, later `pk_live_...`) |
 | `STRIPE_SECRET_KEY` | Stripe > Developers > API keys (`sk_test_...`, later `sk_live_...`) |
 | `STRIPE_WEBHOOK_SECRET` | Stripe > Developers > Webhooks > your endpoint > Signing secret |
@@ -45,7 +45,7 @@ the database.
 
 Stripe > Developers > Webhooks > Add endpoint
 
-- URL: `https://menxxl.com/api/stripe/webhook`
+- URL: `https://wearunfelt.com/api/stripe/webhook`
 - Events: `payment_intent.succeeded`, `payment_intent.payment_failed`,
   `charge.refunded`, `charge.dispute.created`
 
@@ -53,18 +53,18 @@ Copy the signing secret into `STRIPE_WEBHOOK_SECRET`. Do this once in test
 mode and again in live mode (each has its own secret).
 
 Also in Stripe: Settings > Payment methods (turn on Apple Pay, Google Pay,
-Link), Settings > Payment methods > Apple Pay > add `menxxl.com`, and
+Link), Settings > Payment methods > Apple Pay > add `wearunfelt.com`, and
 Settings > Customer emails > turn on successful payment receipts.
 
 ## Cloudflare R2 (media library)
 
-1. Cloudflare > R2 > Create bucket `menxxl-media` (keep it private).
+1. Cloudflare > R2 > Create bucket `unfelt-media` (keep it private).
 2. R2 > Manage API tokens > Create token with Object Read & Write on that bucket.
    Use the Access Key ID, Secret Access Key and the S3 endpoint it shows.
 3. Bucket > Settings > CORS policy, so the admin can upload from the browser:
 
 ```json
-[{ "AllowedOrigins": ["https://menxxl.com"], "AllowedMethods": ["PUT"], "AllowedHeaders": ["content-type"], "MaxAgeSeconds": 3600 }]
+[{ "AllowedOrigins": ["https://wearunfelt.com"], "AllowedMethods": ["PUT"], "AllowedHeaders": ["content-type"], "MaxAgeSeconds": 3600 }]
 ```
 
 ## Testing in Stripe test mode
@@ -76,7 +76,7 @@ offer page and a refund from the Stripe dashboard.
 ## Going live checklist
 
 - Stripe account fully verified under SBSCOMMERCE LLC, with the business
-  website set to menxxl.com and a statement descriptor like LITTLEWHYS.
+  website set to wearunfelt.com and a statement descriptor like LITTLEWHYS.
 - Live keys and the live webhook secret in Vercel, redeploy.
 - Policies (Shipping, Refund, Terms, Privacy) in `src/store/legal.tsx` match
   how you actually ship and refund, and the support email is a real inbox.

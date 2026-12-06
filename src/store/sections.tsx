@@ -180,7 +180,7 @@ export function Guarantee() {
       <div className="mx-wrap mx-guar-grid">
         <div className="mx-seal" aria-hidden="true"><b>{STORE.returnDays}</b><small>DAY</small><span>Perfect fit</span></div>
         <div>
-          <span className="mx-eyebrow">The MENXXL promise</span>
+          <span className="mx-eyebrow">The Unfelt promise</span>
           <h2 className="mx-h2">Wear them for {STORE.returnDays} days. Love them or get your money back.</h2>
           <ul className="mx-guar-list">
             <li><Tick size={20} /><span><b>{STORE.returnDays}-day perfect fit guarantee.</b> Wear and wash them. If they are not the best pair you own, email us for a free size exchange or a full refund, even if worn.</span></li>
@@ -198,12 +198,12 @@ export function Compare() {
   return (
     <section className="mx-sec">
       <div className="mx-wrap">
-        <p className="mx-eyebrow mx-center">See how MENXXL compares</p>
+        <p className="mx-eyebrow mx-center">See how Unfelt compares</p>
         <h2 className="mx-h2 mx-center">Why the AirMesh stands above the pack in your drawer</h2>
         <div className="mx-cmp-wrap">
           <table className="mx-cmp">
             <thead>
-              <tr><th /><th className="mx-cmp-us">MENXXL AirMesh</th>{CMP_COLS.map((c) => <th key={c}>{c}</th>)}</tr>
+              <tr><th /><th className="mx-cmp-us">Unfelt AirMesh</th>{CMP_COLS.map((c) => <th key={c}>{c}</th>)}</tr>
             </thead>
             <tbody>
               {CMP.map((r) => (

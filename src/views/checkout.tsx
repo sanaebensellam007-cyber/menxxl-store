@@ -82,7 +82,7 @@ export default function Checkout() {
     <main className="mx-co">
       <div className="mx-co-top">
         <div className="mx-wrap mx-co-top-row">
-          <a href="/" aria-label="MENXXL home"><Logo height={24} /></a>
+          <a href="/" aria-label="Unfelt home"><Logo height={24} /></a>
           <ul>
             <li><Tick size={16} />Ships {STORE.cutoffHourET > 0 ? "in 1 business day" : "fast"}</li>
             <li><Tick size={16} />{STORE.returnDays}-day perfect fit guarantee</li>
@@ -165,7 +165,7 @@ export default function Checkout() {
 }
 
 const cardStyle: StripeCardNumberElementOptions["style"] = {
-  base: { fontFamily: "Manrope, system-ui, sans-serif", fontSize: "16px", fontWeight: "500", color: "#111214", "::placeholder": { color: "#9a958c" }, iconColor: "#111214" },
+  base: { fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif', fontSize: "16px", fontWeight: "500", color: "#111214", "::placeholder": { color: "#9a958c" }, iconColor: "#111214" },
   invalid: { color: "#C2412D", iconColor: "#C2412D" },
 };
 

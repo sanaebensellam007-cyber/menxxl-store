@@ -119,7 +119,7 @@ export async function startCheckout(input: { lines: unknown; code: unknown; prot
       setup_future_usage: "off_session",
       // Cards only (Apple Pay and Google Pay are cards too). Add more types here to offer them.
       payment_method_types: ["card"],
-      description: `MENXXL order ${number}`,
+      description: `Unfelt order ${number}`,
       ...(email ? { receipt_email: email } : {}),
       metadata: { kind: "order", order_id: String(row.id), order_number: number },
     },
@@ -257,7 +257,7 @@ export async function takeUpsell(order: OrderRow, step: number, choice: "offer" 
         payment_method: order.payment_method,
         off_session: true,
         confirm: true,
-        description: `MENXXL order ${order.number} add-on: ${offer.title}`,
+        description: `Unfelt order ${order.number} add-on: ${offer.title}`,
         ...(order.email ? { receipt_email: order.email } : {}),
         metadata: { kind: "upsell", order_id: String(order.id), order_number: order.number, upsell_id: String(upsellId), step: String(step) },
       },

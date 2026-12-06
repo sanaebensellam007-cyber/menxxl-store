@@ -1,6 +1,6 @@
 // Database tables. Created automatically on first use (every statement is "if not exists").
 export const SCHEMA = `
--- MENXXL store database. Safe to run more than once.
+-- Unfelt store database. Safe to run more than once.
 create table if not exists orders (
   id                 bigserial primary key,
   number             text not null unique,

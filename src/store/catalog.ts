@@ -2,12 +2,12 @@ import { AIR, IMG, UGC } from "../media";
 
 // ---- Store settings: edit these in one place ----
 export const STORE = {
-  name: "MENXXL",
-  domain: "menxxl.com",
+  name: "Unfelt",
+  domain: "wearunfelt.com",
   company: "SBSCOMMERCE LLC",
   address1: "30 N Gould St #70871",
   address2: "Sheridan, WY 82801, USA",
-  email: "support@menxxl.com",
+  email: "support@wearunfelt.com",
   // Leave phone empty to hide it everywhere.
   phone: "",
   phoneHref: "",
@@ -22,7 +22,7 @@ export const STORE = {
   cutoffHourET: 13,
   deliveryDays: "3 to 5 business days",
   returnDays: 45,
-  updated: "December 5, 2026",
+  updated: "December 6, 2026",
 };
 
 /**
@@ -168,20 +168,20 @@ export const PRODUCTS: Product[] = [
       { n: 12, price: 159.92, label: "12 Pack", offer: "Buy 8 Get 4 Free", sale: 119.94, saleLabel: "Buy 6 Get 6 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["3x Black", "3x Navy", "3x Burgundy", "3x Grey"] },
     ],
     images: [
-      { src: AIR.main, alt: "Two black AirMesh Bamboo Boxers with the gold-stripe MENXXL waistband" },
+      { src: AIR.main, alt: "Two black AirMesh Bamboo Boxers with the gold-stripe Unfelt waistband" },
       { src: AIR.pack8, alt: "Eight AirMesh boxers in black, navy, burgundy and grey" },
       { src: UGC[0].poster, alt: "AI-generated demo video of the AirMesh boxer", video: UGC[0].src },
       { src: AIR.free, alt: "Old cotton boxers riding up next to the AirMesh that stays flat: no ride-up, soft on skin, no squeezing" },
       { src: AIR.clouds, alt: "The AirMesh floating on clouds: so comfortable you forget you're wearing them" },
       { src: AIR.breathe, alt: "Illustration: sweaty cotton versus breathable mesh zones that stay cool and fresh" },
-      { src: AIR.versus, alt: "MENXXL versus ordinary boxers comparison" },
-      { src: AIR.switching, alt: "Why men are switching to MENXXL" },
+      { src: AIR.versus, alt: "Unfelt versus ordinary boxers comparison" },
+      { src: AIR.switching, alt: "Why men are switching to Unfelt" },
       { src: AIR.beforeAfter, alt: "Before: cotton boxers riding up. After: the AirMesh staying put" },
       { src: AIR.support, alt: "Contoured 3D pouch: support where it counts, comfort without pressure" },
-      { src: AIR.shape, alt: "Ordinary cotton stretches out; MENXXL holds its shape, with a 180-day no-hole guarantee" },
+      { src: AIR.shape, alt: "Ordinary cotton stretches out; Unfelt holds its shape, with a 180-day no-hole guarantee" },
       { src: AIR.moneyBack, alt: "The most comfortable underwear you've ever worn, or your money back" },
       { src: AIR.works, alt: "Why it works: 3D contour pouch, flat-lock seams, mesh airflow zones, cool-touch fabric" },
-      { src: AIR.gift, alt: "A MENXXL gift box: the gift he'll actually wear" },
+      { src: AIR.gift, alt: "An Unfelt gift box: the gift he'll actually wear" },
       { src: AIR.lifestyle, alt: "Man at home wearing the AirMesh: all-day comfort, desk to gym" },
       { src: AIR.guarantee, alt: "45-day perfect fit guarantee" },
       { src: AIR.unbox, alt: "The 8-pack box with the free mystery gift" },
@@ -291,7 +291,7 @@ export const PRODUCTS: Product[] = [
     tiers: [{ n: 1, price: 64, label: "5 + 3 pairs", perk: "Free shipping" }],
     images: [
       { src: IMG.boxersSocks, alt: "Five boxer briefs with matching bamboo socks" },
-      { src: IMG.unboxing, alt: "Opening the MENXXL box" },
+      { src: IMG.unboxing, alt: "Opening the Unfelt box" },
     ],
     blurb: "The weekday set. Five Everyday Boxer Briefs and three pairs of matching crew socks.",
     bullets: ["5 Everyday Boxer Briefs in one size", "3 pairs of bamboo crew socks", "Free shipping"],

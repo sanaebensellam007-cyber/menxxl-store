@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export const Tick = ({ size = 22 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true" style={{ flex: "none" }}>
     <circle cx="11" cy="11" r="11" fill="#111214" />
-    <path d="M6.2 11.4l3.1 3.1 6.4-6.9" fill="none" stroke="#F1C14E" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M6.2 11.4l3.1 3.1 6.4-6.9" fill="none" stroke="#E6C785" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -106,18 +106,14 @@ export function Glyph({ name, size = 40, className }: { name: GlyphName; size?: 
   );
 }
 
-/** MENXXL wordmark: drawn as SVG so it stays sharp at any size. */
+/** Unfelt wordmark: drawn as SVG so it stays sharp at any size. The arc over the U is the "air" mark. */
 export function Logo({ height = 22, light = false }: { height?: number; light?: boolean }) {
-  const ink = light ? "#F5F2EC" : "#111214";
+  const ink = light ? "#F5F2EC" : "#0F1D2B";
   return (
-    <svg height={height} viewBox="0 0 172 28" role="img" aria-label="MENXXL" style={{ display: "block" }}>
-      <title>MENXXL</title>
-      <text x="0" y="23" fontFamily="var(--font-display), Georgia, serif" fontWeight="700" fontSize="27" letterSpacing="1.5" fill={ink}>MEN</text>
-      <g transform="translate(78 2)">
-        <path d="M0 0h8l7 9.5L22 0h8L19.2 12 30 24h-8l-7-9.5L8 24H0l10.8-12z" fill="#D9A43A" />
-        <path d="M28 0h8l7 9.5L50 0h8L47.2 12 58 24h-8l-7-9.5L36 24h-8l10.8-12z" fill={ink} />
-      </g>
-      <text x="138" y="23" fontFamily="var(--font-display), Georgia, serif" fontWeight="700" fontSize="27" fill={ink}>L</text>
+    <svg height={height} viewBox="0 0 150 30" role="img" aria-label="Unfelt" style={{ display: "block" }}>
+      <title>Unfelt</title>
+      <path d="M2.5 5.2C6 1.6 12 1.6 15.5 5.2" fill="none" stroke="#C9A35F" strokeWidth="2.2" strokeLinecap="round" />
+      <text x="0" y="27" fontFamily="var(--font-body), system-ui, sans-serif" fontWeight="800" fontSize="21" letterSpacing="4.2" fill={ink}>UNFELT</text>
     </svg>
   );
 }

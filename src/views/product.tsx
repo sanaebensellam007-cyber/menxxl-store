@@ -601,7 +601,7 @@ function AirMeshStory({ onChart }: { onChart: () => void }) {
 
       <section className="mx-split">
         <div className="mx-wrap mx-split-grid">
-          <div className="mx-split-img"><Pic src={AIR.gift} alt="A MENXXL gift box" sizes="(max-width: 900px) 100vw, 50vw" /></div>
+          <div className="mx-split-img"><Pic src={AIR.gift} alt="An Unfelt gift box" sizes="(max-width: 900px) 100vw, 50vw" /></div>
           <div className="mx-split-copy">
             <span className="mx-eyebrow">Gifting this season?</span>
             <h2 className="mx-h2">The gift he'll actually wear.</h2>

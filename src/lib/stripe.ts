@@ -10,7 +10,7 @@ export function stripe(): Stripe {
     // STRIPE_API_HOST is only for local testing against stripe-mock.
     const host = process.env.STRIPE_API_HOST;
     client = new Stripe(key, {
-      appInfo: { name: "MENXXL store" },
+      appInfo: { name: "Unfelt store" },
       maxNetworkRetries: 2,
       ...(host ? { host, protocol: "http" as const, port: Number(process.env.STRIPE_API_PORT ?? 12111) } : {}),
     });

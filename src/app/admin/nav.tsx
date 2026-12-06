@@ -1,7 +1,7 @@
 export function AdminNav({ on }: { on: "orders" | "media" | "subscribers" }) {
   return (
     <header className="ad-top">
-      <b>MENXXL admin</b>
+      <b>Unfelt admin</b>
       <a href="/admin" data-on={on === "orders"}>Orders</a>
       <a href="/admin/media" data-on={on === "media"}>Media &amp; links</a>
       <a href="/admin/subscribers" data-on={on === "subscribers"}>Subscribers</a>

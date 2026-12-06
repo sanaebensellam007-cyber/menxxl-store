@@ -121,7 +121,7 @@ export default async function OrderPage({ params }: { params: Promise<{ number: 
               <h2>Customer</h2>
               <dl className="ad-kv">
                 <dt>Name</dt><dd>{a?.name ?? o.name}</dd>
-                <dt>Email</dt><dd>{o.email && <a href={`mailto:${o.email}?subject=${encodeURIComponent(`Your MENXXL order ${o.number}`)}`}>{o.email}</a>}</dd>
+                <dt>Email</dt><dd>{o.email && <a href={`mailto:${o.email}?subject=${encodeURIComponent(`Your Unfelt order ${o.number}`)}`}>{o.email}</a>}</dd>
                 <dt>Phone</dt><dd>{o.phone}</dd>
                 <dt>Ship to</dt>
                 <dd>{a ? <>{a.line1}{a.line2 ? <>, {a.line2}</> : null}<br />{a.city}, {a.state} {a.postal_code}<br />{a.country}</> : "Not captured"}</dd>

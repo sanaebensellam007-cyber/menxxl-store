@@ -3,7 +3,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="ad-login">
       <form action="/api/admin/login" method="post">
-        <h1>MENXXL admin</h1>
+        <h1>Unfelt admin</h1>
         {error && <p className="ad-err">That password is not right.</p>}
         <label className="ad-form">
           <span>Password</span>
