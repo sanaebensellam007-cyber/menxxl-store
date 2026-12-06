@@ -1028,7 +1028,7 @@ a.mx-salebar-text b { color: var(--ink); }
 .mx-card-cta:hover, .mx-checkout:hover, .mx-riskfree-btn:hover, .mx-btn-gold:hover, .mx-news button:hover, .mx-sticky button:hover { background: #1f3550; transform: translateY(-1px); }
 /* Label sits dead center; the arrow is pinned to the right edge so it never pulls the text off balance */
 .mx-card-cta, .mx-riskfree-btn { position: relative; padding-left: 34px; padding-right: 34px; white-space: nowrap; }
-.mx-card-cta::after, .mx-riskfree-btn::after { content: "→"; position: absolute; right: 16px; top: 50%; margin-top: -0.6em; line-height: 1.2em; transition: transform 0.2s ease; }
+.mx-card-cta::after, .mx-riskfree-btn::after { content: "→"; position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 15px; transition: transform 0.2s ease; }
 
 .mx-card-cta, .mx-checkout, .mx-riskfree-btn, .mx-btn-gold, .mx-news button, .mx-sticky button, .mx-h1hero-btn {
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
