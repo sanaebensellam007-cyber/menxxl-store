@@ -7,7 +7,11 @@ const nextConfig = {
     minimumCacheTTL: 2678400,
   },
   async redirects() {
-    return [{ source: "/products/coolmesh-sport-boxer", destination: "/products/airmesh-boxer", permanent: true }];
+    return [
+      // Old brand domain: every menxxl.com URL moves to the same path on wearunfelt.com.
+      { source: "/:path*", has: [{ type: "host", value: "(www\\.)?menxxl\\.com" }], destination: "https://wearunfelt.com/:path*", permanent: true },
+      { source: "/products/coolmesh-sport-boxer", destination: "/products/airmesh-boxer", permanent: true },
+    ];
   },
   async headers() {
     return [
