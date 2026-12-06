@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import { useCart } from "./cart";
-import { LOW_STOCK, REVIEWS, SALE, SIZES, SIZE_CHART, STORE, STOCK, fromPrice, money, saleActive, type Product } from "./catalog";
+import { LOW_STOCK, REVIEWS, SALE, SIZES, SIZE_CHART, STORE, STOCK, fromPrice, money, saleActive, type Product, type Review } from "./catalog";
+import { AIR } from "../media";
 import { Pic } from "./pic";
 import { Chevron, Glyph, Tick, type GlyphName } from "./ui";
 
@@ -193,63 +194,96 @@ export function Guarantee() {
   );
 }
 
-const COMPARE: { label: string; us: string; them: string }[] = [
-  { label: "Fabric", us: "Bamboo viscose + spandex", them: "Plain cotton" },
-  { label: "Stretch", us: "4-way, springs back", them: "Bags out by noon" },
-  { label: "Leg", us: "6\" leg that stays down", them: "Rides up" },
-  { label: "Waistband", us: "Wide, flat, brushed", them: "Thin, rolls and digs" },
-  { label: "Guarantee", us: `${STORE.returnDays}-day fit + 180-day no-hole`, them: "Final sale once opened" },
-];
 export function Compare() {
   return (
     <section className="mx-sec">
       <div className="mx-wrap">
-        <h2 className="mx-h2 mx-center">MENXXL vs. the pack in your drawer</h2>
-        <div className="mx-compare" role="table" aria-label="MENXXL compared with typical cotton boxers">
-          <div className="mx-compare-row mx-compare-head" role="row">
-            <span role="columnheader" />
-            <span role="columnheader">MENXXL</span>
-            <span role="columnheader">Typical cotton boxers</span>
-          </div>
-          {COMPARE.map((c) => (
-            <div key={c.label} className="mx-compare-row" role="row">
-              <span role="rowheader">{c.label}</span>
-              <span role="cell" className="mx-yes"><Tick size={18} />{c.us}</span>
-              <span role="cell" className="mx-no">{c.them}</span>
-            </div>
-          ))}
+        <p className="mx-eyebrow mx-center">See how MENXXL compares</p>
+        <h2 className="mx-h2 mx-center">Why the AirMesh stands above the pack in your drawer</h2>
+        <div className="mx-cmp-wrap">
+          <table className="mx-cmp">
+            <thead>
+              <tr><th /><th className="mx-cmp-us">MENXXL AirMesh</th>{CMP_COLS.map((c) => <th key={c}>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {CMP.map((r) => (
+                <tr key={r.label}>
+                  <th scope="row">{r.label}</th>
+                  <td className="mx-cmp-us">{r.us === true ? <span className="mx-cmp-yes"><Tick size={16} />Yes</span> : r.us}</td>
+                  {r.them.map((t, i) => <td key={i}>{t === false ? <span className="mx-cmp-no">No</span> : t}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+        <p className="mx-center mx-muted mx-small">Compared with typical products in each category. Prices and fabrics vary by brand.</p>
       </div>
     </section>
   );
 }
 
+const CMP_COLS = ["Big-box cotton 3-pack", "Polyester sport brief", "Designer cotton brief"];
+const CMP: { label: string; us: string | true; them: (string | false)[] }[] = [
+  { label: "Fabric", us: "95% bamboo viscose, 5% spandex", them: ["Cotton", "Polyester / nylon", "Cotton / elastane"] },
+  { label: "Breathable mesh zones", us: true, them: [false, "Some", false] },
+  { label: "Long anti-chafe leg", us: true, them: [false, "Some", false] },
+  { label: "Durability", us: "180-day no-hole guarantee", them: ["Shrinks, stretches out", "Pills over time", "Shrinking can occur"] },
+  { label: "Fit guarantee", us: `${STORE.returnDays}-day money-back`, them: ["Usually final sale", "Varies", "Usually final sale"] },
+];
+
 function Stars({ n }: { n: number }) {
   return <span className="mx-stars" aria-label={`${n} out of 5 stars`}>{"★★★★★".slice(0, n)}<i>{"★★★★★".slice(n)}</i></span>;
 }
-/** Shows only real reviews from catalog.REVIEWS. Hidden until there are some. */
-export function Reviews() {
-  if (REVIEWS.length === 0) return null;
-  const avg = REVIEWS.reduce((s, r) => s + r.stars, 0) / REVIEWS.length;
+/** Layout preview only: opened with ?preview=reviews, always labeled as sample content, never shown to shoppers. */
+const SAMPLE: Review[] = [
+  { name: "Sample A.", place: "", title: "Sample review title goes here", text: "This is placeholder text showing where a real customer's review will appear, about 40 to 60 words long. It is not a real review.", stars: 5, date: "", photo: AIR.unbox },
+  { name: "Sample B.", place: "", title: "Second sample title", text: "Placeholder text for layout only. Real reviews from verified orders replace these cards automatically once they are added.", stars: 5, date: "", photo: AIR.pack8 },
+  { name: "Sample C.", place: "", title: "Third sample title", text: "Placeholder text for layout only. Real reviews from verified orders replace these cards automatically once they are added.", stars: 4, date: "", photo: AIR.main },
+  { name: "Sample D.", place: "", title: "Fourth sample title", text: "Placeholder text for layout only. Real reviews from verified orders replace these cards automatically once they are added.", stars: 5, date: "", photo: AIR.lifestyle },
+];
+
+/** BoxHero-style photo wall + review carousel. Shows only real reviews from catalog.REVIEWS; hidden until there are some. */
+export function ReviewWall() {
+  const [preview, setPreview] = useState(false);
+  useEffect(() => setPreview(new URLSearchParams(window.location.search).get("preview") === "reviews"), []);
+  const list = REVIEWS.length > 0 ? REVIEWS : preview ? SAMPLE : [];
+  if (list.length === 0) return null;
+  const sample = REVIEWS.length === 0;
+  const avg = list.reduce((s, r) => s + r.stars, 0) / list.length;
+  const photos = list.filter((r) => r.photo);
   return (
-    <section className="mx-sec mx-reviews">
+    <section className="mx-sec mx-rwall" id="reviews">
+      {sample && <p className="mx-sample-banner">Layout preview with sample content. Not visible to shoppers and not real reviews.</p>}
       <div className="mx-wrap">
-        <h2 className="mx-h2 mx-center">What customers say</h2>
-        <p className="mx-center mx-muted"><Stars n={Math.round(avg)} /> {avg.toFixed(1)} from {REVIEWS.length} verified {REVIEWS.length === 1 ? "review" : "reviews"}</p>
-        <div className="mx-review-grid">
-          {REVIEWS.map((r) => (
-            <figure key={`${r.name}-${r.date}`} className="mx-review">
-              <Stars n={r.stars} />
-              <b>{r.title}</b>
-              <blockquote>{r.text}</blockquote>
-              <figcaption>{r.name}, {r.place} · Verified buyer</figcaption>
-            </figure>
+        <p className="mx-center"><Stars n={Math.round(avg)} /> <span className="mx-muted">{avg.toFixed(1)}/5 based on {list.length} {list.length === 1 ? "review" : "reviews"}</span></p>
+        {photos.length > 0 && (
+          <div className="mx-polaroids">
+            {photos.slice(0, 7).map((r, i) => (
+              <figure key={`${r.name}-${i}`} style={{ transform: `rotate(${[-3, 2, -1.5, 1, -2, 2.5, -1][i % 7]}deg)` }}>
+                <div><Pic src={r.photo!} alt={sample ? "Sample photo" : `Photo from ${r.name}`} sizes="220px" /></div>
+              </figure>
+            ))}
+          </div>
+        )}
+        {!sample && <div className="mx-bigcount"><b>{list.length.toLocaleString("en-US")}+</b><span>Happy customers</span></div>}
+        <div className="mx-rcards" role="list">
+          {list.map((r, i) => (
+            <article key={`${r.name}-${i}`} className="mx-rcard" role="listitem">
+              {r.photo && <div className="mx-rcard-img"><Pic src={r.photo} alt="" sizes="280px" /></div>}
+              <div className="mx-rcard-body">
+                <Stars n={r.stars} />
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+              </div>
+              <footer><b>{r.name}</b><span><Tick size={14} />{sample ? "Sample" : "Verified buyer"}</span></footer>
+            </article>
           ))}
         </div>
       </div>
     </section>
   );
 }
+export const Reviews = ReviewWall;
 
 export function SizeChart() {
   return (

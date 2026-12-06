@@ -39,13 +39,13 @@ export const AIR = {
   pack8: v("20261206_000121_66796f2c-fc28-4b98-b524-5740fc501606"),
   free: v("20261206_000122_49ecb744-9a67-48b1-b4f4-b6e58af63b02"),
   clouds: v("20261206_000122_f40da2d4-c457-4553-b5b6-4aecedf47f05"),
-  breathe: v("20261206_000120_acb00bc0-8236-4f0c-a5fa-7485ce9eb129"),
-  versus: v("20261206_000120_2ab91173-dc96-4939-a2b9-994000f4d354"),
+  breathe: v("20261206_003558_bc21050f-0a37-41c4-89ba-62e36edd7b5f"),
+  versus: v("20261206_003557_125086c1-f3f3-4158-945b-201b6aff9438"),
   switching: v("20261206_000124_9d3127f8-1011-478d-9b38-962bc3eb889d"),
   beforeAfter: v("20261206_000122_7804f6ea-4d7e-4fa0-96a3-ce3a362e1774"),
   support: v("20261206_000122_8089cd2f-2c4a-4dfd-ad0d-45e873f6a028"),
   shape: v("20261206_000121_89fd0323-b6cb-4538-bc36-75341dacb471"),
-  moneyBack: v("20261206_000123_55bde1d4-e948-4a94-bb1c-d37f95edead2"),
+  moneyBack: v("20261206_003557_16cd7edd-d7fe-4509-9d63-27948b23a95e"),
   works: v("20261206_000123_05faed10-2a98-4266-815c-afd1615c5aad"),
   gift: v("20261206_000123_29437ae7-c71d-47a8-bb7d-479d4b918b3e"),
   lifestyle: v("20261206_000146_7e11bae5-caa1-40d5-ac80-b26fc975ae4a"),
@@ -57,3 +57,10 @@ export const AIR = {
   meshBanner: v("20261206_000144_b8457a6f-a6a7-4e76-bb39-00de8686c6ae"),
   bandBanner: v("20261206_000145_dc14013d-6219-4360-adf7-612b5de9084c"),
 };
+
+/** Short AI-generated product demos (presenters are AI, not customers). Shown with an "AI-generated demo" label. */
+export const UGC: { src: string; poster: string; title: string }[] = [
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_003228_6dc9009e-d76f-4343-aa2e-944af70f0686.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/6451ebfa-be09-4e4e-ae08-d46c1944ec16.jpg", title: "The mesh, the fabric, the fit" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_003228_91be454a-ddb5-42e3-8d20-0386de82ba45.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/49298f22-7821-4e4c-80ee-98fedc048c5f.jpg", title: "The gift he'll actually wear" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_003228_8c4fbc31-a93e-4133-9f00-5f779f662c52.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/23451766-0089-43f5-ba7e-0bd7e1f81fd7.jpg", title: "This week's pack deals" },
+];

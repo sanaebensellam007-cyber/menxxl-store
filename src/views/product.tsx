@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { AIR, IMG } from "../media";
+import { AIR, IMG, UGC } from "../media";
 import { useCart } from "../store/cart";
 import {
   AIRMESH,
@@ -24,7 +24,7 @@ import {
   type Tier,
 } from "../store/catalog";
 import { Pic } from "../store/pic";
-import { Compare, FaqList, Features, Guarantee, ProductCard, Reviews, STORE_FAQ, ShipCutoff, SizeChart, TrustStrip, parts, useNow, type Qa } from "../store/sections";
+import { Compare, FaqList, Features, Guarantee, ProductCard, ReviewWall, STORE_FAQ, ShipCutoff, SizeChart, TrustStrip, parts, useNow, type Qa } from "../store/sections";
 import { Glyph, PayIcons, Tick } from "../store/ui";
 import { ExpressPay } from "./express-pay";
 
@@ -41,13 +41,21 @@ function Gallery({ shots, name }: { shots: Shot[]; name: string }) {
     <div className="mx-gallery">
       <div className="mx-thumbs" role="tablist" aria-label={`${name} photos`}>
         {shots.map((s, n) => (
-          <button key={s.src} type="button" role="tab" aria-selected={n === i} aria-label={`Photo ${n + 1}`} onClick={() => setI(n)}>
+          <button key={s.video ?? s.src} type="button" role="tab" aria-selected={n === i} aria-label={s.video ? `Video ${n + 1}` : `Photo ${n + 1}`} onClick={() => setI(n)}>
             <Pic src={s.src} alt="" sizes="80px" />
+            {s.video && <span className="mx-thumb-play" aria-hidden="true">▶</span>}
           </button>
         ))}
       </div>
       <div className="mx-stage">
-        <Pic key={shots[i].src} src={shots[i].src} alt={shots[i].alt} sizes="(max-width: 900px) 100vw, 55vw" priority={i === 0} className="mx-fade" />
+        {shots[i].video ? (
+          <div className="mx-stage-video">
+            <video key={shots[i].video} src={shots[i].video} poster={shots[i].src} autoPlay muted loop playsInline controls aria-label={shots[i].alt} />
+            <span className="mx-ai-tag">AI-generated demo</span>
+          </div>
+        ) : (
+          <Pic key={shots[i].src} src={shots[i].src} alt={shots[i].alt} sizes="(max-width: 900px) 100vw, 55vw" priority={i === 0} className="mx-fade" />
+        )}
         {shots.length > 1 && (
           <>
             <button type="button" className="mx-arrow mx-arrow-l" aria-label="Previous photo" onClick={() => go(-1)}>‹</button>
@@ -133,17 +141,16 @@ function SaleBox({ claimed }: { claimed: number | null }) {
   if (!now || !saleActive(now)) return null;
   const left = parts(Date.parse(SALE.endsAt) - now);
   const pad = (n: number) => String(n).padStart(2, "0");
+  const hot = claimed !== null && claimed >= 50;
   return (
-    <div className="mx-salebox">
-      <div className="mx-salebox-head"><Glyph name="clock" size={18} /><b>{SALE.label.toUpperCase()}</b><i aria-hidden="true" /><span>Offer live now</span></div>
-      <p>Our biggest sale of the year. Pack prices go back up when the timer ends.</p>
-      {claimed !== null && (
-        <div className="mx-claimed" aria-label={`${claimed}% of sale stock claimed`}>
-          <div><i style={{ width: `${claimed}%` }} /></div>
-          <span><b>{claimed}% claimed</b></span>
-        </div>
-      )}
-      <p className="mx-salebox-ends">Ends in <b>{left.d > 0 ? `${left.d}d ` : ""}{pad(left.h)}:{pad(left.m)}:{pad(left.s)}</b></p>
+    <div className="mx-stockbar">
+      <b>Our biggest sale of the year{hot ? " · Selling out fast" : ""}</b>
+      <p>{claimed !== null ? `${SALE.label} pricing covers ${SALE.units.toLocaleString("en-US")} pairs.` : `${SALE.label} prices end when the timer hits zero.`}</p>
+      {claimed !== null && <div className="mx-stockbar-track" aria-hidden="true"><i style={{ width: `${claimed}%` }} /></div>}
+      <div className="mx-stockbar-foot">
+        {claimed !== null ? <span>{claimed}% sold</span> : <span />}
+        <span className="mx-stockbar-ends" role="timer">Ends in <b>{left.d > 0 ? `${left.d}d ` : ""}{pad(left.h)}:{pad(left.m)}:{pad(left.s)}</b></span>
+      </div>
     </div>
   );
 }
@@ -186,8 +193,8 @@ function Buy({ p }: { p: Product }) {
     ...(p.kind === "bundle" ? [{ q: "Can I mix sizes in a bundle?", a: "Each bundle ships in one size. Want two sizes? Add two bundles or two packs in different sizes." }] : []),
     ...(hero
       ? [
-          { q: "What does \"Buy 3 Get 2 Free\" mean?", a: `During the ${SALE.label}, you pay the 2 Pack rate ($19.99 a pair) for 3 pairs and get 2 more free, so 5 pairs cost ${money(59.97)}. The 8 Pack works the same way: pay for 4, get 4 free, ${money(79.96)}. When the timer ends, the packs go back to their normal offers.` },
-          { q: "What is the Free Mystery Gift?", a: `Every order of ${money(75)} or more gets a free surprise extra in the box, such as a mesh wash bag or a pair of bamboo socks. It is added automatically, and the 8 Pack always qualifies.` },
+          { q: "What does \"Buy 3 Get 2 Free\" mean?", a: `During the ${SALE.label}, you pay the 2 Pack rate ($19.99 a pair) for 3 pairs and get 2 more free, so 5 pairs cost ${money(59.97)}. The 8 Pack works the same way: pay for 4, get 4 free, ${money(79.96)}. The 12 Pack: pay for 6, get 6 free, ${money(119.94)}. When the timer ends, the packs go back to their normal offers.` },
+          { q: "What is the Free Mystery Gift?", a: `Every order of ${money(75)} or more gets a free surprise extra in the box, such as a mesh wash bag or a pair of bamboo socks. It is added automatically, and the 8 and 12 Packs always qualify.` },
           { q: "Are they good for sensitive skin?", a: `The body is a smooth viscose-from-bamboo knit with flat-lock seams and a soft waistband, made to avoid rubbing. If anything bothers you, the ${STORE.returnDays}-day guarantee covers you.` },
           { q: "Can I machine wash them?", a: "Yes. Wash cold, tumble dry low. A mesh wash bag keeps the mesh zones looking new for longer." },
         ]
@@ -322,20 +329,24 @@ function Buy({ p }: { p: Product }) {
 
       {hero ? <AirMeshStory onChart={() => setChart(true)} /> : <DefaultStory p={p} onChart={() => setChart(true)} />}
 
+      <ReviewWall />
+      <Guarantee />
+
+      <section className="mx-sec" id="faq">
+        <div className="mx-wrap mx-narrow">
+          <p className="mx-eyebrow mx-center">FAQ</p>
+          <h2 className="mx-h2 mx-center">Still have questions? Check here.</h2>
+          <FaqList items={faq} />
+          {hero && <RiskFree />}
+        </div>
+      </section>
+
+      {hero && <EndBanner />}
+
       <section className="mx-sec mx-shelf">
         <div className="mx-wrap">
           <h2 className="mx-h2">You may also like</h2>
           <div className="mx-grid4">{others.map((o) => <ProductCard key={o.handle} p={o} />)}</div>
-        </div>
-      </section>
-
-      <Guarantee />
-      <Reviews />
-
-      <section className="mx-sec" id="faq">
-        <div className="mx-wrap mx-narrow">
-          <h2 className="mx-h2 mx-center">Still have questions?</h2>
-          <FaqList items={faq} />
         </div>
       </section>
 
@@ -363,45 +374,132 @@ function Buy({ p }: { p: Product }) {
   );
 }
 
+const ICONS = [
+  { icon: "ruler" as const, label: "Snug fit that stays put" },
+  { icon: "air" as const, label: "Mesh where you heat up" },
+  { icon: "shield" as const, label: "Anti-chafe long leg" },
+  { icon: "leaf" as const, label: "Soft bamboo viscose" },
+];
+
+/** The yellow "Try it risk-free" button with the two guarantee badges, repeated down the page like BoxHero. */
+function RiskFree() {
+  return (
+    <div className="mx-riskfree">
+      <a className="mx-riskfree-btn" href="#mx-size">Try it risk-free</a>
+      <div className="mx-riskfree-badges">
+        <span><Glyph name="shield" size={22} /><span><b>{STORE.returnDays}-day</b> money-back guarantee</span></span>
+        <i aria-hidden="true" />
+        <span><Glyph name="return" size={22} /><span><b>Free exchanges,</b> no questions asked</span></span>
+      </div>
+    </div>
+  );
+}
+
+function EndBanner() {
+  return (
+    <section className="mx-endbanner">
+      <div className="mx-endbanner-img"><Pic src={AIR.heroWide} alt="" sizes="100vw" /></div>
+      <div className="mx-wrap mx-endbanner-copy">
+        <span className="mx-eyebrow mx-eyebrow-gold">Built for men's essentials</span>
+        <h2 className="mx-h2">Toss the old pack. Step into something built for you.</h2>
+        <p>Boxers that bunch, trap heat and fall apart are not a fact of life. The AirMesh was designed to fix all three, and you get {STORE.returnDays} days to prove it to yourself.</p>
+        <a className="mx-riskfree-btn" href="#mx-size">Try it risk-free</a>
+      </div>
+    </section>
+  );
+}
+
+function VideoWall() {
+  if (UGC.length === 0) return null;
+  return (
+    <section className="mx-sec mx-sec-tint">
+      <div className="mx-wrap">
+        <p className="mx-eyebrow mx-center">See it in action</p>
+        <h2 className="mx-h2 mx-center">15 seconds with the AirMesh</h2>
+        <div className="mx-vids">
+          {UGC.map((v) => (
+            <figure key={v.src}>
+              <div>
+                <video src={v.src} poster={v.poster} muted loop playsInline controls preload="none" aria-label={v.title} />
+                <span className="mx-ai-tag">AI-generated demo</span>
+              </div>
+              <figcaption>{v.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mx-center mx-muted mx-small">These short demos use AI-generated presenters to show the product and the current offer. They are not customer reviews.</p>
+      </div>
+    </section>
+  );
+}
+
 const ZONES = [
-  { img: AIR.support, title: "Contour Pouch Fit", text: "A 3D pouch gives support without squeezing, so you never adjust in public." },
-  { img: AIR.breathe, title: "AirMesh Airflow Zones", text: "Micro-perforated mesh where you heat up lets air move and sweat dry faster." },
-  { img: AIR.clouds, title: "Soft Bamboo Body", text: "A smooth viscose-from-bamboo knit that feels light enough to forget." },
-  { img: AIR.shape, title: "180-Day No-Hole Guarantee", text: "A hole or split seam in normal wear within 180 days? We replace the pair free." },
+  { img: AIR.support, n: "01", title: "Contour Pouch Fit", sub: "Support without the squeeze", text: "Firm hold at the waist and leg openings, with flexible stretch around the pouch. It stays where you put it, so you stop adjusting in public." },
+  { img: AIR.breathe, n: "02", title: "AirMesh Airflow Zones", sub: "Ventilation where heat builds", text: "Most boxers are one solid sheet of fabric. The AirMesh places micro-perforated panels exactly where you heat up. You can see them, and you can feel the air move." },
+  { img: AIR.clouds, n: "03", title: "Soft Bamboo Body", sub: "Smooth, light, cool to the touch", text: "A fine viscose-from-bamboo knit with 5% spandex. Smoother than cotton, with flat-lock seams that don't rub." },
+  { img: AIR.shape, n: "04", title: "180-Day No-Hole Guarantee", sub: "If the seams lose, we pay", text: "A hole, a split seam or a dead waistband in normal wear within 180 days? We send a new pair to your door. Free." },
 ];
 const GRID = [
-  { icon: "leaf" as const, title: "Ultimate softness", text: "Smoother than cotton, with a cool hand-feel." },
-  { icon: "air" as const, title: "Breathes with you", text: "Mesh zones release heat on hot days and long shifts." },
+  { icon: "leaf" as const, title: "Ultimate comfort", text: "Soft bamboo viscose that feels like a second skin." },
+  { icon: "air" as const, title: "Breathes with you", text: "Mesh zones keep air moving, so hot spots cool down." },
   { icon: "bolt" as const, title: "Moisture-wicking", text: "Pulls sweat away from skin so it dries faster." },
-  { icon: "star" as const, title: "Stays fresh longer", text: "Less trapped sweat means less of that end-of-day smell." },
-  { icon: "shield" as const, title: "Gentle on skin", text: "Flat-lock seams and a smooth knit that doesn't rub." },
+  { icon: "star" as const, title: "Fresh for longer", text: "Less trapped sweat means less of that end-of-day feeling." },
+  { icon: "shield" as const, title: "Gentle on skin", text: "Smooth knit and flat seams for sensitive spots." },
   { icon: "band" as const, title: "Anti-roll waistband", text: "A wide band that lies flat. No rolling, no digging." },
 ];
-const FRESH = ["Holds its shape", "Colors stay deep", "Pre-shrunk, no shrinking", "Stays smooth", "No color transfer", "Gets softer with every wash"];
+const GENTLE = [
+  "Smooth knit with no scratchy tags or raised seams",
+  "Long leg that keeps thighs from rubbing together",
+  "Breathable panels so sweat has somewhere to go",
+  "Soft enough to forget you're wearing them",
+];
+const FRESH = ["Retains its shape", "Colors stay deep", "Pre-shrunk, no shrinking", "Stays smooth", "Holds its structure", "No color transfer", "Gets softer with every wash"];
 const FABRIC = [
   { k: "Softness", v: 5, note: "" },
   { k: "Stretch", v: 4, note: "" },
   { k: "Breathability", v: 5, note: "" },
   { k: "Weight", v: 2, note: "Light" },
 ];
+const MOVE = [
+  { title: "A pouch that cradles, not crushes", text: "Room where you need it and support where you want it, so nothing gets pinched when you sit, squat or drive." },
+  { title: "Freedom of movement", text: "Four-way stretch moves with your stride and springs back, so the legs don't creep up during the day." },
+  { title: "Bamboo against your skin", text: "Viscose made from bamboo is smooth, light and breathable, a big upgrade on the cotton in most drawers." },
+];
+const FAIR = [
+  { icon: "box" as const, title: "Sold direct", text: "No retail middlemen. Our factory ships to our US warehouse and we ship to you." },
+  { icon: "star" as const, title: "Honest sale prices", text: "The struck-out price is our everyday single-pair price. When the sale ends, prices go back up." },
+  { icon: "return" as const, title: "Guarantees we honor", text: `${STORE.returnDays}-day money-back and 180-day no-hole, handled by a real team at ${STORE.email}.` },
+];
 
 function AirMeshStory({ onChart }: { onChart: () => void }) {
   return (
     <>
+      <section className="mx-sec mx-iconrow-sec">
+        <div className="mx-wrap">
+          <h2 className="mx-h2 mx-center">Made for men who are <em className="mx-accent">done with bad underwear</em></h2>
+          <ul className="mx-iconrow">
+            {ICONS.map((g) => <li key={g.label}><span><Glyph name={g.icon} size={34} /></span>{g.label}</li>)}
+          </ul>
+          <p className="mx-iconrow-note"><Tick size={18} />Backed by a {STORE.returnDays}-day money-back guarantee and a 180-day no-hole guarantee</p>
+        </div>
+      </section>
+
       <section className="mx-sec">
         <div className="mx-wrap">
-          <p className="mx-eyebrow mx-center">The 4-zone build</p>
-          <h2 className="mx-h2 mx-center">Why MENXXL feels unlike any other boxer</h2>
+          <p className="mx-eyebrow mx-center">The 4-Zone System</p>
+          <h2 className="mx-h2 mx-center">Why the AirMesh feels unlike any other boxer</h2>
           <div className="mx-zones">
             {ZONES.map((z) => (
               <figure key={z.title}>
                 <div><Pic src={z.img} alt={z.title} sizes="(max-width: 800px) 100vw, 25vw" /></div>
-                <figcaption><b>{z.title}</b>{z.text}</figcaption>
+                <figcaption><small>{z.n}</small><b>{z.title}</b><em>{z.sub}</em>{z.text}</figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
+
+      <VideoWall />
 
       <section className="mx-split">
         <div className="mx-wrap mx-split-grid">
@@ -416,6 +514,7 @@ function AirMeshStory({ onChart }: { onChart: () => void }) {
               <li><span>Waistband that rolls and digs</span><b>Wide band that lies flat</b></li>
               <li><span>Itching and rubbing</span><b>Smooth bamboo knit, flat seams</b></li>
             </ul>
+            <RiskFree />
           </div>
         </div>
       </section>
@@ -423,18 +522,84 @@ function AirMeshStory({ onChart }: { onChart: () => void }) {
       <section className="mx-darkband">
         <div className="mx-darkband-img"><Pic src={AIR.meshBanner} alt="Air flowing through the micro-perforated mesh" sizes="100vw" /></div>
         <div className="mx-wrap mx-darkband-copy">
-          <span className="mx-eyebrow mx-eyebrow-gold">AirMesh technology</span>
-          <h2 className="mx-h2">Built for maximum breathability, all-day freshness.</h2>
+          <span className="mx-eyebrow mx-eyebrow-gold">Innovation in men's essentials</span>
+          <h2 className="mx-h2">AirMesh technology. Built to breathe all day.</h2>
           <p>Micro-perforated airflow panels sit exactly where heat builds up, so you stay cooler and drier from the first meeting to the last rep.</p>
+          <a className="mx-riskfree-btn" href="#mx-size">Try it risk-free</a>
         </div>
       </section>
+
+      <section className="mx-sec mx-sec-tint">
+        <div className="mx-wrap">
+          <h2 className="mx-h2 mx-center">Your new favorite boxers. For real.</h2>
+          <p className="mx-center mx-muted">Every must-have feature you've wanted in a boxer, plus a few extras.</p>
+          <div className="mx-grid6">
+            {GRID.map((g) => (
+              <div key={g.title} className="mx-gcell"><Glyph name={g.icon} size={28} /><b>{g.title}</b><p>{g.text}</p></div>
+            ))}
+          </div>
+          <RiskFree />
+        </div>
+      </section>
+
+      <section className="mx-split mx-split-rev">
+        <div className="mx-wrap mx-split-grid">
+          <div className="mx-split-img"><Pic src={AIR.lifestyle} alt="A man at home wearing the AirMesh" sizes="(max-width: 900px) 100vw, 50vw" /></div>
+          <div className="mx-split-copy">
+            <span className="mx-eyebrow">Gentle comfort</span>
+            <h2 className="mx-h2">Made for the sensitive spots.</h2>
+            <ul className="mx-checks">{GENTLE.map((f) => <li key={f}><Tick size={18} />{f}</li>)}</ul>
+            <RiskFree />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-split">
+        <div className="mx-wrap mx-split-grid">
+          <div className="mx-split-img"><Pic src={AIR.bandBanner} alt="The waistband stretching and springing back flat" sizes="(max-width: 900px) 100vw, 50vw" /></div>
+          <div className="mx-split-copy">
+            <span className="mx-eyebrow">Wash after wash</span>
+            <h2 className="mx-h2">Keep that fresh-from-the-pack feel.</h2>
+            <p>Remember slipping into a brand-new pair? Soft fabric, perfect fit. After a few washes most boxers lose it. The AirMesh is pre-shrunk and built to keep it:</p>
+            <ul className="mx-checks mx-checks-2">{FRESH.map((f) => <li key={f}><Tick size={18} />{f}</li>)}</ul>
+            <div className="mx-guar-chip"><b>180-day no-hole guarantee</b><span>A hole or split seam in normal wear within 180 days? New pair, free.</span></div>
+            <RiskFree />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-split mx-split-rev mx-move">
+        <div className="mx-wrap mx-split-grid">
+          <div className="mx-split-img mx-split-tall"><Pic src={AIR.heroTall} alt="The AirMesh boxer against a bold backdrop" sizes="(max-width: 900px) 100vw, 50vw" /></div>
+          <div className="mx-split-copy">
+            <h2 className="mx-h2">Men who move deserve more than ordinary underwear.</h2>
+            <p><b>Built for men with places to be.</b> The AirMesh lets things breathe, stay cool and move freely, from the commute to the gym to a 12-hour shift.</p>
+            <h3 className="mx-h3">Here's how the AirMesh keeps you comfortable:</h3>
+            <ul className="mx-movelist">{MOVE.map((m) => <li key={m.title}><b>{m.title}</b><span>{m.text}</span></li>)}</ul>
+            <RiskFree />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-sec mx-fair">
+        <div className="mx-wrap">
+          <p className="mx-eyebrow mx-center">Transparent pricing</p>
+          <h2 className="mx-h2 mx-center">Premium quality without the premium markup</h2>
+          <div className="mx-fair-grid">
+            {FAIR.map((f) => <div key={f.title}><Glyph name={f.icon} size={30} /><b>{f.title}</b><p>{f.text}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <Compare />
 
       <section className="mx-sec">
         <div className="mx-wrap mx-fitgrid">
           <div>
             <h2 className="mx-h2">Size &amp; fit</h2>
+            <p>A snug, supportive fit designed to stay in place all day. Take your normal boxer brief size.</p>
             <SizeChart />
-            <p className="mx-protip"><b>Pro tip:</b> between two sizes? Take the larger one. Wrong size anyway? We exchange it free within {STORE.returnDays} days. <button type="button" className="mx-link" onClick={onChart}>Open the size chart</button></p>
+            <p className="mx-protip"><b>Pro tip:</b> between two sizes or like a looser fit? Take the larger one. Wrong size anyway? We exchange it free within {STORE.returnDays} days. <button type="button" className="mx-link" onClick={onChart}>Open the size chart</button></p>
           </div>
           <div>
             <h2 className="mx-h2">Fabric &amp; care</h2>
@@ -448,38 +613,13 @@ function AirMeshStory({ onChart }: { onChart: () => void }) {
         </div>
       </section>
 
-      <section className="mx-sec mx-sec-tint">
-        <div className="mx-wrap">
-          <h2 className="mx-h2 mx-center">Bamboo fabric, made for men's essentials</h2>
-          <div className="mx-grid6">
-            {GRID.map((g) => (
-              <div key={g.title} className="mx-gcell"><Glyph name={g.icon} size={28} /><b>{g.title}</b><p>{g.text}</p></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-split mx-split-rev">
-        <div className="mx-wrap mx-split-grid">
-          <div className="mx-split-img"><Pic src={AIR.bandBanner} alt="The waistband stretching and springing back flat" sizes="(max-width: 900px) 100vw, 50vw" /></div>
-          <div className="mx-split-copy">
-            <span className="mx-eyebrow">Wash after wash</span>
-            <h2 className="mx-h2">Keeps that fresh-from-the-pack feel.</h2>
-            <ul className="mx-checks mx-checks-2">{FRESH.map((f) => <li key={f}><Tick size={18} />{f}</li>)}</ul>
-            <p>And if a pair gets a hole or a split seam within 180 days of normal wear, we replace it free.</p>
-          </div>
-        </div>
-      </section>
-
-      <Compare />
-
       <section className="mx-split">
         <div className="mx-wrap mx-split-grid">
           <div className="mx-split-img"><Pic src={AIR.gift} alt="A MENXXL gift box" sizes="(max-width: 900px) 100vw, 50vw" /></div>
           <div className="mx-split-copy">
             <span className="mx-eyebrow">Gifting this season?</span>
             <h2 className="mx-h2">The gift he'll actually wear.</h2>
-            <p>Every 8 Pack ships with a free mystery gift inside. Wrong size? Free exchange, even after the holidays.</p>
+            <p>Every 8 and 12 Pack ships with a free mystery gift inside. Wrong size? Free exchange, even after the holidays.</p>
             <a className="mx-btn" href="#mx-size">Choose his size</a>
           </div>
         </div>

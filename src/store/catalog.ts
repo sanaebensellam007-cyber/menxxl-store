@@ -1,4 +1,4 @@
-import { AIR, IMG } from "../media";
+import { AIR, IMG, UGC } from "../media";
 
 // ---- Store settings: edit these in one place ----
 export const STORE = {
@@ -46,7 +46,7 @@ export const saleActive = (now = Date.now()) =>
 export const r2 = (n: number) => Math.round(n * 100) / 100;
 export const money = (n: number) => `$${n.toFixed(2)}`;
 
-export type Shot = { src: string; alt: string };
+export type Shot = { src: string; alt: string; video?: string };
 export type Tier = {
   n: number;
   /** Normal price of the whole tier. */
@@ -163,12 +163,14 @@ export const PRODUCTS: Product[] = [
     tiers: [
       { n: 1, price: 24.99, label: "1 Pair", hidden: true, mix: ["1x Black"] },
       { n: 2, price: 39.98, label: "2 Pack", mix: ["2x Black"] },
-      { n: 5, price: 79.96, label: "5 Pack", offer: "Buy 4 Get 1 Free", sale: 59.97, saleLabel: "Buy 3 Get 2 Free", tag: "Most popular", perk: "Free shipping", mix: ["2x Black", "1x Navy", "1x Burgundy", "1x Grey"] },
-      { n: 8, price: 119.94, label: "8 Pack", offer: "Buy 6 Get 2 Free", sale: 79.96, saleLabel: "Buy 4 Get 4 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["2x Black", "2x Navy", "2x Burgundy", "2x Grey"] },
+      { n: 5, price: 79.96, label: "5 Pack", offer: "Buy 4 Get 1 Free", sale: 59.97, saleLabel: "Buy 3 Get 2 Free", perk: "Free shipping", mix: ["2x Black", "1x Navy", "1x Burgundy", "1x Grey"] },
+      { n: 8, price: 119.94, label: "8 Pack", offer: "Buy 6 Get 2 Free", sale: 79.96, saleLabel: "Buy 4 Get 4 Free", tag: "Most popular", perk: "Free Mystery Gift", mix: ["2x Black", "2x Navy", "2x Burgundy", "2x Grey"] },
+      { n: 12, price: 159.92, label: "12 Pack", offer: "Buy 8 Get 4 Free", sale: 119.94, saleLabel: "Buy 6 Get 6 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["3x Black", "3x Navy", "3x Burgundy", "3x Grey"] },
     ],
     images: [
       { src: AIR.main, alt: "Two black AirMesh Bamboo Boxers with the gold-stripe MENXXL waistband" },
       { src: AIR.pack8, alt: "Eight AirMesh boxers in black, navy, burgundy and grey" },
+      { src: UGC[0].poster, alt: "AI-generated demo video of the AirMesh boxer", video: UGC[0].src },
       { src: AIR.free, alt: "Old cotton boxers riding up next to the AirMesh that stays flat: no ride-up, soft on skin, no squeezing" },
       { src: AIR.clouds, alt: "The AirMesh floating on clouds: so comfortable you forget you're wearing them" },
       { src: AIR.breathe, alt: "Illustration: sweaty cotton versus breathable mesh zones that stay cool and fresh" },
@@ -180,7 +182,7 @@ export const PRODUCTS: Product[] = [
       { src: AIR.moneyBack, alt: "The most comfortable underwear you've ever worn, or your money back" },
       { src: AIR.works, alt: "Why it works: 3D contour pouch, flat-lock seams, mesh airflow zones, cool-touch fabric" },
       { src: AIR.gift, alt: "A MENXXL gift box: the gift he'll actually wear" },
-      { src: AIR.lifestyle, alt: "Man at home in the AirMesh: all-day comfort, desk to gym" },
+      { src: AIR.lifestyle, alt: "Man at home wearing the AirMesh: all-day comfort, desk to gym" },
       { src: AIR.guarantee, alt: "45-day perfect fit guarantee" },
       { src: AIR.unbox, alt: "The 8-pack box with the free mystery gift" },
       { src: AIR.row5, alt: "Five AirMesh boxers in a row" },
@@ -333,7 +335,9 @@ export const GIFT_TIERS = [{ min: 75, name: "Mystery Gift" }];
  * Real customer reviews only. Add them here once customers write them (name, city, text, stars, date).
  * The reviews section stays hidden while this list is empty.
  */
-export const REVIEWS: { name: string; place: string; title: string; text: string; stars: number; date: string }[] = [];
+/** Real customer reviews only. Each one must come from a real buyer (order number on file). photo is optional: a URL to the buyer's own photo, shared with their permission. */
+export type Review = { name: string; place: string; title: string; text: string; stars: number; date: string; photo?: string; order?: string };
+export const REVIEWS: Review[] = [];
 
 // ---- Funnel logic ----
 
