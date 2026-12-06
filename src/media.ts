@@ -60,9 +60,9 @@ export const AIR = {
 
 /** Short AI-generated product demos (presenters are AI, not customers). Shown with an "AI-generated demo" label. */
 export const UGC: { src: string; poster: string; title: string }[] = [
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_120725_4247a16d-c542-4dec-adfc-4c067e90f380.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/c02828a8-9b12-4a83-a8fd-3256b514c432.jpg", title: "The mesh, the fabric, the fit" },
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_120725_13483fee-1f1b-4a98-ac59-90d17e2a4d89.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/50f643ce-5f18-4f51-9b2d-0d4b9ce8693e.jpg", title: "The gift he'll actually wear" },
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_120724_f7e564ea-1b43-4121-9c44-ba2684fef242.mp4", poster: "https://d2ol7oe51mr4n9.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/ba390de8-b1d6-460a-9dc0-52ae1e53ef2d.jpg", title: "This week's pack deals" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191947_814b1273-2f5f-4812-9a21-df9cea708234.mp4", poster: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191809_31e7c6e8-bb57-4173-90fd-73dc186c4e3d.png", title: "The mesh, the fabric, the fit" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191947_6cd368ed-0ea5-42ff-90bf-dd83eba8d253.mp4", poster: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191808_c6e5b301-1d76-45e4-a9cf-390c68862b24.png", title: "The gift he'll actually wear" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191948_c2902437-a5bd-4373-924c-3158757e3db5.mp4", poster: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191810_7499c99a-ba41-414f-907b-afd74215101f.png", title: "This week's pack deals" },
 ];
 
 /** Home page section images (Dec 6). */

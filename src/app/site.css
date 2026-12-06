@@ -1039,7 +1039,7 @@ a.mx-salebar-text b { color: var(--ink); }
 .mx-addbtn, .mx-paybtn { background: var(--ox); color: #f5f2ec; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(15, 29, 43, 0.22); }
 .mx-addbtn:hover, .mx-paybtn:hover { background: #1f3550; }
 .mx-addbtn s, .mx-addbtn small { color: rgba(245, 242, 236, 0.7); }
-.mx-h1hero-btn { background: #f5f2ec; color: var(--ox); border-radius: 10px; letter-spacing: 0.08em; }
+.mx-h1hero-btn { background: #f5f2ec; color: var(--ox); border-radius: 10px; letter-spacing: 0.08em; text-decoration: none; }
 .mx-h1hero-btn:hover { background: #fff; }
 .mx-bigquote mark { color: var(--ox); }
 @media (max-width: 900px) {
