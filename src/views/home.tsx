@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AIR, HOME } from "../media";
-import { AIRMESH, BOXERS, BUNDLES, STORE, saleActive } from "../store/catalog";
+import { AIRMESH, BOXERS, BUNDLES, STORE, money, saleActive } from "../store/catalog";
 import { Pic } from "../store/pic";
 import { ProductCard, ReviewWall, RiskFree, SaleClock, useNow } from "../store/sections";
 import { Glyph } from "../store/ui";
@@ -49,7 +49,7 @@ const PROMISE = [
   { icon: "leaf" as const, t: "Viscose made from bamboo", d: "A smooth bamboo-based fabric that feels cool and light against your skin." },
   { icon: "return" as const, t: `${STORE.returnDays}-Day Money-Back Guarantee`, d: "Love them or get a full refund. Worn pairs included, no need to send them back." },
   { icon: "clock" as const, t: "Real support from real people", d: `Write to ${STORE.email} and a person answers within one business day.` },
-  { icon: "lock" as const, t: "Safe, encrypted payments", d: "Checkout runs on Stripe with full encryption. We never see your card number." },
+  { icon: "lock" as const, t: "Safe, encrypted payments", d: `Checkout runs on ${STORE.payBy} with full encryption. We never see your card number.` },
 ];
 
 export default function Home() {
@@ -77,8 +77,8 @@ export default function Home() {
           ) : (
             <>
               <h1><span>The</span> <em>AirMesh</em></h1>
-              <p className="mx-h1hero-offer">Packs from <b>$14.99</b><small>/PAIR</small></p>
-              <p className="mx-h1hero-sub">Bamboo boxers that breathe, stay put and last.</p>
+              <p className="mx-h1hero-offer">Buy 6 <b>Get 7 Free</b></p>
+              <p className="mx-h1hero-sub">13 pairs for {money(113.94)}, {money(8.76)} a pair. Bamboo boxers that breathe, stay put and last.</p>
             </>
           )}
           <a href={SHOP} className="mx-h1hero-btn">Shop now</a>

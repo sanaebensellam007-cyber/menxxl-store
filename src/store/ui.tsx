@@ -112,14 +112,18 @@ export function Glyph({ name, size = 40, className }: { name: GlyphName; size?: 
   );
 }
 
-/** Unfelt wordmark: drawn as SVG so it stays sharp at any size. The arc over the U is the "air" mark. */
-export function Logo({ height = 22, light = false }: { height?: number; light?: boolean }) {
+/** WEARUNFELT wordmark with the "UNDERWEAR" line under it: drawn as SVG so it stays sharp at any size. The arc is the "air" mark. */
+export function Logo({ height = 30, light = false }: { height?: number; light?: boolean }) {
   const ink = light ? "#F5F2EC" : "#0F1D2B";
   return (
-    <svg height={height} viewBox="0 0 150 30" role="img" aria-label="Unfelt" style={{ display: "block" }}>
-      <title>Unfelt</title>
-      <path d="M2.5 5.2C6 1.6 12 1.6 15.5 5.2" fill="none" stroke="#C9A35F" strokeWidth="2.2" strokeLinecap="round" />
-      <text x="0" y="27" fontFamily="var(--font-body), system-ui, sans-serif" fontWeight="800" fontSize="21" letterSpacing="4.2" fill={ink}>UNFELT</text>
+    <svg height={height} viewBox="0 0 196 44" role="img" aria-label="WEARUNFELT underwear" style={{ display: "block" }}>
+      <title>WEARUNFELT underwear</title>
+      <path d="M79 5.4C83 1.5 91 1.5 95 5.4" fill="none" stroke="#C9A35F" strokeWidth="2.2" strokeLinecap="round" />
+      <text x="2" y="27" textLength="192" lengthAdjust="spacingAndGlyphs" fontFamily="var(--font-body), system-ui, sans-serif" fontSize="21" fill={ink}>
+        <tspan fontWeight="500">WEAR</tspan><tspan fontWeight="800">UNFELT</tspan>
+      </text>
+      <path d="M2 36.5h52M142 36.5h52" stroke="#C9A35F" strokeWidth="1" />
+      <text x="98" y="40" textAnchor="middle" textLength="76" lengthAdjust="spacing" fontFamily="var(--font-body), system-ui, sans-serif" fontWeight="700" fontSize="8.6" fill={ink}>UNDERWEAR</text>
     </svg>
   );
 }

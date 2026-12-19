@@ -38,10 +38,10 @@ function Header() {
         <button type="button" className="mx-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           <span /><span /><span />
         </button>
-        <a href="/" className="mx-logo" aria-label="Unfelt home"><Logo height={22} /></a>
+        <a href="/" className="mx-logo" aria-label="Unfelt home"><Logo height={30} /></a>
         <nav className="mx-links" data-open={menu} aria-label="Main">
           <a href="/collections/all">Shop all</a>
-          <a href="/products/airmesh-boxer">AirMesh <em className="mx-navtag">Sale</em></a>
+          <a href="/products/airmesh-boxer">AirMesh <em className="mx-navtag">6 + 7 Free</em></a>
           <a href="/products/everyday-boxer-brief">Everyday</a>
           <a href="/collections/bundles">Bundle &amp; Save</a>
           <a href="/pages/size-guide">Size guide</a>
@@ -69,7 +69,7 @@ function Meter() {
         ) : cart.nextGift ? (
           <>Free shipping unlocked. Add <b>{money(cart.nextGift.away)}</b> for a <b>free {cart.nextGift.name}</b></>
         ) : (
-          <>You unlocked <b>free shipping</b> and a <b>free wash bag</b></>
+          <>You unlocked <b>free shipping</b> and a <b>free {GIFT_TIERS[GIFT_TIERS.length - 1].name}</b></>
         )}
       </p>
       <div className="mx-meter-bar">
@@ -79,7 +79,7 @@ function Meter() {
       </div>
       <div className="mx-meter-marks">
         <span style={{ left: `${shipAt}%` }}>Free shipping</span>
-        <span style={{ left: "100%" }}>Free wash bag</span>
+        <span style={{ left: "100%" }}>Free gift</span>
       </div>
     </div>
   );
@@ -223,6 +223,7 @@ function CartDrawer() {
                 </div>
               )}
 
+              <ProtectToggle />
               <AddonRail />
             </div>
 
@@ -233,17 +234,18 @@ function CartDrawer() {
                   <div className="mx-sumrow mx-sumrow-save"><span>Pack savings{cart.discount > 0 ? ` + ${cart.appliedCode}` : ""}</span><b>−{money(cart.regular - cart.subtotal + cart.discount)}</b></div>
                 )}
                 <div className="mx-sumrow"><span>Shipping</span><b>{cart.shipping > 0 ? money(cart.shipping) : "FREE"}</b></div>
+                {cart.protection > 0 && <div className="mx-sumrow"><span>Shipping protection</span><b>{money(cart.protection)}</b></div>}
                 <div className="mx-sumrow mx-sumrow-total">
                   <span>Total</span>
                   <span>
                     {pctOff > 0 && <em className="mx-off">{pctOff}% OFF</em>}
-                    {cart.regular > cart.total && <s>{money(cart.regular + cart.shipping)}</s>}
-                    <b>{money(cart.total - cart.protection)}</b>
+                    {cart.regular + cart.shipping + cart.protection > cart.total && <s>{money(cart.regular + cart.shipping + cart.protection)}</s>}
+                    <b>{money(cart.total)}</b>
                   </span>
                 </div>
               </div>
               <a href="/checkout" className="mx-checkout" tabIndex={open ? 0 : -1}><LockIcon />Secure checkout</a>
-              {open && <ExpressPay lines={cart.lines} code={cart.code} protect={false} clearCart={cart.clear} label="" />}
+              {open && <ExpressPay lines={cart.lines} code={cart.code} protect={cart.protect} clearCart={cart.clear} label="" />}
               <PayIcons />
               <ShipCutoff />
             </div>
@@ -316,7 +318,7 @@ function OfferPop() {
       <div className="mx-pop mx-pop-split">
         <button type="button" className="mx-x" onClick={close} aria-label="Close">×</button>
         <div className="mx-pop-copy">
-          <Logo height={18} />
+          <Logo height={26} />
           {step === "ask" ? (
             <>
               <h2>Want a <em>gift</em> with your first order?</h2>
@@ -353,7 +355,7 @@ function Footer() {
       <div className="mx-wrap">
         <div className="mx-foot-grid">
           <div className="mx-foot-brand">
-            <Logo height={24} light />
+            <Logo height={34} light />
             <p>Bamboo viscose boxer briefs that stay put, breathe and last. Shipped from our US warehouse.</p>
             <form onSubmit={onNews} className="mx-news">
               <label htmlFor="mx-news-email">Restocks, new colors and offers</label>

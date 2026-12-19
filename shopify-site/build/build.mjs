@@ -1,6 +1,6 @@
 import * as esbuild from "esbuild";
 import path from "node:path";
-const SRC = "/home/user/menxxl-store/src";
+const SRC = process.env.UF_SRC || "/home/user/menxxl-store/src";
 const shim = {
   name: "shims",
   setup(b) {
@@ -18,7 +18,7 @@ const shim = {
     });
   },
 };
-const common = { bundle: true, jsx: "automatic", plugins: [shim], define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_SITE_URL": '"https://wearunfelt.com"' }, logLevel: "warning" };
+const common = { bundle: true, jsx: "automatic", plugins: [shim], define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_SITE_URL": '"https://wearunfelt.com"', "process.env.UF_SHOPIFY": '"1"' }, logLevel: "warning" };
 await esbuild.build({ ...common, entryPoints: ["src/ssr.tsx"], platform: "node", format: "cjs", outfile: "/tmp/ssr.cjs" });
 await esbuild.build({ ...common, entryPoints: ["src/client.tsx"], platform: "browser", format: "iife", target: "es2019", minify: true, outfile: "out/unfelt-app.js" });
 console.log("built");

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { AIR, IMG, UGC } from "../media";
+import { AIR, IMG, UGC, sized } from "../media";
 import { useCart } from "../store/cart";
 import {
   AIRMESH,
@@ -26,6 +26,7 @@ import {
 import { Pic } from "../store/pic";
 import { Compare, FaqList, Features, Guarantee, ProductCard, ReviewWall, RiskFree, STORE_FAQ, ShipCutoff, SizeChart, TrustStrip, parts, useNow, type Qa } from "../store/sections";
 import { Glyph, PayIcons, Tick } from "../store/ui";
+import { SizeFinder } from "../store/size-finder";
 import { ExpressPay } from "./express-pay";
 
 export default function ProductPage({ handle }: { handle: string }) {
@@ -50,7 +51,7 @@ function Gallery({ shots, name }: { shots: Shot[]; name: string }) {
       <div className="mx-stage">
         {shots[i].video ? (
           <div className="mx-stage-video">
-            <video key={shots[i].video} src={shots[i].video} poster={shots[i].src} autoPlay muted loop playsInline controls aria-label={shots[i].alt} />
+            <video key={shots[i].video} src={shots[i].video} poster={sized(shots[i].src, 828)} autoPlay muted loop playsInline controls aria-label={shots[i].alt} />
             <span className="mx-ai-tag">AI-generated demo</span>
           </div>
         ) : (
@@ -165,12 +166,13 @@ function OfferCard({ p, t, on, sale, onPick }: { p: Product; t: Tier; on: boolea
         <b>{t.label}{offer ? ` · ${offer}` : ""}</b>
         {pct > 0 && <span className="mx-off">{pct}% OFF</span>}
         {t.perk === "Free Mystery Gift" && <span className="mx-gift"><Tick size={14} />Free Mystery Gift</span>}
+        {price >= STORE.freeShipMin && <span className="mx-gift"><Tick size={14} />Free Shipping</span>}
         <Mix mix={t.mix} />
       </span>
       <span className="mx-offer-price">
         {reg > price && <s>{money(p.single)}/pair</s>}
         <b>{money(Math.round((price / t.n) * 100) / 100)}</b>
-        <small>/pair · {money(price)}</small>
+        <small>{t.n > 1 ? `/pair · ${money(price)}` : "/pair"}</small>
       </span>
     </button>
   );
@@ -234,8 +236,8 @@ function Buy({ p }: { p: Product }) {
     ...(p.kind === "bundle" ? [{ q: "Can I mix sizes in a bundle?", a: "Each bundle ships in one size. Want two sizes? Add two bundles or two packs in different sizes." }] : []),
     ...(hero
       ? [
-          { q: "What does \"Buy 3 Get 2 Free\" mean?", a: `During the ${SALE.label}, you pay the 2 Pack rate ($19.99 a pair) for 3 pairs and get 2 more free, so 5 pairs cost ${money(59.97)}. The 8 Pack works the same way: pay for 4, get 4 free, ${money(79.96)}. The 12 Pack: pay for 6, get 6 free, ${money(119.94)}. When the timer ends, the packs go back to their normal offers.` },
-          { q: "What is the Free Mystery Gift?", a: `Every order of ${money(75)} or more gets a free surprise extra in the box, such as a mesh wash bag or a pair of bamboo socks. It is added automatically, and the 8 and 12 Packs always qualify.` },
+          { q: "What does \"Buy 3 Get 2 Free\" mean?", a: `One pair on its own is ${money(p.single)}. In a pack you pay our pack rate of ${money(STORE.packRate)} a pair: the 5 Pack charges you for 3 pairs and adds 2 free, so 5 pairs cost ${money(56.97)}. The 13 Pack charges you for 6 pairs and adds 7 free, so 13 pairs cost ${money(113.94)}, which is ${money(8.76)} a pair. All pairs in a pack are the same size.` },
+          { q: "What is the Free Mystery Gift?", a: `Every order of ${money(75)} or more gets a free surprise extra in the box, such as a mesh wash bag or a pair of bamboo socks. It is added automatically, and the 13 Pack always qualifies.` },
           { q: "Are they good for sensitive skin?", a: `The body is a smooth viscose-from-bamboo knit with flat-lock seams and a soft waistband, made to avoid rubbing. If anything bothers you, the ${STORE.returnDays}-day guarantee covers you.` },
           { q: "Can I machine wash them?", a: "Yes. Wash cold, tumble dry low. A mesh wash bag keeps the mesh zones looking new for longer." },
         ]
@@ -256,6 +258,7 @@ function Buy({ p }: { p: Product }) {
             {sale && hasSaleTiers && (
               <div className="mx-salepills"><span className="mx-pill-o">CYBER WEEK</span><span className="mx-pill-k">{(tiers[tiers.length - 1].saleLabel ?? "").toUpperCase()} TODAY</span></div>
             )}
+            <p className="mx-brandline"><b>{STORE.brand}<sup>™</sup></b> {p.short}</p>
             {hero ? (
               <>
                 <h1 className="mx-title mx-title-bold">Boxers You Forget You&apos;re Wearing. No Ride-Up. No Sweat. No Readjusting.</h1>
@@ -304,7 +307,7 @@ function Buy({ p }: { p: Product }) {
               <div className="mx-opt" id="mx-size">
                 <div className="mx-opt-head">
                   <b>Size:{size ? ` ${size}` : ""}</b>
-                  <button type="button" className="mx-link" onClick={() => setChart(true)}><Glyph name="ruler" size={18} />Size chart</button>
+                  <button type="button" className="mx-link mx-findsize" onClick={() => setChart(true)}><Glyph name="ruler" size={18} />Find my size</button>
                 </div>
                 <div className="mx-sizebtns" role="radiogroup" aria-label="Size" data-need={needSize && !size}>
                   {SIZES.map((z) => {
@@ -415,12 +418,13 @@ function Buy({ p }: { p: Product }) {
       </div>
 
       {chart && (
-        <div className="mx-modal" role="dialog" aria-label="Size chart" onClick={() => setChart(false)}>
+        <div className="mx-modal mx-modal-fs" role="dialog" aria-label="Find my size" onClick={() => setChart(false)}>
           <div className="mx-modal-box" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="mx-x" onClick={() => setChart(false)} aria-label="Close">×</button>
-            <h2>Size chart</h2>
-            <p>Measure around your natural waist and the widest part of your hips. Between sizes? Size up for a relaxed fit.</p>
-            <SizeChart />
+            <div className="mx-fs-top">
+              <h2><Glyph name="ruler" size={22} />Find my size</h2>
+              <button type="button" className="mx-fs-close" onClick={() => setChart(false)}>× Close</button>
+            </div>
+            <SizeFinder canPick={p.sized} onPick={(z) => { if (stockOf(p.handle, z) > 0) { setSize(z); setNeedSize(false); } }} onClose={() => setChart(false)} />
           </div>
         </div>
       )}
@@ -460,7 +464,7 @@ function VideoWall() {
           {UGC.map((v) => (
             <figure key={v.src}>
               <div>
-                <video src={v.src} poster={v.poster} muted loop playsInline controls preload="none" aria-label={v.title} />
+                <video src={v.src} poster={sized(v.poster, 640)} muted loop playsInline controls preload="none" aria-label={v.title} />
                 <span className="mx-ai-tag">AI-generated demo</span>
               </div>
               <figcaption>{v.title}</figcaption>
@@ -639,7 +643,7 @@ function AirMeshStory({ onChart }: { onChart: () => void }) {
             <h2 className="mx-h2">Size &amp; fit</h2>
             <p>A snug, supportive fit designed to stay in place all day. Take your normal boxer brief size.</p>
             <SizeChart />
-            <p className="mx-protip"><b>Pro tip:</b> between two sizes or like a looser fit? Take the larger one. Wrong size anyway? We exchange it free within {STORE.returnDays} days. <button type="button" className="mx-link" onClick={onChart}>Open the size chart</button></p>
+            <p className="mx-protip"><b>Pro tip:</b> between two sizes or like a looser fit? Take the larger one. Wrong size anyway? We exchange it free within {STORE.returnDays} days. <button type="button" className="mx-link" onClick={onChart}>Find my size in 20 seconds</button></p>
           </div>
           <div>
             <h2 className="mx-h2">Fabric &amp; care</h2>
@@ -659,7 +663,7 @@ function AirMeshStory({ onChart }: { onChart: () => void }) {
           <div className="mx-split-copy">
             <span className="mx-eyebrow">Gifting this season?</span>
             <h2 className="mx-h2">The gift he'll actually wear.</h2>
-            <p>Every 8 and 12 Pack ships with a free mystery gift inside. Wrong size? Free exchange, even after the holidays.</p>
+            <p>Every 13 Pack ships with a free mystery gift inside. Wrong size? Free exchange, even after the holidays.</p>
             <a className="mx-btn" href="#mx-size">Choose his size</a>
           </div>
         </div>
@@ -694,7 +698,7 @@ function DefaultStory({ p, onChart }: { p: Product; onChart: () => void }) {
             <span className="mx-eyebrow">The fit</span>
             <h2 className="mx-h2">Stays put through a 12-hour shift.</h2>
             <p>The snug trunk leg stays put instead of riding up, and the contoured front pouch gives support without squeezing. Sizes run S to 3XL{p.kind === "bundle" ? ", one size per bundle" : ""}.</p>
-            <button type="button" className="mx-btn-ghost" onClick={onChart}>See the size chart</button>
+            <button type="button" className="mx-btn-ghost" onClick={onChart}>Find my size</button>
           </div>
         </div>
       </section>

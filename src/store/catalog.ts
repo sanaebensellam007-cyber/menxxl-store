@@ -3,6 +3,13 @@ import { AIR, IMG, UGC } from "../media";
 // ---- Store settings: edit these in one place ----
 export const STORE = {
   name: "Unfelt",
+  /** Brand as written on the site and next to product names. */
+  brand: "WEARUNFELT",
+  /** Pack rate: the per-pair price the "Buy X Get Y Free" packs are built on. */
+  packRate: 18.99,
+  /** Who runs the checkout and the hosting: Shopify on the Shopify store, Stripe and Vercel on the standalone site. */
+  payBy: process.env.UF_SHOPIFY === "1" ? "Shopify" : "Stripe",
+  hostBy: process.env.UF_SHOPIFY === "1" ? "Shopify" : "Vercel",
   domain: "wearunfelt.com",
   company: "BluePrintCommerce LLC",
   // Where the company is registered. Shown in the footer and used as the governing law in the terms.
@@ -37,7 +44,7 @@ export const STORE = {
  */
 export const SALE = {
   label: "Cyber Week Sale",
-  headline: "Up to 60% OFF + FREE Pairs",
+  headline: "Up to 65% OFF + FREE Pairs",
   code: "",
   pct: 0,
   startsAt: "2026-12-01T00:00:00-05:00",
@@ -163,13 +170,11 @@ export const PRODUCTS: Product[] = [
     unitWord: "pair",
     sized: true,
     fit: "Trunk fit · mesh side panels",
-    badge: "Cyber Week deal",
+    badge: "Buy 6 Get 7 Free",
     tiers: [
-      { n: 1, price: 24.99, label: "1 Pair", hidden: true, mix: ["1x Black"] },
-      { n: 2, price: 39.98, label: "2 Pack", mix: ["2x Black"] },
-      { n: 5, price: 79.96, label: "5 Pack", offer: "Buy 4 Get 1 Free", sale: 59.97, saleLabel: "Buy 3 Get 2 Free", perk: "Free shipping", mix: ["2x Black", "1x Navy", "1x Burgundy", "1x Grey"] },
-      { n: 8, price: 119.94, label: "8 Pack", offer: "Buy 6 Get 2 Free", sale: 79.96, saleLabel: "Buy 4 Get 4 Free", tag: "Most popular", perk: "Free Mystery Gift", mix: ["2x Black", "2x Navy", "2x Burgundy", "2x Grey"] },
-      { n: 12, price: 159.92, label: "12 Pack", offer: "Buy 8 Get 4 Free", sale: 119.94, saleLabel: "Buy 6 Get 6 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["3x Black", "3x Navy", "3x Burgundy", "3x Grey"] },
+      { n: 1, price: 24.99, label: "1 Pair", mix: ["1x Black"] },
+      { n: 5, price: 56.97, label: "5 Pack", offer: "Buy 3 Get 2 Free", perk: "Free shipping", mix: ["2x Black", "1x Navy", "1x Burgundy", "1x Grey"] },
+      { n: 13, price: 113.94, label: "13 Pack", offer: "Buy 6 Get 7 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["4x Black", "3x Navy", "3x Burgundy", "3x Grey"] },
     ],
     images: [
       { src: AIR.main, alt: "Two black AirMesh boxers with mesh side panels and a plain waistband" },

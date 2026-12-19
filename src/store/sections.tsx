@@ -119,7 +119,7 @@ const TRUST: { icon: GlyphName; title: string; text: string }[] = [
   { icon: "truck", title: `Free shipping over $${STORE.freeShipMin}`, text: "Ships from our US warehouse" },
   { icon: "return", title: `${STORE.returnDays}-day perfect fit promise`, text: "Wear them. Not right? Refund." },
   { icon: "shield", title: "180-day no-hole guarantee", text: "A hole appears? Free new pair" },
-  { icon: "lock", title: "Secure checkout", text: "Encrypted payments by Stripe" },
+  { icon: "lock", title: "Secure checkout", text: `Encrypted payments by ${STORE.payBy}` },
 ];
 export function TrustStrip() {
   return (
@@ -356,7 +356,7 @@ export const STORE_FAQ: Qa[] = [
   { q: "How fast do you ship?", a: `Orders placed before 1 PM Eastern on a business day ship the same day from our US warehouse. Delivery takes ${STORE.deliveryDays}. Shipping is free over $${STORE.freeShipMin}, otherwise ${money(STORE.shipFee)}.` },
   { q: "What if I don't like them?", a: `Email ${STORE.email} within ${STORE.returnDays} days of delivery. We refund you in full or exchange your size, even if you wore and washed them. No need to send worn underwear back.` },
   { q: "What does the 180-day no-hole guarantee cover?", a: "If a pair gets a hole or a split seam in normal wear within 180 days of delivery, send us a photo and we ship a new pair free." },
-  { q: "Is checkout secure?", a: "Yes. Payments are processed by Stripe. Card details go straight to Stripe and never touch our servers." },
+  { q: "Is checkout secure?", a: `Yes. Payments are processed by ${STORE.payBy}. Card details go straight to ${STORE.payBy} and never touch our servers.` },
 ];
 
 /** The yellow "Try it risk-free" button with the two guarantee badges, repeated down the page like BoxHero. */

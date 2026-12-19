@@ -2,6 +2,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { STORE, money } from "./catalog";
 import { FaqList, STORE_FAQ, SizeChart } from "./sections";
+import { SizeFinder } from "./size-finder";
 import { IMG } from "../media";
 import { Pic } from "./pic";
 
@@ -110,6 +111,8 @@ function SizeGuide(): ReactNode {
   return (
     <>
       <p className="mx-lead">Our boxer briefs fit true to size. Measure, compare with the chart, and if it is not right we exchange it free within {STORE.returnDays} days.</p>
+      <SizeFinder canPick={false} />
+      <h2>Full size chart</h2>
       <SizeChart />
       <h2>How to measure</h2>
       <ul>
@@ -189,7 +192,7 @@ function Terms(): ReactNode {
       <h2>Fabric labeling</h2>
       <p>Our fabrics are labeled by fiber content, for example viscose made from bamboo with spandex, as required by US textile labeling rules.</p>
       <h2>Orders and payment</h2>
-      <p>Payments are processed by Stripe. Your order is accepted when we send the confirmation email. We may cancel an order and refund it in full if an item is out of stock, a price was clearly wrong, or the order looks fraudulent.</p>
+      <p>Payments are processed by {STORE.payBy}. Your order is accepted when we send the confirmation email. We may cancel an order and refund it in full if an item is out of stock, a price was clearly wrong, or the order looks fraudulent.</p>
       <h2>One-click post-purchase offers</h2>
       <p>After checkout we may show a one-time offer. If you click "Yes, add it to my order", we charge the shown amount to the card you just used as a separate charge. Nothing is charged if you decline.</p>
       <h2>Shipping, returns and guarantees</h2>
@@ -211,7 +214,7 @@ function Privacy(): ReactNode {
       <h2>What we collect</h2>
       <ul>
         <li>Order details: name, email, shipping address, phone (optional) and what you bought.</li>
-        <li>Payment details are collected and stored by Stripe. We never see or store your full card number.</li>
+        <li>Payment details are collected and stored by {STORE.payBy}. We never see or store your full card number.</li>
         <li>Your email if you join our list.</li>
         <li>Technical data: device, browser and pages visited, through cookies, if you allow analytics and ad cookies.</li>
       </ul>
@@ -222,7 +225,7 @@ function Privacy(): ReactNode {
         <li>To measure and improve our ads and site, if you accept those cookies.</li>
       </ul>
       <h2>Who we share it with</h2>
-      <p>Stripe (payments), our fulfillment warehouse and carriers (shipping), our hosting provider (Vercel) and, with your consent, advertising and analytics partners such as Meta. We do not sell your personal data.</p>
+      <p>{STORE.payBy} (payments), our fulfillment warehouse and carriers (shipping), our hosting provider ({STORE.hostBy}) and, with your consent, advertising and analytics partners such as Meta. We do not sell your personal data.</p>
       <h2>Cookies</h2>
       <p>Essential cookies run the cart and checkout. Analytics and advertising cookies load only if you click Accept in the cookie banner. You can clear your choice by deleting cookies for this site.</p>
       <h2>Your rights</h2>

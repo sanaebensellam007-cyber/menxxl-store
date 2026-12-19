@@ -3,9 +3,16 @@
 // To swap a photo: generate or upload a new one and replace its URL here.
 
 const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261205_";
-const u = (id: string) => `${CDN}${id}.png`;
+// On Shopify the same photos live in the store's Files (named uf-<first 8 characters of the id>.png), so Shopify's
+// image service can resize them and serve WebP/AVIF. The Shopify build sets UF_SHOPIFY.
+const SHOPIFY = process.env.UF_SHOPIFY === "1";
+export const SHOPIFY_FILES = "https://cdn.shopify.com/s/files/1/0670/3271/1490/files/";
+const sf = (id: string) => `${SHOPIFY_FILES}uf-${(id.match(/_([0-9a-f]{8})-/) ?? ["", id.slice(0, 8)])[1]}.png`;
+/** A photo at a fixed width (used where srcset is not available, such as video posters). */
+export const sized = (src: string, w: number) => (src.includes("cdn.shopify.com") ? `${src}?width=${w}` : src);
+const u = (id: string) => (SHOPIFY ? sf(id) : `${CDN}${id}.png`);
 const CDN2 = "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_";
-const v = (id: string) => `${CDN2}${id}.png`;
+const v = (id: string) => (SHOPIFY ? sf(id) : `${CDN2}${id}.png`);
 
 export const IMG = {
   heroWide: v("20261206_191739_ddb644f3-3b5f-48d8-83c0-eac7b7a79d2b"),
@@ -60,9 +67,9 @@ export const AIR = {
 
 /** Short AI-generated product demos (presenters are AI, not customers). Shown with an "AI-generated demo" label. */
 export const UGC: { src: string; poster: string; title: string }[] = [
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191947_814b1273-2f5f-4812-9a21-df9cea708234.mp4", poster: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191809_31e7c6e8-bb57-4173-90fd-73dc186c4e3d.png", title: "The mesh, the fabric, the fit" },
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191947_6cd368ed-0ea5-42ff-90bf-dd83eba8d253.mp4", poster: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191808_c6e5b301-1d76-45e4-a9cf-390c68862b24.png", title: "The gift he'll actually wear" },
-  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191948_c2902437-a5bd-4373-924c-3158757e3db5.mp4", poster: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191810_7499c99a-ba41-414f-907b-afd74215101f.png", title: "This week's pack deals" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191947_814b1273-2f5f-4812-9a21-df9cea708234.mp4", poster: v("20261206_191809_31e7c6e8-bb57-4173-90fd-73dc186c4e3d"), title: "The mesh, the fabric, the fit" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191947_6cd368ed-0ea5-42ff-90bf-dd83eba8d253.mp4", poster: v("20261206_191808_c6e5b301-1d76-45e4-a9cf-390c68862b24"), title: "The gift he'll actually wear" },
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3MT1ckfBog6g6t8A3HsL1phxQvg/hf_20261206_191948_c2902437-a5bd-4373-924c-3158757e3db5.mp4", poster: v("20261206_191810_7499c99a-ba41-414f-907b-afd74215101f"), title: "This week's pack deals" },
 ];
 
 /** Home page section images (Dec 6). */
