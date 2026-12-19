@@ -258,16 +258,16 @@ function Buy({ p }: { p: Product }) {
             {sale && hasSaleTiers && (
               <div className="mx-salepills"><span className="mx-pill-o">CYBER WEEK</span><span className="mx-pill-k">{(tiers[tiers.length - 1].saleLabel ?? "").toUpperCase()} TODAY</span></div>
             )}
-            <p className="mx-brandline"><b>{STORE.brand}<sup>™</sup></b> {p.short}</p>
             {hero ? (
               <>
-                <h1 className="mx-title mx-title-bold">Boxers You Forget You&apos;re Wearing. No Ride-Up. No Sweat. No Readjusting.</h1>
-                <ul className="mx-pains-list">
-                  {PAINS.map((x) => <li key={x.b}><Check /><span><b>{x.b}</b> {x.t}</span></li>)}
-                </ul>
+                <div className="mx-salepills"><span className="mx-pill-o">{STORE.brand}<sup>™</sup></span><span className="mx-pill-k">{(p.badge ?? "").toUpperCase()}</span></div>
+                <p className="mx-toptrust"><Check /><span><b>{STORE.returnDays}-day perfect fit guarantee</b> · free size exchanges</span></p>
+                <h1 className="mx-title mx-title-top">Boxers You Forget You&apos;re Wearing: No Ride-Up. No Sweat-Trap. No Readjusting.</h1>
+                <p className="mx-toplead">Made from soft bamboo viscose with open mesh side panels. They breathe when it gets hot, stay put when you move, and feel so light you forget you have them on.</p>
               </>
             ) : (
               <>
+                <p className="mx-brandline"><b>{STORE.brand}<sup>™</sup></b> {p.short}</p>
                 <h1 className="mx-title">{p.name}</h1>
                 <p className="mx-subtitle">{p.sub}</p>
               </>

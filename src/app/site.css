@@ -1142,3 +1142,10 @@ a.mx-salebar-text b { color: var(--ink); }
 .mx-zones figcaption small { color: var(--gold-ink); }
 /* the save badge sits under the offer badge on narrow cards so long offer names are not covered */
 @media (max-width: 700px) { .mx-card-img .mx-badge-save { top: 44px; left: 12px; right: auto; } }
+/* product page top, closer to the reference layout */
+.mx-salepills .mx-pill-o { border-color: var(--ink); color: var(--ink); letter-spacing: 0.12em; }
+.mx-salepills sup { font-size: 0.65em; letter-spacing: 0; }
+.mx-toptrust { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
+.mx-toptrust svg { width: 18px; height: 18px; flex: none; }
+.mx-title-top { font-weight: 700; font-size: clamp(22px, 2.1vw, 27px); line-height: 1.22; letter-spacing: -0.015em; margin: 0; }
+.mx-toplead { margin: 10px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
