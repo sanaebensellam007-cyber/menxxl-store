@@ -177,7 +177,7 @@ export const PRODUCTS: Product[] = [
       { n: 13, price: 113.94, label: "13 Pack", offer: "Buy 6 Get 7 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["4x Black", "3x Navy", "3x Burgundy", "3x Grey"] },
     ],
     images: [
-      { src: AIR.main, alt: "Two black AirMesh boxers with mesh side panels and a plain waistband" },
+      { src: AIR.main, alt: "Two black AirMesh boxers with mesh side panels and the WEARUNFELT waistband" },
       { src: AIR.pack8, alt: "Eight AirMesh boxers in black, navy, burgundy and grey" },
       { src: UGC[0].poster, alt: "AI-generated demo video of the AirMesh boxer", video: UGC[0].src },
       { src: AIR.free, alt: "Old cotton boxers riding up next to the AirMesh that stays flat: no ride-up, soft on skin, no squeezing" },
