@@ -193,7 +193,7 @@ function Terms(): ReactNode {
       <p>Our fabrics are labeled by fiber content, for example viscose made from bamboo with spandex, as required by US textile labeling rules.</p>
       <h2>Orders and payment</h2>
       <p>We accept major credit and debit cards, Apple Pay and Google Pay. Payments are processed securely by {STORE.payBy} over an encrypted connection, and we never see or store your full card number. Your card is charged in US dollars at the moment you place the order. If your card was issued outside the United States, your bank may add a currency conversion or foreign transaction fee that we do not control.</p>
-      <p>This store is operated by {STORE.company}, {STORE.address1}, {STORE.address2}. The charge on your statement appears under the store name or our company name. If you do not recognise a charge, write to {STORE.email} before contacting your bank and we will sort it out quickly.</p>
+      <p>This store is operated by {STORE.company}, {STORE.address1}, {STORE.address2}. The charge appears on your card or bank statement as &quot;SP WEARUNFELT&quot;. If you do not recognise a charge, write to {STORE.email} before contacting your bank and we will sort it out quickly.</p>
       <p>Your order is accepted when we send the confirmation email. We may cancel an order and refund it in full if an item is out of stock, a price was clearly wrong, or the order looks fraudulent. Refunds go back to the original payment method.</p>
       <h2>Shipping, returns and guarantees</h2>
       <p>See our <a href="/policies/shipping-policy">Shipping Policy</a> and <a href="/policies/refund-policy">Returns &amp; guarantee</a> page. They form part of these terms.</p>
