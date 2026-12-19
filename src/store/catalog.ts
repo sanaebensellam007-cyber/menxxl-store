@@ -31,7 +31,7 @@ export const STORE = {
   shipFee: 5.95,
   // Your 3PL's same-day cutoff (US Eastern), Monday to Friday. Orders after it ship the next business day.
   cutoffHourET: 13,
-  deliveryDays: "3 to 5 business days",
+  deliveryDays: "6 to 15 days",
   returnDays: 45,
   updated: "December 11, 2026",
 };

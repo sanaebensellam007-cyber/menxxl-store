@@ -62,7 +62,7 @@ function About(): ReactNode {
       <h2>What we make</h2>
       <p>Two styles, done properly: the AirMesh Bamboo Boxer and the Everyday Boxer Brief, in sizes S to 3XL. Soft bamboo viscose with a touch of spandex, a snug leg, flat seams and a wide waistband that lies flat.</p>
       <h2>How we sell</h2>
-      <p>We sell direct from this site and ship from a US fulfillment warehouse, which keeps prices fair and delivery quick. Packs bring the price per pair down, so you can replace the whole drawer at once.</p>
+      <p>We sell direct from this site and ship through our fulfillment partner, which keeps prices fair. Packs bring the price per pair down, so you can replace the whole drawer at once.</p>
       <h2>Our promise</h2>
       <p>Every order is covered by a {STORE.returnDays}-day perfect fit guarantee and a 180-day no-hole guarantee. Details are on our <a href="/policies/refund-policy">Returns &amp; guarantee</a> page.</p>
       <Company />
@@ -127,7 +127,7 @@ function SizeGuide(): ReactNode {
 function Track(): ReactNode {
   return (
     <>
-      <p className="mx-lead">Your tracking link is emailed as soon as your order leaves our warehouse, usually within 1 business day.</p>
+      <p className="mx-lead">Your tracking link is emailed as soon as your order is on its way. Orders are processed within 24 hours.</p>
       <ul>
         <li>Check your inbox and spam folder for an email from {STORE.name} with the subject "Your order has shipped".</li>
         <li>Can't find it? Email <Mail /> with your order number and we send it again.</li>
@@ -139,12 +139,12 @@ function Track(): ReactNode {
 function Shipping(): ReactNode {
   return (
     <>
-      <p>We ship to addresses in the United States, including APO/FPO, from our US fulfillment warehouse.</p>
+      <p>We ship to addresses in the United States, including APO/FPO, through our shipping partner.</p>
       <h2>Processing</h2>
-      <p>Orders placed before 1 PM Eastern on a business day ship the same day. Orders placed later, or on weekends and US holidays, ship the next business day.</p>
+      <p>Orders are processed within 24 hours and then handed to our shipping partner. You get a tracking link by email as soon as your order is on its way.</p>
       <h2>Delivery time and cost</h2>
       <ul>
-        <li>Standard tracked shipping: {STORE.deliveryDays} after dispatch.</li>
+        <li>Standard tracked shipping: {STORE.deliveryDays} from the order date.</li>
         <li>Free on orders of ${STORE.freeShipMin} or more (before discounts). Below that, shipping is {money(STORE.shipFee)}.</li>
       </ul>
       <h2>Tracking</h2>

@@ -12,7 +12,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: "Unfelt: bamboo boxers you forget you're wearing", template: "%s | Unfelt" },
-  description: "Soft bamboo viscose boxers with breathable mesh, a leg that stays put and a waistband that never rolls. Packs from $9.25 a pair, free US shipping over $50, 45-day perfect fit guarantee.",
+  description: "Soft bamboo viscose boxers with breathable mesh, a leg that stays put and a waistband that never rolls. Packs from $8.76 a pair, free US shipping over $50, 45-day perfect fit guarantee.",
   openGraph: { type: "website", siteName: "Unfelt", images: [IMG.heroWide] },
   twitter: { card: "summary_large_image" },
 };

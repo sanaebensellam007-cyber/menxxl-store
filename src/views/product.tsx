@@ -375,7 +375,7 @@ function Buy({ p }: { p: Product }) {
               </details>
               <details>
                 <summary>Shipping</summary>
-                <div><p>Ships from our US warehouse within 1 business day (same day before 1 PM ET on weekdays). Delivery in {STORE.deliveryDays}. Free over ${STORE.freeShipMin}, otherwise {money(STORE.shipFee)}. <a href="/policies/shipping-policy">Shipping policy</a></p></div>
+                <div><p>Orders are processed within 24 hours and shipped with tracking by our shipping partner. Delivery in {STORE.deliveryDays}. Free over ${STORE.freeShipMin}, otherwise {money(STORE.shipFee)}. <a href="/policies/shipping-policy">Shipping policy</a></p></div>
               </details>
             </div>
           </div>
@@ -510,7 +510,7 @@ const MOVE = [
   { title: "Bamboo against your skin", text: "Viscose made from bamboo is smooth, light and breathable, a big upgrade on the cotton in most drawers." },
 ];
 const FAIR = [
-  { icon: "box" as const, title: "Sold direct", text: "No retail middlemen. Our factory ships to our US warehouse and we ship to you." },
+  { icon: "box" as const, title: "Sold direct", text: "No retail middlemen. Our shipping partner sends your order straight to you." },
   { icon: "star" as const, title: "Honest sale prices", text: "The struck-out price is our everyday single-pair price. When the sale ends, prices go back up." },
   { icon: "return" as const, title: "Guarantees we honor", text: `${STORE.returnDays}-day money-back and 180-day no-hole, handled by a real team at ${STORE.email}.` },
 ];

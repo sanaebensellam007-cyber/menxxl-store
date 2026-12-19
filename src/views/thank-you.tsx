@@ -80,7 +80,7 @@ export default function ThankYou() {
             <h2>What happens next</h2>
             <ol className="mx-ty-next">
               <li>You get a payment receipt by email.</li>
-              <li>Our US warehouse packs and ships your order within 1 business day.</li>
+              <li>Your order is processed within 24 hours and handed to our shipping partner.</li>
               <li>A tracking number arrives by email as soon as it leaves.</li>
             </ol>
             <p>Questions? Write to <a href={`mailto:${STORE.email}`}>{STORE.email}</a>.</p>

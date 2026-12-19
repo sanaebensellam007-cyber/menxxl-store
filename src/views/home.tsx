@@ -39,7 +39,7 @@ const REASONS = [
 ];
 
 const PILLARS = [
-  { icon: "box" as const, t: "Sold direct", d: "No retail middlemen. Factory to our US warehouse to your door." },
+  { icon: "box" as const, t: "Sold direct", d: "No retail middlemen. From our shipping partner straight to your door." },
   { icon: "leaf" as const, t: "Better materials", d: "95% viscose made from bamboo, 5% spandex. Soft, light, breathable." },
   { icon: "star" as const, t: "Honest pricing", d: "The struck-out price is our real single-pair price. Sales end when the timer does." },
   { icon: "lock" as const, t: "Full transparency", d: "Clear shipping costs, no subscriptions, no surprise fees at checkout." },
@@ -95,7 +95,7 @@ export default function Home() {
         <div className="mx-wrap">
           <div><b>{STORE.returnDays}-Day</b><span>Money-back guarantee</span></div>
           <div><b>180-Day</b><span>No-hole guarantee</span></div>
-          <div><b>1 Day</b><span>US dispatch</span></div>
+          <div><b>24h</b><span>Order processing</span></div>
         </div>
       </section>
 

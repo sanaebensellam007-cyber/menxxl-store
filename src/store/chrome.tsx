@@ -356,7 +356,7 @@ function Footer() {
         <div className="mx-foot-grid">
           <div className="mx-foot-brand">
             <Logo height={34} light />
-            <p>Bamboo viscose boxer briefs that stay put, breathe and last. Shipped from our US warehouse.</p>
+            <p>Bamboo viscose boxer briefs that stay put, breathe and last. Tracked shipping on every order.</p>
             <form onSubmit={onNews} className="mx-news">
               <label htmlFor="mx-news-email">Restocks, new colors and offers</label>
               <div>

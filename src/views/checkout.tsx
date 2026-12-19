@@ -84,7 +84,7 @@ export default function Checkout() {
         <div className="mx-wrap mx-co-top-row">
           <a href="/" aria-label="Unfelt home"><Logo height={24} /></a>
           <ul>
-            <li><Tick size={16} />Ships {STORE.cutoffHourET > 0 ? "in 1 business day" : "fast"}</li>
+            <li><Tick size={16} />Processed in 24 hours</li>
             <li><Tick size={16} />{STORE.returnDays}-day perfect fit guarantee</li>
           </ul>
         </div>
@@ -156,7 +156,7 @@ export default function Checkout() {
           <ul className="mx-co-why">
             <li><Glyph name="leaf" size={22} /><span><b>Bamboo viscose.</b> Softer and more breathable than plain cotton.</span></li>
             <li><Glyph name="shield" size={22} /><span><b>180-day no-hole guarantee.</b> A hole in normal wear means a free new pair.</span></li>
-            <li><Glyph name="truck" size={22} /><span><b>US warehouse.</b> Delivery in {STORE.deliveryDays}.</span></li>
+            <li><Glyph name="truck" size={22} /><span><b>Tracked shipping.</b> Delivery in {STORE.deliveryDays}.</span></li>
           </ul>
         </aside>
       </div>
@@ -236,7 +236,7 @@ function PayForm({ amount, bumps }: { amount: number; bumps: ReactNode }) {
 
       <section className="mx-cs">
         <h2 className="mx-cs-h">Shipping method</h2>
-        <div className="mx-shipopt"><span className="mx-radio" data-on="true" /><div><b>Standard, tracked</b><small>Ships in 1 business day, arrives in {STORE.deliveryDays}</small></div><b>{cart.shipping > 0 ? money(cart.shipping) : "FREE"}</b></div>
+        <div className="mx-shipopt"><span className="mx-radio" data-on="true" /><div><b>Standard, tracked</b><small>Processed in 24 hours, arrives in {STORE.deliveryDays}</small></div><b>{cart.shipping > 0 ? money(cart.shipping) : "FREE"}</b></div>
       </section>
 
       {bumps}

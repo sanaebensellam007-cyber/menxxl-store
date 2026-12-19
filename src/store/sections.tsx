@@ -59,20 +59,7 @@ function dispatch(now: number) {
   return { today: false, left: 0, label: tomorrow ? "tomorrow" : next.toLocaleDateString("en-US", { weekday: "long" }) };
 }
 export function ShipCutoff() {
-  const now = useNow(30_000);
-  if (!now) return <p className="mx-cutoff"><Glyph name="truck" size={22} />Ships from our US warehouse in 1 business day</p>;
-  const d = dispatch(now);
-  const p = parts(d.left);
-  return (
-    <p className="mx-cutoff">
-      <span className="mx-live" aria-hidden="true" />
-      {d.today ? (
-        <span>Order in the next <b>{p.h > 0 ? `${p.h}h ` : ""}{p.m}m</b> and it ships <b>today</b></span>
-      ) : (
-        <span>Order now and it ships <b>{d.label}</b> from our US warehouse</span>
-      )}
-    </p>
-  );
+  return <p className="mx-cutoff"><Glyph name="truck" size={22} />Processed in 24 hours, tracked delivery in {STORE.deliveryDays}</p>;
 }
 
 export function lowSizes(handle: string) {
@@ -116,7 +103,7 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
 }
 
 const TRUST: { icon: GlyphName; title: string; text: string }[] = [
-  { icon: "truck", title: `Free shipping over $${STORE.freeShipMin}`, text: "Ships from our US warehouse" },
+  { icon: "truck", title: `Free shipping over $${STORE.freeShipMin}`, text: "Tracked delivery in " + STORE.deliveryDays },
   { icon: "return", title: `${STORE.returnDays}-day perfect fit promise`, text: "Wear them. Not right? Refund." },
   { icon: "shield", title: "180-day no-hole guarantee", text: "A hole appears? Free new pair" },
   { icon: "lock", title: "Secure checkout", text: `Encrypted payments by ${STORE.payBy}` },
@@ -353,7 +340,7 @@ export function FaqList({ items }: { items: Qa[] }) {
 export const STORE_FAQ: Qa[] = [
   { q: "How do they fit?", a: "True to size. Pick your usual size, or check the size chart. If the fit is off, we exchange your size free within 45 days, even if you wore them." },
   { q: "What is bamboo viscose?", a: "It is a soft fiber made from bamboo pulp. It feels smoother than cotton, breathes well and drapes nicely. By law it is labeled viscose (or rayon) made from bamboo, and that is exactly what ours is." },
-  { q: "How fast do you ship?", a: `Orders placed before 1 PM Eastern on a business day ship the same day from our US warehouse. Delivery takes ${STORE.deliveryDays}. Shipping is free over $${STORE.freeShipMin}, otherwise ${money(STORE.shipFee)}.` },
+  { q: "How fast do you ship?", a: `Orders are processed within 24 hours and shipped with tracking by our shipping partner. Delivery takes ${STORE.deliveryDays}. Shipping is free over $${STORE.freeShipMin}, otherwise ${money(STORE.shipFee)}.` },
   { q: "What if I don't like them?", a: `Email ${STORE.email} within ${STORE.returnDays} days of delivery. We refund you in full or exchange your size, even if you wore and washed them. No need to send worn underwear back.` },
   { q: "What does the 180-day no-hole guarantee cover?", a: "If a pair gets a hole or a split seam in normal wear within 180 days of delivery, send us a photo and we ship a new pair free." },
   { q: "Is checkout secure?", a: `Yes. Payments are processed by ${STORE.payBy}. Card details go straight to ${STORE.payBy} and never touch our servers.` },
