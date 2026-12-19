@@ -2,7 +2,7 @@ import { AIR, IMG, UGC } from "../media";
 
 // ---- Store settings: edit these in one place ----
 export const STORE = {
-  name: "Unfelt",
+  name: "WEARUNFELT",
   /** Brand as written on the site and next to product names. */
   brand: "WEARUNFELT",
   /** Pack rate: the per-pair price the "Buy X Get Y Free" packs are built on. */
@@ -33,7 +33,7 @@ export const STORE = {
   cutoffHourET: 13,
   deliveryDays: "6 to 15 days",
   returnDays: 45,
-  updated: "December 11, 2026",
+  updated: "December 19, 2026",
 };
 
 /**
@@ -183,11 +183,11 @@ export const PRODUCTS: Product[] = [
       { src: AIR.free, alt: "Old cotton boxers riding up next to the AirMesh that stays flat: no ride-up, soft on skin, no squeezing" },
       { src: AIR.clouds, alt: "The AirMesh floating on clouds: so comfortable you forget you're wearing them" },
       { src: AIR.breathe, alt: "Illustration: sweaty cotton versus breathable mesh zones that stay cool and fresh" },
-      { src: AIR.versus, alt: "Unfelt versus ordinary boxers comparison" },
-      { src: AIR.switching, alt: "Why men are switching to Unfelt" },
+      { src: AIR.versus, alt: "WEARUNFELT versus ordinary boxers comparison" },
+      { src: AIR.switching, alt: "Why men are switching to WEARUNFELT" },
       { src: AIR.beforeAfter, alt: "Before: cotton boxers riding up. After: the AirMesh staying put" },
       { src: AIR.support, alt: "Contoured 3D pouch: support where it counts, comfort without pressure" },
-      { src: AIR.shape, alt: "Ordinary cotton stretches out; Unfelt holds its shape, with a 180-day no-hole guarantee" },
+      { src: AIR.shape, alt: "Ordinary cotton stretches out; WEARUNFELT holds its shape, with a 180-day no-hole guarantee" },
       { src: AIR.moneyBack, alt: "The most comfortable underwear you've ever worn, or your money back" },
       { src: AIR.works, alt: "Why it works: 3D contour pouch, flat-lock seams, mesh airflow zones, cool-touch fabric" },
       { src: AIR.gift, alt: "A gift box of AirMesh boxers: the gift he'll actually wear" },
@@ -209,7 +209,7 @@ export const PRODUCTS: Product[] = [
       "Body: 95% viscose made from bamboo, 5% spandex",
       "Side panels: open-knit perforated mesh for airflow",
       "Contoured 3D pouch and flat-lock seams",
-      "Wide, soft elastic waistband, plain and tag-free",
+      "Wide, soft elastic waistband with a woven WEARUNFELT logo, tag-free",
       "Machine wash cold, tumble dry low. Pre-shrunk.",
     ],
   },
@@ -300,7 +300,7 @@ export const PRODUCTS: Product[] = [
     tiers: [{ n: 1, price: 64, label: "5 + 3 pairs", perk: "Free shipping" }],
     images: [
       { src: IMG.boxersSocks, alt: "Five boxer briefs with matching bamboo socks" },
-      { src: IMG.unboxing, alt: "Opening the Unfelt box" },
+      { src: IMG.unboxing, alt: "Opening the WEARUNFELT box" },
     ],
     blurb: "The weekday set. Five Everyday Boxer Briefs and three pairs of matching crew socks.",
     bullets: ["5 Everyday Boxer Briefs in one size", "3 pairs of bamboo crew socks", "Free shipping"],
@@ -328,12 +328,13 @@ export const fromPrice = (p: Product, now = Date.now()) => Math.min(...p.tiers.m
  * below LOW_STOCK, so the warning is always true.
  */
 export const LOW_STOCK = 12;
+// Stock is not tracked per size on the store, so every size shows as available and no "low stock" label appears.
 export const STOCK: Record<string, Partial<Record<Size, number>>> = {
-  [EVERYDAY]: { S: 64, M: 210, L: 240, XL: 180, "2XL": 9, "3XL": 7 },
-  [AIRMESH]: { S: 40, M: 120, L: 140, XL: 96, "2XL": 39, "3XL": 11 },
-  "sport-everyday-pack": { S: 20, M: 60, L: 72, XL: 11, "2XL": 30, "3XL": 14 },
-  "drawer-reset-kit": { S: 15, M: 40, L: 44, XL: 38, "2XL": 6, "3XL": 5 },
-  "boxers-socks-kit": { S: 18, M: 52, L: 61, XL: 47, "2XL": 9, "3XL": 7 },
+  [EVERYDAY]: { S: 500, M: 500, L: 500, XL: 500, "2XL": 500, "3XL": 500 },
+  [AIRMESH]: { S: 500, M: 500, L: 500, XL: 500, "2XL": 500, "3XL": 500 },
+  "sport-everyday-pack": { S: 500, M: 500, L: 500, XL: 500, "2XL": 500, "3XL": 500 },
+  "drawer-reset-kit": { S: 500, M: 500, L: 500, XL: 500, "2XL": 500, "3XL": 500 },
+  "boxers-socks-kit": { S: 500, M: 500, L: 500, XL: 500, "2XL": 500, "3XL": 500 },
 };
 export const stockOf = (handle: string, size?: string) => (size ? STOCK[handle]?.[size as Size] ?? 0 : 999);
 

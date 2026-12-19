@@ -111,8 +111,8 @@ export default function Home() {
       </section>
 
       {/* 4. Waistband banner */}
-      <section className="mx-bandshot" aria-label="The Unfelt waistband">
-        <Pic src={HOME.waistband} alt="Close-up of the Unfelt waistband" sizes="100vw" />
+      <section className="mx-bandshot" aria-label="The WEARUNFELT waistband">
+        <Pic src={HOME.waistband} alt="Close-up of the WEARUNFELT waistband" sizes="100vw" />
       </section>
 
       {/* 5. Pain tabs */}
@@ -163,7 +163,7 @@ export default function Home() {
       <section className="mx-bigquote">
         <div className="mx-wrap">
           <p>The best underwear is the kind you <mark>never feel</mark>. No riding up, no rolling, no readjusting.</p>
-          <span>The Unfelt promise</span>
+          <span>The WEARUNFELT promise</span>
         </div>
       </section>
 
@@ -185,7 +185,7 @@ export default function Home() {
           <div className="mx-price-grid">
             <div>
               <h2 className="mx-h2">Transparent pricing</h2>
-              <p className="mx-muted">Great underwear shouldn't come with a department-store markup. Every Unfelt pair is backed by these four pillars:</p>
+              <p className="mx-muted">Great underwear shouldn't come with a department-store markup. Every WEARUNFELT pair is backed by these four pillars:</p>
               <RiskFree href={SHOP} label="Try it today, risk-free!" />
             </div>
             <div className="mx-price-img"><Pic src={AIR.lifestyle} alt="A man at home wearing the AirMesh" sizes="(max-width: 900px) 100vw, 40vw" /></div>
@@ -203,8 +203,8 @@ export default function Home() {
       <section className="mx-sec">
         <div className="mx-wrap">
           <h2 className="mx-h2 mx-center mx-display">4 Reasons Why</h2>
-          <h3 className="mx-center mx-sub">Unfelt isn't like any boxer you've worn before</h3>
-          <p className="mx-center mx-muted mx-lead">Unfelt started with one simple belief: the best underwear is the kind you forget you have on. No riding up, no rolling waistband, no losing shape after a few washes.</p>
+          <h3 className="mx-center mx-sub">WEARUNFELT isn't like any boxer you've worn before</h3>
+          <p className="mx-center mx-muted mx-lead">WEARUNFELT started with one simple belief: the best underwear is the kind you forget you have on. No riding up, no rolling waistband, no losing shape after a few washes.</p>
           <div className="mx-reasons">
             {REASONS.map((r, i) => (
               <div key={r.t}>
@@ -220,9 +220,9 @@ export default function Home() {
       {/* 13. Guarantee */}
       <section className="mx-sec mx-sec-tint">
         <div className="mx-wrap mx-promise-grid">
-          <div className="mx-promise-img"><Pic src={HOME.gift} alt="An Unfelt gift box with folded boxers" sizes="(max-width: 900px) 100vw, 40vw" /></div>
+          <div className="mx-promise-img"><Pic src={HOME.gift} alt="A WEARUNFELT gift box with folded boxers" sizes="(max-width: 900px) 100vw, 40vw" /></div>
           <div>
-            <h2 className="mx-h2 mx-display">The Unfelt Guarantee</h2>
+            <h2 className="mx-h2 mx-display">The WEARUNFELT Guarantee</h2>
             <ul className="mx-promise-list">
               {PROMISE.map((p) => <li key={p.t}><span><Glyph name={p.icon} size={22} /></span><div><b>{p.t}</b><p>{p.d}</p></div></li>)}
             </ul>

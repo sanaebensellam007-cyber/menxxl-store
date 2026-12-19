@@ -95,7 +95,7 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
             <><span>From</span> <b>{money(unit)}</b><span>/{p.unitWord}</span>{p.single > unit && <s>{money(p.single)}</s>}</>
           )}
         </div>
-        {low.length > 0 && <p className="mx-low">Low stock in {low.join(", ")}</p>}
+        {false && low.length > 0 && <p className="mx-low">Low stock in {low.join(", ")}</p>}
         <a href={href} className="mx-card-cta">{isBundle ? "Shop the bundle" : "Choose your pack"}</a>
       </div>
     </article>
@@ -167,7 +167,7 @@ export function Guarantee() {
       <div className="mx-wrap mx-guar-grid">
         <div className="mx-seal" aria-hidden="true"><b>{STORE.returnDays}</b><small>DAY</small><span>Perfect fit</span></div>
         <div>
-          <span className="mx-eyebrow">The Unfelt promise</span>
+          <span className="mx-eyebrow">The WEARUNFELT promise</span>
           <h2 className="mx-h2">Wear them for {STORE.returnDays} days. Love them or get your money back.</h2>
           <ul className="mx-guar-list">
             <li><Tick size={20} /><span><b>{STORE.returnDays}-day perfect fit guarantee.</b> Wear and wash them. If they are not the best pair you own, email us for a free size exchange or a full refund, even if worn.</span></li>
@@ -185,12 +185,12 @@ export function Compare() {
   return (
     <section className="mx-sec">
       <div className="mx-wrap">
-        <p className="mx-eyebrow mx-center">See how Unfelt compares</p>
+        <p className="mx-eyebrow mx-center">See how WEARUNFELT compares</p>
         <h2 className="mx-h2 mx-center">Why the AirMesh stands above the pack in your drawer</h2>
         <div className="mx-cmp-wrap">
           <table className="mx-cmp">
             <thead>
-              <tr><th /><th className="mx-cmp-us">Unfelt AirMesh</th>{CMP_COLS.map((c) => <th key={c}>{c}</th>)}</tr>
+              <tr><th /><th className="mx-cmp-us">WEARUNFELT AirMesh</th>{CMP_COLS.map((c) => <th key={c}>{c}</th>)}</tr>
             </thead>
             <tbody>
               {CMP.map((r) => (
@@ -213,7 +213,7 @@ const CMP_COLS = ["Big-box cotton 3-pack", "Polyester sport brief", "Designer co
 const CMP: { label: string; us: string | true; them: (string | false)[] }[] = [
   { label: "Fabric", us: "95% bamboo viscose, 5% spandex", them: ["Cotton", "Polyester / nylon", "Cotton / elastane"] },
   { label: "Breathable mesh zones", us: true, them: [false, "Some", false] },
-  { label: "Long anti-chafe leg", us: true, them: [false, "Some", false] },
+  { label: "Stay-put anti-chafe leg", us: true, them: [false, "Some", false] },
   { label: "Durability", us: "180-day no-hole guarantee", them: ["Shrinks, stretches out", "Pills over time", "Shrinking can occur"] },
   { label: "Fit guarantee", us: `${STORE.returnDays}-day money-back`, them: ["Usually final sale", "Varies", "Usually final sale"] },
 ];
@@ -343,7 +343,7 @@ export const STORE_FAQ: Qa[] = [
   { q: "How fast do you ship?", a: `Orders are processed within 24 hours and shipped with tracking by our shipping partner. Delivery takes ${STORE.deliveryDays}. Shipping is free over $${STORE.freeShipMin}, otherwise ${money(STORE.shipFee)}.` },
   { q: "What if I don't like them?", a: `Email ${STORE.email} within ${STORE.returnDays} days of delivery. We refund you in full or exchange your size, even if you wore and washed them. No need to send worn underwear back.` },
   { q: "What does the 180-day no-hole guarantee cover?", a: "If a pair gets a hole or a split seam in normal wear within 180 days of delivery, send us a photo and we ship a new pair free." },
-  { q: "Is checkout secure?", a: `Yes. Payments are processed by ${STORE.payBy}. Card details go straight to ${STORE.payBy} and never touch our servers.` },
+  { q: "Is checkout secure?", a: `Yes. Payments are processed by ${STORE.payBy} over an encrypted connection and charged in US dollars. Card details go straight to ${STORE.payBy} and never touch our servers. The charge shows under the store name or ${STORE.company}.` },
 ];
 
 /** The yellow "Try it risk-free" button with the two guarantee badges, repeated down the page like BoxHero. */

@@ -493,7 +493,7 @@ const GRID = [
 ];
 const GENTLE = [
   "Smooth knit with no scratchy tags or raised seams",
-  "Long leg that keeps thighs from rubbing together",
+  "Snug leg that stops fabric bunching between the thighs",
   "Breathable panels so sweat has somewhere to go",
   "Soft enough to forget you're wearing them",
 ];
@@ -511,7 +511,7 @@ const MOVE = [
 ];
 const FAIR = [
   { icon: "box" as const, title: "Sold direct", text: "No retail middlemen. Our shipping partner sends your order straight to you." },
-  { icon: "star" as const, title: "Honest sale prices", text: "The struck-out price is our everyday single-pair price. When the sale ends, prices go back up." },
+  { icon: "star" as const, title: "Honest pack prices", text: "The struck-out price is what the same pairs cost bought one at a time on this site. No fake sales, no countdown tricks." },
   { icon: "return" as const, title: "Guarantees we honor", text: `${STORE.returnDays}-day money-back and 180-day no-hole, handled by a real team at ${STORE.email}.` },
 ];
 
@@ -659,7 +659,7 @@ function AirMeshStory({ onChart }: { onChart: () => void }) {
 
       <section className="mx-split">
         <div className="mx-wrap mx-split-grid">
-          <div className="mx-split-img"><Pic src={AIR.gift} alt="An Unfelt gift box" sizes="(max-width: 900px) 100vw, 50vw" /></div>
+          <div className="mx-split-img"><Pic src={AIR.gift} alt="A WEARUNFELT gift box" sizes="(max-width: 900px) 100vw, 50vw" /></div>
           <div className="mx-split-copy">
             <span className="mx-eyebrow">Gifting this season?</span>
             <h2 className="mx-h2">The gift he'll actually wear.</h2>

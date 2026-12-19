@@ -57,8 +57,8 @@ function ContactForm() {
 function About(): ReactNode {
   return (
     <>
-      <p className="mx-lead">Unfelt makes bamboo viscose boxers for men who want underwear they never have to think about: no rolling waistband, no legs riding up, nothing to readjust. Our name is the goal. If you can feel them, we have more work to do.</p>
-      <div className="mx-prose-img"><Pic src={IMG.unboxing} alt="An Unfelt box with five boxer briefs inside" sizes="760px" /></div>
+      <p className="mx-lead">WEARUNFELT makes bamboo viscose boxers for men who want underwear they never have to think about: no rolling waistband, no legs riding up, nothing to readjust. Our name is the goal. If you can feel them, we have more work to do.</p>
+      <div className="mx-prose-img"><Pic src={IMG.unboxing} alt="A WEARUNFELT box with five boxer briefs inside" sizes="760px" /></div>
       <h2>What we make</h2>
       <p>Two styles, done properly: the AirMesh Bamboo Boxer and the Everyday Boxer Brief, in sizes S to 3XL. Soft bamboo viscose with a touch of spandex, a snug leg, flat seams and a wide waistband that lies flat.</p>
       <h2>How we sell</h2>
@@ -192,9 +192,9 @@ function Terms(): ReactNode {
       <h2>Fabric labeling</h2>
       <p>Our fabrics are labeled by fiber content, for example viscose made from bamboo with spandex, as required by US textile labeling rules.</p>
       <h2>Orders and payment</h2>
-      <p>Payments are processed by {STORE.payBy}. Your order is accepted when we send the confirmation email. We may cancel an order and refund it in full if an item is out of stock, a price was clearly wrong, or the order looks fraudulent.</p>
-      <h2>One-click post-purchase offers</h2>
-      <p>After checkout we may show a one-time offer. If you click "Yes, add it to my order", we charge the shown amount to the card you just used as a separate charge. Nothing is charged if you decline.</p>
+      <p>We accept major credit and debit cards, Apple Pay and Google Pay. Payments are processed securely by {STORE.payBy} over an encrypted connection, and we never see or store your full card number. Your card is charged in US dollars at the moment you place the order. If your card was issued outside the United States, your bank may add a currency conversion or foreign transaction fee that we do not control.</p>
+      <p>This store is operated by {STORE.company}, {STORE.address1}, {STORE.address2}. The charge on your statement appears under the store name or our company name. If you do not recognise a charge, write to {STORE.email} before contacting your bank and we will sort it out quickly.</p>
+      <p>Your order is accepted when we send the confirmation email. We may cancel an order and refund it in full if an item is out of stock, a price was clearly wrong, or the order looks fraudulent. Refunds go back to the original payment method.</p>
       <h2>Shipping, returns and guarantees</h2>
       <p>See our <a href="/policies/shipping-policy">Shipping Policy</a> and <a href="/policies/refund-policy">Returns &amp; guarantee</a> page. They form part of these terms.</p>
       <h2>Liability</h2>

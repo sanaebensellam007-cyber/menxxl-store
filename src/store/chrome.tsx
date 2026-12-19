@@ -400,6 +400,7 @@ function Footer() {
         <div className="mx-foot-bottom">
           <div className="mx-foot-legal">
             <p>© {year}, {STORE.name}. {STORE.name} is a brand of {STORE.company}, registered in {STORE.registeredIn}. All rights reserved.</p>
+            <p>Payments are processed securely by {STORE.payBy} and charged in US dollars. We never see or store your card number. Questions about a charge? Write to {STORE.email}.</p>
             <nav aria-label="Policies">
               <a href="/policies/refund-policy">Refund policy</a>
               <a href="/policies/privacy-policy">Privacy policy</a>
