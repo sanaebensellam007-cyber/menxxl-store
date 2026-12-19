@@ -184,7 +184,7 @@ export const PRODUCTS: Product[] = [
       { src: AIR.clouds, alt: "The AirMesh floating on clouds: so comfortable you forget you're wearing them" },
       { src: AIR.breathe, alt: "Illustration: sweaty cotton versus breathable mesh zones that stay cool and fresh" },
       { src: AIR.versus, alt: "WEARUNFELT versus ordinary boxers comparison" },
-      { src: AIR.switching, alt: "Why men are switching to WEARUNFELT" },
+      { src: AIR.switching, alt: "Why men are switching to WEARUNFELT: one happy WEARUNFELT boxer on a pile of tired old boxers" },
       { src: AIR.beforeAfter, alt: "Before: cotton boxers riding up. After: the AirMesh staying put" },
       { src: AIR.support, alt: "Contoured 3D pouch: support where it counts, comfort without pressure" },
       { src: AIR.shape, alt: "Ordinary cotton stretches out; WEARUNFELT holds its shape, with a 180-day no-hole guarantee" },
