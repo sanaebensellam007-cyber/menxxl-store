@@ -10,6 +10,11 @@ const nextConfig = {
     return [
       // Old brand domain: every menxxl.com URL moves to the same path on wearunfelt.com.
       { source: "/:path*", has: [{ type: "host", value: "(www\\.)?menxxl\\.com" }], destination: "https://wearunfelt.com/:path*", permanent: true },
+      { source: "/pages/shipping", destination: "/policies/shipping-policy", permanent: true },
+      { source: "/pages/refund", destination: "/policies/refund-policy", permanent: true },
+      { source: "/pages/terms", destination: "/policies/terms-of-service", permanent: true },
+      { source: "/pages/privacy", destination: "/policies/privacy-policy", permanent: true },
+      { source: "/pages/contact-information", destination: "/policies/contact-information", permanent: true },
       { source: "/products/coolmesh-sport-boxer", destination: "/products/airmesh-boxer", permanent: true },
     ];
   },

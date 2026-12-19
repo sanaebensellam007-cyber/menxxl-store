@@ -368,11 +368,11 @@ function Buy({ p }: { p: Product }) {
               )}
               <details>
                 <summary>{STORE.returnDays}-day money-back guarantee</summary>
-                <div><p>Wear them, wash them. If they are not right for you, email {STORE.email} within {STORE.returnDays} days of delivery for a full refund or a free size exchange, even if worn. No need to send them back. <a href="/pages/refund">Guarantee terms</a></p></div>
+                <div><p>Wear them, wash them. If they are not right for you, email {STORE.email} within {STORE.returnDays} days of delivery for a full refund or a free size exchange, even if worn. No need to send them back. <a href="/policies/refund-policy">Guarantee terms</a></p></div>
               </details>
               <details>
                 <summary>Shipping</summary>
-                <div><p>Ships from our US warehouse within 1 business day (same day before 1 PM ET on weekdays). Delivery in {STORE.deliveryDays}. Free over ${STORE.freeShipMin}, otherwise {money(STORE.shipFee)}. <a href="/pages/shipping">Shipping policy</a></p></div>
+                <div><p>Ships from our US warehouse within 1 business day (same day before 1 PM ET on weekdays). Delivery in {STORE.deliveryDays}. Free over ${STORE.freeShipMin}, otherwise {money(STORE.shipFee)}. <a href="/policies/shipping-policy">Shipping policy</a></p></div>
               </details>
             </div>
           </div>

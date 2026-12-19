@@ -4,13 +4,17 @@ import { AIR, IMG, UGC } from "../media";
 export const STORE = {
   name: "Unfelt",
   domain: "wearunfelt.com",
-  company: "SBSCOMMERCE LLC",
-  address1: "30 N Gould St #70871",
-  address2: "Sheridan, WY 82801, USA",
+  company: "BluePrintCommerce LLC",
+  // Where the company is registered. Shown in the footer and used as the governing law in the terms.
+  registeredIn: "New Mexico, USA",
+  lawState: "New Mexico",
+  address1: "1209 Mountain Road Pl NE, Ste N",
+  address2: "Albuquerque, NM 87110, USA",
   email: "support@wearunfelt.com",
   // Leave phone empty to hide it everywhere.
-  phone: "",
-  phoneHref: "",
+  phone: "+1 (716) 347-4400",
+  phoneHref: "tel:+17163474400",
+  hours: "Mon to Fri, 09:00 to 18:00 MT",
   // First-order gift given by the email pop-up. The code adds the gift as a free line; it does not change prices.
   promoCode: "WELCOMEGIFT",
   promoPct: 0,
@@ -22,7 +26,7 @@ export const STORE = {
   cutoffHourET: 13,
   deliveryDays: "3 to 5 business days",
   returnDays: 45,
-  updated: "December 6, 2026",
+  updated: "December 11, 2026",
 };
 
 /**

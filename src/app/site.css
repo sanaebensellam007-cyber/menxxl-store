@@ -1050,3 +1050,23 @@ a.mx-salebar-text b { color: var(--ink); }
 }
 .mx-addbtn-gold { border: 0; letter-spacing: 0.07em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(15, 29, 43, 0.22); }
 .mx-addbtn-gold:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 28px rgba(15, 29, 43, 0.28); }
+
+/* Search, policy links and company facts */
+.mx-searchbtn { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; margin-left: auto; color: var(--ink); }
+.mx-searchbtn:hover { background: var(--sand); }
+.mx-searchbtn + .mx-cartbtn { margin-left: -20px; }
+@media (max-width: 900px) { .mx-searchbtn + .mx-cartbtn { margin-left: 0; } }
+.mx-search { display: flex; gap: 10px; max-width: 560px; margin-top: 20px; }
+.mx-search input { flex: 1; min-width: 0; border: 1px solid var(--line-2); border-radius: 999px; padding: 13px 20px; background: #fff; color: var(--ink); font-size: 16px; }
+.mx-search button { border: 0; border-radius: 999px; padding: 0 24px; background: var(--ink); color: #fff; font-weight: 700; }
+.mx-foot-legal { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+.mx-foot-legal nav { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
+.mx-foot-legal nav a { text-decoration: underline; text-underline-offset: 3px; }
+.mx-foot-contact b { color: #fff; font-weight: 600; }
+.mx-facts { margin: 24px 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+.mx-facts div { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.mx-facts div:last-child { border-bottom: 0; }
+.mx-facts dt { color: var(--muted); font-size: 14px; }
+.mx-facts dd { margin: 0; font-weight: 600; }
+@media (max-width: 900px) { .mx-searchbtn { margin-left: 0; } }
+@media (max-width: 560px) { .mx-facts div { grid-template-columns: 1fr; gap: 2px; } }

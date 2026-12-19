@@ -75,7 +75,7 @@ offer page and a refund from the Stripe dashboard.
 
 ## Going live checklist
 
-- Stripe account fully verified under SBSCOMMERCE LLC, with the business
+- Stripe account fully verified under BluePrintCommerce LLC (the company named in the site footer and policies), with the business
   website set to wearunfelt.com and a statement descriptor like LITTLEWHYS.
 - Live keys and the live webhook secret in Vercel, redeploy.
 - Policies (Shipping, Refund, Terms, Privacy) in `src/store/legal.tsx` match
@@ -96,7 +96,7 @@ Stripe CLI for local webhooks: `stripe listen --forward-to localhost:3000/api/st
 
 All in `src/store/catalog.ts`:
 
-- `STORE`: support email, free-shipping threshold, shipping fee, 3PL same-day cutoff, guarantee days.
+- `STORE`: company name, address, phone and support hours (shown in the footer and every policy), support email, free-shipping threshold, shipping fee, 3PL same-day cutoff, guarantee days.
 - `SALE`: a real, time-limited sale. Its code is applied automatically until `endsAt`, then the banner and discount switch off by themselves. Set `endsAt: ""` to turn it off.
 - `PRODUCTS`: names, copy, pack tiers and prices, colors, photos.
 - `STOCK`: units per size. Put your real 3PL counts here; the site only shows "Only X left" when a size is at or below `LOW_STOCK`.

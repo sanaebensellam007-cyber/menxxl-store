@@ -8,7 +8,7 @@ import { Pic } from "./pic";
 function Company() {
   return (
     <address className="mx-company">
-      <b>{STORE.name}</b> ({STORE.domain}) is operated by <b>{STORE.company}</b>
+      <b>{STORE.name}</b> ({STORE.domain}) is a brand of <b>{STORE.company}</b>, a limited liability company registered in {STORE.registeredIn}.
       <br />
       {STORE.address1}
       <br />
@@ -21,6 +21,8 @@ function Company() {
           Phone: <a href={STORE.phoneHref}>{STORE.phone}</a>
         </>
       )}
+      <br />
+      Support hours: {STORE.hours}
     </address>
   );
 }
@@ -61,7 +63,7 @@ function About(): ReactNode {
       <h2>How we sell</h2>
       <p>We sell direct from this site and ship from a US fulfillment warehouse, which keeps prices fair and delivery quick. Packs bring the price per pair down, so you can replace the whole drawer at once.</p>
       <h2>Our promise</h2>
-      <p>Every order is covered by a {STORE.returnDays}-day perfect fit guarantee and a 180-day no-hole guarantee. Details are on our <a href="/pages/refund">Returns &amp; guarantee</a> page.</p>
+      <p>Every order is covered by a {STORE.returnDays}-day perfect fit guarantee and a 180-day no-hole guarantee. Details are on our <a href="/policies/refund-policy">Returns &amp; guarantee</a> page.</p>
       <Company />
     </>
   );
@@ -73,7 +75,8 @@ function Contact(): ReactNode {
       <p className="mx-lead">Questions about sizing, an order or a return? Write to us and a person answers within one business day.</p>
       <ul>
         <li>Email: <Mail /></li>
-        <li>Hours: Monday to Saturday</li>
+        {STORE.phone && <li>Phone: <a href={STORE.phoneHref}>{STORE.phone}</a></li>}
+        <li>Hours: {STORE.hours}</li>
         <li>For an order, include your order number (it starts with UF-)</li>
       </ul>
       <ContactForm />
@@ -81,6 +84,24 @@ function Contact(): ReactNode {
       <FaqList items={STORE_FAQ} />
       <h2>Company</h2>
       <Company />
+    </>
+  );
+}
+
+function ContactInfo(): ReactNode {
+  return (
+    <>
+      <dl className="mx-facts">
+        <div><dt>Trade name</dt><dd>{STORE.name}</dd></div>
+        <div><dt>Legal name</dt><dd>{STORE.company}</dd></div>
+        <div><dt>Registered in</dt><dd>{STORE.registeredIn}</dd></div>
+        <div><dt>Address</dt><dd>{STORE.address1}<br />{STORE.address2}</dd></div>
+        <div><dt>Email</dt><dd><Mail /></dd></div>
+        {STORE.phone && <div><dt>Phone</dt><dd><a href={STORE.phoneHref}>{STORE.phone}</a></dd></div>}
+        <div><dt>Support hours</dt><dd>{STORE.hours}</dd></div>
+        <div><dt>Website</dt><dd>{STORE.domain}</dd></div>
+      </dl>
+      <p>For help with an order, see <a href="/pages/contact">Contact us</a>. Our policies: <a href="/policies/shipping-policy">Shipping</a>, <a href="/policies/refund-policy">Refunds</a>, <a href="/policies/terms-of-service">Terms of service</a> and <a href="/policies/privacy-policy">Privacy</a>.</p>
     </>
   );
 }
@@ -172,11 +193,11 @@ function Terms(): ReactNode {
       <h2>One-click post-purchase offers</h2>
       <p>After checkout we may show a one-time offer. If you click "Yes, add it to my order", we charge the shown amount to the card you just used as a separate charge. Nothing is charged if you decline.</p>
       <h2>Shipping, returns and guarantees</h2>
-      <p>See our <a href="/pages/shipping">Shipping Policy</a> and <a href="/pages/refund">Returns &amp; guarantee</a> page. They form part of these terms.</p>
+      <p>See our <a href="/policies/shipping-policy">Shipping Policy</a> and <a href="/policies/refund-policy">Returns &amp; guarantee</a> page. They form part of these terms.</p>
       <h2>Liability</h2>
       <p>To the extent permitted by law, our liability for any claim is limited to the amount you paid for the product concerned. Nothing in these terms limits rights you have under consumer protection law.</p>
       <h2>Governing law</h2>
-      <p>These terms are governed by the laws of the State of Wyoming, USA.</p>
+      <p>These terms are governed by the laws of the State of {STORE.lawState}, USA.</p>
       <h2>Contact</h2>
       <Company />
     </>
@@ -223,4 +244,5 @@ export const PAGES: Record<string, { title: string; legal?: boolean; Body: () =>
   refund: { title: "Returns & Guarantee", legal: true, Body: Refund },
   terms: { title: "Terms of Service", legal: true, Body: Terms },
   privacy: { title: "Privacy Policy", legal: true, Body: Privacy },
+  "contact-information": { title: "Contact information", legal: true, Body: ContactInfo },
 };

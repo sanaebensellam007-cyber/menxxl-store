@@ -5,7 +5,7 @@ import { ADDONS, AIRMESH, BOXERS, BUNDLES, GIFT_TIERS, SALE, STORE, findProduct,
 import { AIR } from "../media";
 import { Pic } from "./pic";
 import { EmailOffer, ProtectToggle, SaleClock, ShipCutoff, useNow } from "./sections";
-import { Bag, Chevron, Logo, PayIcons, Tick } from "./ui";
+import { Bag, Chevron, Logo, PayIcons, SearchIcon, Tick } from "./ui";
 import { ExpressPay } from "@/views/express-pay";
 
 function SaleBar() {
@@ -47,6 +47,7 @@ function Header() {
           <a href="/pages/size-guide">Size guide</a>
           <a href="/pages/contact">Help</a>
         </nav>
+        <a href="/search" className="mx-searchbtn" aria-label="Search"><SearchIcon /></a>
         <button type="button" className="mx-cartbtn" onClick={() => cart.setOpen(true)} aria-label={`Open cart, ${cart.count} items`}>
           <Bag />
           {cart.count > 0 && <b>{cart.count}</b>}
@@ -277,7 +278,7 @@ function CookieBanner() {
   if (!show) return null;
   return (
     <div className="mx-cookie" role="dialog" aria-label="Cookie preferences">
-      <p>We use essential cookies to run the cart and checkout, and with your OK, analytics and ad cookies. <a href="/pages/privacy">Privacy Policy</a></p>
+      <p>We use essential cookies to run the cart and checkout, and with your OK, analytics and ad cookies. <a href="/policies/privacy-policy">Privacy Policy</a></p>
       <div>
         <button type="button" className="mx-btn" onClick={() => choose("all")}>Accept</button>
         <button type="button" className="mx-btn-ghost" onClick={() => choose("essential")}>Essential only</button>
@@ -374,26 +375,37 @@ function Footer() {
             <h3>Help</h3>
             <a href="/pages/contact">Contact us</a>
             <a href="/pages/size-guide">Size guide</a>
-            <a href="/pages/shipping">Shipping policy</a>
-            <a href="/pages/refund">Returns &amp; guarantee</a>
+            <a href="/policies/shipping-policy">Shipping policy</a>
+            <a href="/policies/refund-policy">Returns &amp; guarantee</a>
             <a href="/pages/track">Track my order</a>
           </nav>
           <nav aria-label="Legal">
             <h3>Legal</h3>
             <a href="/pages/about">About us</a>
-            <a href="/pages/terms">Terms of service</a>
-            <a href="/pages/privacy">Privacy policy</a>
+            <a href="/policies/terms-of-service">Terms of service</a>
+            <a href="/policies/privacy-policy">Privacy policy</a>
+            <a href="/policies/refund-policy">Refund policy</a>
+            <a href="/policies/contact-information">Contact information</a>
           </nav>
           <div className="mx-foot-contact">
             <h3>Contact</h3>
             <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
             {STORE.phone && <a href={STORE.phoneHref}>{STORE.phone}</a>}
-            <p>Email support Monday to Saturday.<br />Replies within one business day.</p>
-            <p>{STORE.company}<br />{STORE.address1}<br />{STORE.address2}</p>
+            <p>{STORE.hours}.<br />Replies within one business day.</p>
+            <p><b>{STORE.company}</b><br />{STORE.address1}<br />{STORE.address2}</p>
           </div>
         </div>
         <div className="mx-foot-bottom">
-          <p>© {year} {STORE.name}. Operated by {STORE.company}.</p>
+          <div className="mx-foot-legal">
+            <p>© {year}, {STORE.name}. {STORE.name} is a brand of {STORE.company}, registered in {STORE.registeredIn}. All rights reserved.</p>
+            <nav aria-label="Policies">
+              <a href="/policies/refund-policy">Refund policy</a>
+              <a href="/policies/privacy-policy">Privacy policy</a>
+              <a href="/policies/terms-of-service">Terms of service</a>
+              <a href="/policies/shipping-policy">Shipping policy</a>
+              <a href="/policies/contact-information">Contact information</a>
+            </nav>
+          </div>
           <PayIcons />
         </div>
       </div>
