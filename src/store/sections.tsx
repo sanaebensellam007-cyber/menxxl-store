@@ -79,7 +79,7 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
   const pct = reg > now ? Math.round((1 - now / reg) * 100) : 0;
   return (
     <article className="mx-card">
-      <a href={href} className="mx-card-img" aria-label={p.name}>
+      <a href={href} className="mx-card-img">
         <Pic src={p.images[0].src} alt={p.images[0].alt} sizes="(max-width: 700px) 50vw, 25vw" priority={priority} />
         {p.badge && <em className="mx-badge">{p.badge}</em>}
         {pct > 0 && <em className="mx-badge mx-badge-save">Save {pct}%</em>}

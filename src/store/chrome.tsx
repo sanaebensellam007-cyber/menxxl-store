@@ -38,7 +38,7 @@ function Header() {
         <button type="button" className="mx-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           <span /><span /><span />
         </button>
-        <a href="/" className="mx-logo" aria-label="Unfelt home"><Logo height={30} /></a>
+        <a href="/" className="mx-logo" aria-label="WEARUNFELT underwear, home"><Logo height={30} /></a>
         <nav className="mx-links" data-open={menu} aria-label="Main">
           <a href="/collections/all">Shop all</a>
           <a href="/products/airmesh-boxer">AirMesh <em className="mx-navtag">6 + 7 Free</em></a>

@@ -687,7 +687,7 @@ h1, h2, h3 { margin: 0; }
 .mx-offer-price b { font-size: 22px; color: #c4322d; line-height: 1.1; }
 .mx-offer-price small { font-size: 12px; color: var(--muted); }
 .mx-single { display: block; margin: 12px auto 0; background: none; border: 0; text-decoration: underline; font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
-.mx-addbtn s { margin-left: 8px; font-weight: 600; font-size: 14px; opacity: 0.6; }
+.mx-addbtn s { margin-left: 8px; font-weight: 600; font-size: 14px; opacity: 0.8; }
 .mx-addbtn-gold { text-transform: uppercase; letter-spacing: 0.04em; border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
 .mx-addbtn-gold:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--ink); }
 .mx-mini-trust { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-2); }
@@ -912,7 +912,7 @@ a.mx-salebar-text b { color: var(--ink); }
 .mx-stats b { display: block; font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; }
 .mx-stats span { font-size: 13px; color: var(--ink-2); }
 
-.mx-dim { color: #b5b0a7; }
+.mx-dim { color: #6f6a62; }
 .mx-lead { max-width: 560px; margin: 8px auto 0; }
 .mx-display { font-family: var(--display); }
 .mx-sub { font-size: clamp(18px, 2vw, 22px); font-weight: 800; margin: 4px 0 10px; }
@@ -924,7 +924,7 @@ a.mx-salebar-text b { color: var(--ink); }
 
 .mx-pains-h { text-align: center; margin: 0 0 10px; font-family: var(--body); font-size: clamp(56px, 8vw, 96px); font-weight: 600; line-height: 0.9; letter-spacing: -0.02em; }
 .mx-pains-h small { display: block; font-size: clamp(18px, 2vw, 26px); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; }
-.mx-pains-h small span { color: #b5b0a7; }
+.mx-pains-h small span { color: #6f6a62; }
 .mx-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
 .mx-tabs button { height: 34px; padding: 0 14px; border-radius: 4px; background: #111; color: #fff; font-weight: 800; font-size: 13px; border: 1px solid #111; }
 .mx-tabs button[aria-selected="true"] { background: #fff; color: #111; }
@@ -957,7 +957,7 @@ a.mx-salebar-text b { color: var(--ink); }
 .mx-wash-img { position: relative; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; }
 .mx-wash-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-lg); padding: 40px 34px; margin-left: -60px; position: relative; text-align: center; }
 .mx-wash-card h2 { margin: 0 0 12px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; font-weight: 500; }
-.mx-wash-card h2 span { display: block; color: #b5b0a7; }
+.mx-wash-card h2 span { display: block; color: #6f6a62; }
 .mx-wash-card .mx-riskfree { margin-top: 18px; }
 
 .mx-price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
@@ -1136,6 +1136,10 @@ a.mx-salebar-text b { color: var(--ink); }
 
 /* Buttons: label always centred */
 .mx-btn, .mx-btn-ghost, .mx-riskfree-btn, .mx-checkout, .mx-rail-foot button, .mx-upgrade button, .mx-sticky button { text-align: center; justify-content: center; }
+
+/* contrast and names for screen readers (speed test round 1) */
+.mx-dim { color: #6f6a62; }
+.mx-zones figcaption small { color: var(--gold-ink); }
 
 /* Shopify: cart hand-off to checkout in progress */
 html.uf-busy, html.uf-busy * { cursor: progress !important; }
