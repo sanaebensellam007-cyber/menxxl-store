@@ -7,7 +7,9 @@ import {
   BOXERS,
   BUNDLES,
   LOW_STOCK,
+  LAUNCH,
   SALE,
+  launchActive,
   SIZES,
   STORE,
   findProduct,
@@ -154,8 +156,8 @@ const Mix = ({ mix }: { mix?: string[] }) =>
   ) : null;
 
 function OfferCard({ p, t, on, sale, onPick }: { p: Product; t: Tier; on: boolean; sale: boolean; onPick: () => void }) {
-  const price = sale ? tierPrice(t) : t.price;
-  const offer = sale ? tierOffer(t) : t.offer;
+  const price = tierPrice(t);
+  const offer = tierOffer(t);
   const reg = tierRegular(p, t);
   const pct = reg > price ? Math.round(((reg - price) / reg) * 100) : 0;
   return (
@@ -175,6 +177,27 @@ function OfferCard({ p, t, on, sale, onPick }: { p: Product; t: Tier; on: boolea
         <small>{t.n > 1 ? `/pair · ${money(price)}` : "/pair"}</small>
       </span>
     </button>
+  );
+}
+
+/** Launch offer countdown. The end is real: the site and Shopify both move to the higher pack prices at LAUNCH.endsAt. */
+function LaunchBar() {
+  const now = useNow();
+  if (!now || !launchActive(now)) return null;
+  const start = Date.parse(LAUNCH.startsAt);
+  const end = Date.parse(LAUNCH.endsAt);
+  const left = parts(end - now);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const pct = Math.round(25 + 75 * Math.max(0, Math.min(1, (now - start) / (end - start))));
+  return (
+    <div className="mx-launch">
+      <p>Launch offer, for a limited time only. Pack prices go up when the timer ends.</p>
+      <div className="mx-launch-track" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+      <div className="mx-launch-foot">
+        <b>{LAUNCH.label}</b>
+        <span role="timer" aria-label={`${LAUNCH.label} ends in ${left.d} days ${left.h} hours ${left.m} minutes`}>Ends in <b>{left.d > 0 ? `${left.d}d ` : ""}{pad(left.h)}:{pad(left.m)}:{pad(left.s)}</b></span>
+      </div>
+    </div>
   );
 }
 
@@ -216,7 +239,7 @@ function Buy({ p }: { p: Product }) {
   const hero = p.handle === AIRMESH;
 
   const tier = p.tiers.find((t) => t.n === n) ?? defaultTier;
-  const price = sale ? tierPrice(tier) : tier.price;
+  const price = tierPrice(tier);
   const reg = tierRegular(p, tier);
   const left = size ? stockOf(p.handle, size) : 0;
   const colorObj = p.colors?.find((c) => c.key === color);
@@ -236,7 +259,9 @@ function Buy({ p }: { p: Product }) {
     ...(p.kind === "bundle" ? [{ q: "Can I mix sizes in a bundle?", a: "Each bundle ships in one size. Want two sizes? Add two bundles or two packs in different sizes." }] : []),
     ...(hero
       ? [
-          { q: "What does \"Buy 3 Get 2 Free\" mean?", a: `One pair on its own is ${money(p.single)}. In a pack you pay our pack rate of ${money(STORE.packRate)} a pair: the 5 Pack charges you for 3 pairs and adds 2 free, so 5 pairs cost ${money(56.97)}. The 13 Pack charges you for 6 pairs and adds 7 free, so 13 pairs cost ${money(113.94)}, which is ${money(8.76)} a pair. All pairs in a pack are the same size.` },
+          ...(launchActive()
+            ? [{ q: "What does \"Buy 3 Get 2 Free\" mean?", a: `One pair on its own is ${money(p.single)}. In a pack you pay our pack rate of ${money(STORE.packRate)} a pair: the 5 Pack charges you for 3 pairs and adds 2 free, so 5 pairs cost ${money(56.97)}. The 13 Pack charges you for 6 pairs and adds 7 free, so 13 pairs cost ${money(113.94)}, which is ${money(8.76)} a pair. All pairs in a pack are the same size. This is our launch offer: it ends on December 24 at midnight Eastern Time, and pack prices go up after that.` }]
+            : []),
           { q: "What is the Free Mystery Gift?", a: `Every order of ${money(75)} or more gets a free surprise extra in the box, such as a mesh wash bag or a pair of bamboo socks. It is added automatically, and the 13 Pack always qualifies.` },
           { q: "Are they good for sensitive skin?", a: `The body is a smooth viscose-from-bamboo knit with flat-lock seams and a soft waistband, made to avoid rubbing. If anything bothers you, the ${STORE.returnDays}-day guarantee covers you.` },
           { q: "Can I machine wash them?", a: "Yes. Wash cold, tumble dry low. A mesh wash bag keeps the mesh zones looking new for longer." },
@@ -326,6 +351,7 @@ function Buy({ p }: { p: Product }) {
             )}
 
             {hasSaleTiers && <SaleBox claimed={claimed} />}
+            {hero && <LaunchBar />}
 
             {tiers.length > 1 && (
               <div className="mx-opt">

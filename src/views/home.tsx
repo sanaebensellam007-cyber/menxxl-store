@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AIR, HOME } from "../media";
-import { AIRMESH, BOXERS, BUNDLES, STORE, money, saleActive } from "../store/catalog";
+import { AIRMESH, BOXERS, BUNDLES, STORE, findProduct, money, saleActive, tierPrice } from "../store/catalog";
 import { Pic } from "../store/pic";
 import { ProductCard, ReviewWall, RiskFree, SaleClock, useNow } from "../store/sections";
 import { Glyph } from "../store/ui";
@@ -55,6 +55,8 @@ const PROMISE = [
 export default function Home() {
   const now = useNow(60_000);
   const sale = now > 0 && saleActive(now);
+  const heroTier = findProduct(AIRMESH)?.tiers.find((t) => t.n === 13);
+  const heroPrice = heroTier ? tierPrice(heroTier) : 113.94;
   const [tab, setTab] = useState(PAINS[0].key);
   const pain = PAINS.find((p) => p.key === tab) ?? PAINS[0];
   const loved = [...BOXERS.filter((b) => b.handle === AIRMESH), ...BUNDLES, ...BOXERS.filter((b) => b.handle !== AIRMESH)];
@@ -78,7 +80,7 @@ export default function Home() {
             <>
               <h1><span>The</span> <em>AirMesh</em></h1>
               <p className="mx-h1hero-offer">Buy 6 <b>Get 7 Free</b></p>
-              <p className="mx-h1hero-sub">13 pairs for {money(113.94)}, {money(8.76)} a pair. Bamboo boxers that breathe, stay put and last.</p>
+              <p className="mx-h1hero-sub">13 pairs for {money(heroPrice)}, {money(Math.round((heroPrice / 13) * 100) / 100)} a pair. Bamboo boxers that breathe, stay put and last.</p>
             </>
           )}
           <a href={SHOP} className="mx-h1hero-btn">Shop now</a>

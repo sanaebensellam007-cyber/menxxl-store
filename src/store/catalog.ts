@@ -51,6 +51,13 @@ export const SALE = {
   endsAt: "2026-12-14T23:59:59-05:00",
   units: 3000,
 };
+/**
+ * Launch offer: the AirMesh pack prices below (each tier's `price`) are real until `endsAt`. From then on the site
+ * shows each tier's `after` price by itself. Shopify charges the same way: the variants carry the `after` price and the
+ * automatic discount "Launch offer" (same end time) brings them down to `price` until it expires.
+ */
+export const LAUNCH = { label: "Launch offer", startsAt: "2026-12-19T00:00:00-05:00", endsAt: "2026-12-24T23:59:59-05:00" };
+export const launchActive = (now = Date.now()) => now < Date.parse(LAUNCH.endsAt);
 export const saleActive = (now = Date.now()) =>
   Boolean(SALE.endsAt) && now < Date.parse(SALE.endsAt) && now >= Date.parse(SALE.startsAt);
 
@@ -68,6 +75,8 @@ export type Tier = {
   /** Price while the sale runs, and the label to show then (e.g. "Buy 3 Get 2 Free"). */
   sale?: number;
   saleLabel?: string;
+  /** Price once the launch offer has ended (see LAUNCH). */
+  after?: number;
   offer?: string;
   /** Fixed color mix that ships in this pack, e.g. ["2x Black", "1x Navy"]. */
   mix?: string[];
@@ -173,8 +182,8 @@ export const PRODUCTS: Product[] = [
     badge: "Buy 6 Get 7 Free",
     tiers: [
       { n: 1, price: 24.99, label: "1 Pair", mix: ["1x Black"] },
-      { n: 5, price: 56.97, label: "5 Pack", offer: "Buy 3 Get 2 Free", perk: "Free shipping", mix: ["2x Black", "1x Navy", "1x Burgundy", "1x Grey"] },
-      { n: 13, price: 113.94, label: "13 Pack", offer: "Buy 6 Get 7 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["4x Black", "3x Navy", "3x Burgundy", "3x Grey"] },
+      { n: 5, price: 56.97, after: 64.97, label: "5 Pack", offer: "Buy 3 Get 2 Free", perk: "Free shipping", mix: ["2x Black", "1x Navy", "1x Burgundy", "1x Grey"] },
+      { n: 13, price: 113.94, after: 129.94, label: "13 Pack", offer: "Buy 6 Get 7 Free", tag: "Best value", perk: "Free Mystery Gift", mix: ["4x Black", "3x Navy", "3x Burgundy", "3x Grey"] },
     ],
     images: [
       { src: AIR.main, alt: "Two black AirMesh boxers with mesh side panels and the WEARUNFELT waistband" },
@@ -316,8 +325,9 @@ export const findTier = (p: Product, n: number) => p.tiers.find((t) => t.n === n
 /** What the tier would cost at the single price. Bundles compare against their contents bought separately. */
 export const tierRegular = (p: Product, t: Tier) => (p.regular !== undefined ? r2(p.regular * t.n) : r2(p.single * t.n));
 /** What the tier costs right now: the sale price while the sale runs, otherwise the normal price. */
-export const tierPrice = (t: Tier, now = Date.now()) => (t.sale !== undefined && saleActive(now) ? t.sale : t.price);
-export const tierOffer = (t: Tier, now = Date.now()) => (t.sale !== undefined && saleActive(now) ? t.saleLabel : t.offer);
+const launchOver = (t: Tier, now: number) => t.after !== undefined && !launchActive(now);
+export const tierPrice = (t: Tier, now = Date.now()) => (launchOver(t, now) ? (t.after as number) : t.sale !== undefined && saleActive(now) ? t.sale : t.price);
+export const tierOffer = (t: Tier, now = Date.now()) => (launchOver(t, now) ? undefined : t.sale !== undefined && saleActive(now) ? t.saleLabel : t.offer);
 export const shownTiers = (p: Product) => p.tiers.filter((t) => !t.hidden);
 export const perUnit = (p: Product, t: Tier, now = Date.now()) => r2(tierPrice(t, now) / t.n);
 /** Lowest per-pair price a product page can advertise. */
